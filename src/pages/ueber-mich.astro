@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { img } from '../lib/images';
 import { site } from '../data/site';
+import award from '../assets/brand/award-weiss.png';
 
 const schema = [{
   '@context': 'https://schema.org', '@type': 'Person',
@@ -18,7 +19,7 @@ const schema = [{
   overlayHeader
   schema={schema}
 >
-  <PageHero label="Über mich" title="Hörakustik mit Herz und Handwerk." image={img('guido-logo')} imageAlt="Guido Daugsch vor dem Logo seines Fachgeschäfts" />
+  <PageHero label="Über mich" title="Hörakustik mit Herz und Handwerk." image={img('guido-logo')} imageAlt="Guido Daugsch vor dem Logo seines Fachgeschäfts" focus="center 22%" />
 
   <section class="section" style="padding-top: 56px">
     <div class="wrap split">
@@ -37,6 +38,7 @@ const schema = [{
   <section class="section surface">
     <div class="wrap split">
       <div>
+        <Image src={award} alt="Deutscher Hörakustik Award 2026" width={320} class="seal-img" />
         <span class="label">Ausgezeichnet</span>
         <h2 class="display h2" style="margin-bottom: 20px">Deutscher Hörakustik Award 2026</h2>
         <p class="lead">Gewinner in der Kategorie Newcomer – eine Bestätigung für den Weg, den ich mit meinem Fachgeschäft gehe.</p>
@@ -61,5 +63,6 @@ const schema = [{
 </Base>
 
 <style>
+  .seal-img { width: 140px; height: auto; margin-bottom: 28px; }
   .rooms img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-s); }
 </style>

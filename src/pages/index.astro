@@ -5,7 +5,7 @@ import Wave from '../components/Wave.astro';
 import BookingCards from '../components/BookingCards.astro';
 import { site, openingShort } from '../data/site';
 import { img } from '../lib/images';
-import emblem from '../assets/brand/emblem-farbe.png';
+import award from '../assets/brand/award-weiss.png';
 
 const steps = [
   { n: '01', t: 'Abdruck', d: 'Ihr Ohr wird präzise abgeformt – die Basis für perfekten Sitz.', i: 'haende-otoplastik', a: 'Ohrabdruck wird zugeschnitten' },
@@ -75,17 +75,19 @@ const steps = [
     <div class="wrap split">
       <div class="framed about-img">
         <Image src={img('guido-labor')} alt="Guido Daugsch in seinem Otoplastik-Labor" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
-        <div class="award-badge">
-          <Image src={emblem} alt="" width={36} height={36} />
-          <div><strong>Hörakustik Award 2026</strong><span>Gewinner · Newcomer</span></div>
-        </div>
       </div>
       <div>
-        <span class="label">01 — Über mich</span>
-        <h2 class="display h2">Erst zuhören.<br />Dann anpassen.</h2>
-        <p class="lead">Ich bin Guido Daugsch, Hörakustikmeister. In meinem Fachgeschäft in Osthofen stehen Mensch und Handwerk im Mittelpunkt – mit Zeit für Ihre Fragen und Lösungen, die wirklich zu Ihrem Alltag passen.</p>
-        <p class="lead">Otoplastiken, In-Ear-Monitore und Schlafschutz fertige ich in meiner eigenen Manufaktur.</p>
-        <a class="link-arrow" href="/ueber-mich/">Mehr über mich →</a>
+        <span class="label">01 — Wer ich bin</span>
+        <h2 class="display h2">Mensch.<br />Handwerk. Zeit.</h2>
+        <p class="lead">Ich bin Guido Daugsch – Hörakustikmeister aus Leidenschaft. 2025 habe ich mein eigenes Fachgeschäft in Osthofen eröffnet: einen Ort, an dem Sie sich gut aufgehoben fühlen.</p>
+        <p class="lead">Was mich auszeichnet: ehrliche, unabhängige Beratung – und Ohrstücke aus meiner eigenen Manufaktur.</p>
+        <div class="about-foot">
+          <a class="link-arrow" href="/ueber-mich/">Lernen Sie mich kennen →</a>
+          <div class="award-seal">
+            <Image src={award} alt="Deutscher Hörakustik Award 2026" width={240} />
+            <span>Gewinner<br />Kategorie Newcomer</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -182,7 +184,7 @@ const steps = [
 <style>
   /* Hero */
   .hero { position: relative; min-height: max(720px, 100svh); display: flex; align-items: flex-end; overflow: hidden; background: var(--bg) url('/media/hero-poster.jpg') center/cover; }
-  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: saturate(0.85); }
   .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,21,19,0.8) 0%, rgba(15,21,19,0.35) 42%, rgba(15,21,19,0.92) 100%); }
   .hero-inner { position: relative; z-index: 2; width: 100%; padding-top: 160px; padding-bottom: clamp(150px, 17vw, 220px); text-align: center; display: flex; flex-direction: column; align-items: center; }
   .hero .h1 { font-size: clamp(34px, 6.2vw, 88px); line-height: 1; hyphens: manual; }
@@ -211,9 +213,10 @@ const steps = [
 
   /* Über mich */
   .about-img { position: relative; }
-  .award-badge { position: absolute; left: -16px; bottom: 56px; display: flex; gap: 12px; align-items: center; background: var(--text); color: var(--ink); border-radius: var(--radius); padding: 14px 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
-  .award-badge strong { display: block; font-size: 15px; }
-  .award-badge span { font-size: 13px; color: #3E5A52; }
+  .about-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 12px; }
+  .award-seal { display: flex; align-items: center; gap: 16px; }
+  .award-seal img { width: 96px; height: auto; }
+  .award-seal span { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-1); line-height: 1.6; }
   .split .h2 { margin-bottom: 24px; }
   .split .lead { margin: 0 0 20px; }
 

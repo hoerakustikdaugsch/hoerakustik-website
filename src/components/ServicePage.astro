@@ -42,7 +42,7 @@ const schema = [
   <section class="section" style="padding-top: 48px">
     <div class="wrap split">
       <div>
-        <span class="label">Das erwartet Sie</span>
+        <span class="label">{s.du ? 'Das erwartet dich' : 'Das erwartet Sie'}</span>
         <ul class="points">
           {s.points.map((p) => <li>{p}</li>)}
         </ul>
@@ -80,7 +80,9 @@ const schema = [
     </div>
   </section>
 
-  <CtaBand />
+  {s.du
+    ? <CtaBand title="Lass uns über dein Ohr sprechen." text="Online buchen, anrufen oder einfach im Chat schreiben – ich freue mich auf dich." href={`/termin/?leistung=${s.booking}`} button="Jetzt beraten lassen" />
+    : <CtaBand />}
 </Base>
 
 <style>

@@ -20,6 +20,8 @@ export type Service = {
   image: string;
   booking: BookingKey;
   handmade?: boolean;
+  /** true = Ansprache in Du-Form (jüngere Zielgruppe: Gehörschutz, In-Ears, Schlafschutz) */
+  du?: boolean;
 };
 
 export const services: Service[] = [
@@ -87,15 +89,15 @@ export const services: Service[] = [
     description: 'Individuell gefertigte In-Ear-Monitore für Musiker, Sänger, DJs und Sportler – aus der eigenen Manufaktur in Osthofen.',
     lead: 'Für Musiker, Sänger und alle, die ihren Sound ernst nehmen: In-Ear-Monitore, maßgefertigt in meiner Manufaktur – mit sicherem Sitz und hohem Tragekomfort.',
     points: ['Maßgefertigt nach deinem Ohrabdruck', 'Sicherer Sitz auch bei Bewegung', 'Schützt dein Gehör auf der Bühne', 'Persönliche Beratung zu Systemen und Klang'],
-    image: 'druck', booking: 'in-ear', handmade: true,
+    image: 'druck', booking: 'in-ear', handmade: true, du: true,
   },
   {
     slug: 'schlafschutz', world: 'manufaktur', title: 'Schlafschutz', kicker: 'Ruhe für die Nacht',
     seoTitle: 'Individueller Schlafschutz nach Maß – Osthofen',
     description: 'Maßgefertigter Gehörschutz zum Schlafen aus der eigenen Manufaktur – bequem, leise, passgenau.',
-    lead: 'Schnarchen, Straßenlärm, Schichtarbeit? Maßgefertigter Schlafschutz aus meiner Manufaktur sitzt bequem die ganze Nacht – und sorgt für Ruhe.',
-    points: ['Angenehm weich und passgenau', 'Bequem auch für Seitenschläfer', 'Langlebig und leicht zu reinigen', 'Gefertigt in Osthofen'],
-    image: 'labor-material', booking: 'gehoerschutz', handmade: true,
+    lead: 'Schnarchen, Straßenlärm oder Schichtarbeit? Dein maßgefertigter Schlafschutz aus meiner Manufaktur sitzt die ganze Nacht bequem – und sorgt für Ruhe.',
+    points: ['Angenehm weich und passgenau für dein Ohr', 'Bequem auch für Seitenschläfer', 'Langlebig und leicht zu reinigen', 'Gefertigt in Osthofen'],
+    image: 'labor-material', booking: 'gehoerschutz', handmade: true, du: true,
   },
   {
     slug: 'gehoerschutz', world: 'manufaktur', title: 'Gehörschutz', kicker: 'Musik · Arbeit · Freizeit',
@@ -103,7 +105,7 @@ export const services: Service[] = [
     description: 'Individuell angepasster Gehörschutz für Konzerte, Festivals, Werkstatt, Motorrad und Wasser – Beratung und Ohrabdruck beim Hörakustikmeister in Osthofen.',
     lead: 'Laut leben, leise schützen: Ich berate dich zu individuellem Gehörschutz – abgestimmt auf Konzert, Festival, Werkstatt, Motorrad oder Schwimmen. Ohrabdruck und Anpassung erfolgen bei mir im Geschäft.',
     points: ['Musiker- und Festival-Gehörschutz mit klarem Klang', 'Gehörschutz für Arbeit und Handwerk', 'Schwimm- und Motorrad-Gehörschutz', 'Ohrabdruck, Beratung und Anpassung im Haus'],
-    image: 'werkzeug', booking: 'gehoerschutz',
+    image: 'werkzeug', booking: 'gehoerschutz', du: true,
   },
 ];
 

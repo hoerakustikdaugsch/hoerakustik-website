@@ -32,7 +32,7 @@ const schema = [
 ];
 ---
 <Base title={s.seoTitle} description={s.description} image={img(s.image)} overlayHeader schema={schema}>
-  <PageHero label={`${worldLabel} · ${s.kicker}`} title={s.title} lead={s.lead} image={img(s.image)} handmade={s.handmade}>
+  <PageHero label={`${worldLabel} · ${s.kicker}`} title={s.title} lead={s.lead} image={img(s.image)} focus={s.focus} handmade={s.handmade}>
     <a class="btn btn-primary" href={`/termin/?leistung=${s.booking}`}>{b.title} buchen</a>
     <a class="btn btn-ghost" href={site.phoneHref}>{site.phone}</a>
   </PageHero>

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import emblem from '../assets/brand/emblem-weiss.png';
+import logo from '../assets/brand/logo-hochkant-weiss.png';
 import { site, openingShort, legalNav, nav } from '../data/site';
 import Wave from './Wave.astro';
 const year = new Date().getFullYear();
@@ -9,8 +9,7 @@ const year = new Date().getFullYear();
   <Wave position="top" color="var(--surface)" />
   <div class="wrap cols">
     <div class="col brand">
-      <Image src={emblem} alt="" width={72} height={72} />
-      <p class="claim">{site.claim}</p>
+      <Image src={logo} alt={`${site.name} – ${site.claim}`} width={360} class="foot-logo" />
     </div>
     <div class="col">
       <span class="label">Besuchen</span>
@@ -43,7 +42,7 @@ const year = new Date().getFullYear();
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 40px; }
   .col p { margin: 0 0 12px; color: var(--text-2); font-size: 16px; line-height: 1.8; }
   .col a { font-size: 16px; }
-  .claim { margin-top: 16px !important; letter-spacing: 0.1em; color: var(--muted) !important; }
+  .foot-logo { width: 180px; height: auto; }
   .bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
   .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--muted); }
   .foot-nav a { color: var(--muted); text-decoration: none; }

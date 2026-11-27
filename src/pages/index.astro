@@ -75,19 +75,15 @@ const steps = [
     <div class="wrap split">
       <div class="framed about-img">
         <Image src={img('guido-labor')} alt="Guido Daugsch in seinem Otoplastik-Labor" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
+        <Image src={award} alt="Deutscher Hörakustik Award 2026 – Gewinner Kategorie Newcomer" width={320} class="award-on-photo" />
       </div>
       <div>
         <span class="label">01 — Wer ich bin</span>
         <h2 class="display h2">Mensch.<br />Handwerk. Zeit.</h2>
         <p class="lead">Ich bin Guido Daugsch – Hörakustikmeister aus Leidenschaft. 2025 habe ich mein eigenes Fachgeschäft in Osthofen eröffnet: einen Ort, an dem Sie sich gut aufgehoben fühlen.</p>
         <p class="lead">Was mich auszeichnet: ehrliche, unabhängige Beratung – und Ohrstücke aus meiner eigenen Manufaktur.</p>
-        <div class="about-foot">
-          <a class="link-arrow" href="/ueber-mich/">Lernen Sie mich kennen →</a>
-          <div class="award-seal">
-            <Image src={award} alt="Deutscher Hörakustik Award 2026" width={240} />
-            <span>Gewinner<br />Kategorie Newcomer</span>
-          </div>
-        </div>
+        <p class="award-line">Ausgezeichnet: Deutscher Hörakustik Award 2026 · Newcomer</p>
+        <a class="link-arrow" href="/ueber-mich/">Lernen Sie mich kennen →</a>
       </div>
     </div>
   </section>
@@ -95,15 +91,15 @@ const steps = [
   <!-- LEISTUNGEN -->
   <section class="section" style="padding-top: 0">
     <div class="wrap">
-      <span class="label">02 — Leistungen</span>
-      <h2 class="display h2" style="margin-bottom: 48px">Zwei Werkbänke. Ein Anspruch.</h2>
+      <span class="label">02 — Meine Leistungen</span>
+      <h2 class="display h2" style="margin-bottom: 48px">Alles für Ihr Gehör.</h2>
       <div class="grid grid-2">
         <a href="/hoeren/" class="world-card">
           <Image src={img('lounge')} alt="Beratungsbereich im Fachgeschäft" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
           <div class="world-card-body">
             <span class="label">Hören &amp; Hörsysteme</span>
-            <h3 class="h3">Wieder mittendrin sein.</h3>
-            <p>Höranalyse · Hörsysteme · kostenlose Ausprobe · Service &amp; Reparatur · Hausbesuche</p>
+            <h3 class="h3">Hörsysteme, die zu Ihnen passen.</h3>
+            <p>Höranalyse, Beratung, Ausprobe und Service – alles aus einer Hand.</p>
             <span class="link-arrow">Entdecken →</span>
           </div>
         </a>
@@ -111,17 +107,17 @@ const steps = [
           <Image src={img('haende-otoplastik')} alt="Otoplastik wird in der Manufaktur bearbeitet" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
           <div class="world-card-body">
             <span class="label">Manufaktur &amp; Gehörschutz</span>
-            <h3 class="h3">Gemacht für genau dein Ohr.</h3>
-            <p>In-Ear-Monitoring · Schlafschutz · Gehörschutz für Musik, Arbeit &amp; Freizeit</p>
+            <h3 class="h3">Maßgefertigt in Osthofen.</h3>
+            <p>In-Ears und Schlafschutz aus eigener Fertigung – plus Gehörschutz für jeden Einsatz.</p>
             <span class="link-arrow">Entdecken →</span>
           </div>
         </a>
       </div>
       <div class="grid grid-4" style="margin-top: 16px">
-        <a class="card" href="/hoeren/kostenlose-ausprobe/"><span class="label" style="margin:0">Kostenlos</span><strong class="card-t">Ausprobe zu Hause</strong></a>
-        <a class="card" href="/hoeren/service-reparatur/"><span class="label" style="margin:0">Auch Fremdgeräte</span><strong class="card-t">Service &amp; Reparatur</strong></a>
-        <a class="card" href="/hoeren/hausbesuche/"><span class="label" style="margin:0">Mobil</span><strong class="card-t">Hausbesuche</strong></a>
-        <a class="card card-sage" href="/wissen/kosten-krankenkasse/"><span class="label" style="margin:0">Ratgeber</span><strong class="card-t">Kosten &amp; Krankenkasse</strong></a>
+        <a class="card" href="/hoeren/kostenlose-ausprobe/"><span class="label" style="margin:0">Ausprobe</span><strong class="card-t">Kostenlos testen</strong></a>
+        <a class="card" href="/hoeren/service-reparatur/"><span class="label" style="margin:0">Service</span><strong class="card-t">Reparatur auch von Fremdgeräten</strong></a>
+        <a class="card" href="/hoeren/hausbesuche/"><span class="label" style="margin:0">Hausbesuche</span><strong class="card-t">Ich komme zu Ihnen</strong></a>
+        <a class="card card-sage" href="/wissen/kosten-krankenkasse/"><span class="label" style="margin:0">Ratgeber</span><strong class="card-t">Was zahlt die Kasse?</strong></a>
       </div>
     </div>
   </section>
@@ -213,10 +209,13 @@ const steps = [
 
   /* Über mich */
   .about-img { position: relative; }
-  .about-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 12px; }
-  .award-seal { display: flex; align-items: center; gap: 16px; }
-  .award-seal img { width: 96px; height: auto; }
-  .award-seal span { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-1); line-height: 1.6; }
+  .award-on-photo {
+    position: absolute; z-index: 2; right: -28px; top: -36px;
+    width: clamp(96px, 11vw, 150px); height: auto;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.65));
+  }
+  @media (max-width: 820px) { .award-on-photo { right: 4px; top: -24px; } }
+  .award-line { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-2); margin: 4px 0 20px; }
   .split .h2 { margin-bottom: 24px; }
   .split .lead { margin: 0 0 20px; }
 

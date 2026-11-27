@@ -20,6 +20,8 @@ export type Service = {
   image: string;
   booking: BookingKey;
   handmade?: boolean;
+  /** Bildfokus fürs Kopfbild, z. B. 'center 30%' */
+  focus?: string;
   /** true = Ansprache in Du-Form (jüngere Zielgruppe: Gehörschutz, In-Ears, Schlafschutz) */
   du?: boolean;
 };
@@ -32,7 +34,7 @@ export const services: Service[] = [
     description: 'Ausführliche Höranalyse beim Hörakustikmeister in Osthofen: modernes Messverfahren, individuelles Hörprofil und transparente Erklärung der Ergebnisse.',
     lead: 'Mit einer ausführlichen Höranalyse verschaffe ich mir ein genaues Bild Ihres Hörvermögens. Die Ergebnisse erkläre ich Ihnen verständlich – sie sind die Grundlage für jede weitere Entscheidung.',
     points: ['Ausführliches Gespräch über Ihren Hör-Alltag', 'Moderne Messungen in ruhiger Atmosphäre', 'Ihr persönliches Hörprofil – transparent erklärt', 'Klare Empfehlung, ohne Verkaufsdruck'],
-    image: 'beratung', booking: 'hoeranalyse',
+    image: 'hoeranalyse-kopfhoerer', focus: 'center 60%', booking: 'hoeranalyse',
   },
   {
     slug: 'hoersysteme', world: 'hoeren', title: 'Hörsysteme', kicker: 'Beratung & Anpassung',
@@ -64,7 +66,7 @@ export const services: Service[] = [
     description: 'Sie sind nicht mobil? Ich komme zu Ihnen nach Hause oder in die Pflegeeinrichtung – alle Leistungen sind auch im gewohnten Umfeld möglich.',
     lead: 'Wenn der Weg ins Geschäft schwerfällt, komme ich zu Ihnen. Beratung, Anpassung und Service sind auch in Ihrem gewohnten Umfeld möglich.',
     points: ['Besuch zu Hause oder in der Pflegeeinrichtung', 'Beratung, Anpassung und Service vor Ort', 'Angehörige sind herzlich willkommen', 'Termin einfach telefonisch vereinbaren'],
-    image: 'guido-tisch', booking: 'kennenlernen',
+    image: 'hausbesuch', focus: 'center 40%', booking: 'kennenlernen',
   },
   {
     slug: 'finanzierung-versicherung', world: 'hoeren', title: 'Finanzierung & Versicherung', kicker: 'Sicher versorgt',

@@ -91,7 +91,7 @@ export const services: Service[] = [
     description: 'Individuell gefertigte In-Ear-Monitore für Musiker, Sänger, DJs und Sportler – aus der eigenen Manufaktur in Osthofen.',
     lead: 'Für Musiker, Sänger und alle, die ihren Sound ernst nehmen: In-Ear-Monitore, maßgefertigt in meiner Manufaktur – mit sicherem Sitz und hohem Tragekomfort.',
     points: ['Maßgefertigt nach deinem Ohrabdruck', 'Sicherer Sitz auch bei Bewegung', 'Schützt dein Gehör auf der Bühne', 'Persönliche Beratung zu Systemen und Klang'],
-    image: 'druck', booking: 'in-ear', handmade: true, du: true,
+    image: 'guido-drums', focus: 'center 32%', booking: 'in-ear', handmade: true, du: true,
   },
   {
     slug: 'schlafschutz', world: 'manufaktur', title: 'Schlafschutz', kicker: 'Ruhe für die Nacht',

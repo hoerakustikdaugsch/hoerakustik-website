@@ -31,6 +31,11 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 2. Commit mit verständlicher deutscher Nachricht → push auf `main`.
 3. GitHub Actions baut und veröffentlicht automatisch auf GitHub Pages.
 
+## Später (nach den Texten)
+- Animationen: bewegte Welle unter Kopfbildern, sanfte Einblend-Effekte beim Scrollen, weitere „coole Visions“ (Guido-Wunsch, Texte haben Vorrang)
+- Bild am Drumset als Kopfbild für In-Ear-Monitoring (Foto fehlt noch im Ordner)
+- `otoplastiken-tablett.jpg` (IMG_1314) liegt bereit, noch keiner Seite zugeordnet
+
 ## Offen vor Livegang
 - Datenschutzerklärung (Platzhalter), Impressum rechtlich prüfen
 - Texte Kosten & Krankenkasse, FAQ fachlich prüfen

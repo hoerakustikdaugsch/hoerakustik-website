@@ -10,7 +10,7 @@ const { label, title, lead, image, imageAlt = '', handmade = false } = Astro.pro
 <section class:list={['page-hero', { 'has-image': image }]}>
   {image && (
     <>
-      <Image src={image} alt={imageAlt} widths={[640, 1024, 1600, 2200]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" />
+      <Image src={image} alt={imageAlt} widths={[768, 1280, 1920, 2400]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" />
       <div class="scrim" aria-hidden="true"></div>
     </>
   )}

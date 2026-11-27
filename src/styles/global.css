@@ -45,7 +45,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img, video { max-width: 100%; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--sage-1); }
 a:hover { color: #fff; }
@@ -132,7 +132,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.08; font-weight: 700; }
   border: 1px solid var(--sage-3);
   border-radius: var(--radius-s);
 }
-.framed img { position: relative; border-radius: var(--radius-s); width: 100%; height: auto; }
+.framed > img { position: relative; border-radius: var(--radius-s); width: 100%; height: auto; }
 
 /* Karten */
 .card {

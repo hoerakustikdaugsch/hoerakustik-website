@@ -67,7 +67,7 @@ const steps = [
   <section class="section">
     <div class="wrap split">
       <div class="framed about-img">
-        <Image src={img('guido-labor')} alt="Guido Daugsch in seinem Otoplastik-Labor" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 600px" />
+        <Image src={img('guido-labor')} alt="Guido Daugsch in seinem Otoplastik-Labor" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
         <div class="award-badge">
           <Image src={emblem} alt="" width={36} height={36} />
           <div><strong>Hörakustik Award 2026</strong><span>Gewinner · Newcomer</span></div>
@@ -90,7 +90,7 @@ const steps = [
       <h2 class="display h2" style="margin-bottom: 48px">Zwei Werkbänke. Ein Anspruch.</h2>
       <div class="grid grid-2">
         <a href="/hoeren/" class="world-card">
-          <Image src={img('lounge')} alt="Beratungsbereich im Fachgeschäft" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 620px" />
+          <Image src={img('lounge')} alt="Beratungsbereich im Fachgeschäft" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
           <div class="world-card-body">
             <span class="label">Hören &amp; Hörsysteme</span>
             <h3 class="h3">Wieder mittendrin sein.</h3>
@@ -99,7 +99,7 @@ const steps = [
           </div>
         </a>
         <a href="/manufaktur/" class="world-card">
-          <Image src={img('haende-otoplastik')} alt="Otoplastik wird in der Manufaktur bearbeitet" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 620px" />
+          <Image src={img('haende-otoplastik')} alt="Otoplastik wird in der Manufaktur bearbeitet" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
           <div class="world-card-body">
             <span class="label">Manufaktur &amp; Gehörschutz</span>
             <h3 class="h3">Gemacht für genau dein Ohr.</h3>
@@ -131,7 +131,7 @@ const steps = [
       <ol class="grid grid-4 steps">
         {steps.map((s) => (
           <li>
-            <Image src={img(s.i)} alt={s.a} widths={[320, 560]} sizes="(max-width: 900px) 100vw, 300px" />
+            <Image src={img(s.i)} alt={s.a} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 320px" />
             <span class="label step-n">{s.n}</span>
             <h3>{s.t}</h3>
             <p class="muted">{s.d}</p>

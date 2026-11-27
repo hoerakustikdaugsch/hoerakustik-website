@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+/* Geplante Ratgeber-Themen – werden nach und nach zu eigenen Artikeln */
+const topics = [
+  { k: 'Hören & Verstehen', t: 'Woran erkenne ich einen Hörverlust?', href: '/wissen/faq/' },
+  { k: 'Kosten', t: 'Was zahlt die Krankenkasse?', href: '/wissen/kosten-krankenkasse/' },
+  { k: 'Hörsysteme', t: 'Welche Bauformen gibt es?', href: null },
+  { k: 'Tinnitus', t: 'Was hilft bei Ohrgeräuschen?', href: null },
+  { k: 'Gehörschutz', t: 'Wie laut ist zu laut?', href: null },
+  { k: 'Leben mit Hörgeräten', t: 'Pflege & Alltagstipps', href: null },
+];
+---
+<Base
+  title="Ratgeber Hören – Wissen rund um Hörgeräte & Gehörschutz"
+  description="Verständliches Wissen rund ums Hören: Hörverlust erkennen, Hörgeräte, Kosten und Krankenkasse, Tinnitus, Gehörschutz und Pflege – vom Hörakustikmeister aus Osthofen."
+>
+  <PageHero label="Wissen" title="Ihre Fragen verdienen klare Antworten." lead="Wissen, das Orientierung gibt – in Ihrem Tempo, für Ihren Alltag." />
+  <section class="section" style="padding-top: 0">
+    <div class="wrap grid grid-3">
+      {topics.map((x) => x.href ? (
+        <a class="card" href={x.href}><span class="label" style="margin:0">{x.k}</span><strong class="t">{x.t}</strong><span class="link-arrow">Lesen →</span></a>
+      ) : (
+        <div class="card soon"><span class="label" style="margin:0">{x.k}</span><strong class="t">{x.t}</strong><span class="muted">Artikel folgt</span></div>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .t { font-size: 22px; line-height: 1.25; }
+  .soon { opacity: 0.7; }
+</style>

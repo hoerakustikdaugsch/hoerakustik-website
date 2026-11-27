@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+/* ⚠ Vor Livegang rechtlich prüfen lassen (u. a. Verweis auf § 5 DDG statt TMG, Rechtsform). */
+---
+<Base title="Impressum" description="Impressum von Hörakustik Daugsch, Hörakustikmeister Guido Daugsch, Osthofen.">
+  <section class="section" style="padding-top: 72px">
+    <div class="wrap prose">
+      <span class="label">Rechtliches</span>
+      <h1 class="display h2">Impressum</h1>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>{site.name}<br />Inhaber: {site.owner}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+      <h2>Kontakt</h2>
+      <p>Telefon: {site.phone}<br />E-Mail: {site.email}</p>
+      <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+      <p>Berufsbezeichnung: Hörakustikmeister (verliehen in Deutschland)<br />Zuständige Kammer: Handwerkskammer Rheinhessen, Dagobertstraße 2, 55116 Mainz<br />Berufsrechtliche Regelung: Handwerksordnung (HwO), einsehbar unter <a href="https://www.gesetze-im-internet.de/hwo/" target="_blank" rel="noopener">gesetze-im-internet.de</a></p>
+      <h2>Umsatzsteuer-ID</h2>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE458563317</p>
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>{site.owner}, Anschrift wie oben</p>
+      <!-- Haftungs-, Link- und Urheberrechtshinweise aus bestehender Website übernehmen (nach Prüfung) -->
+    </div>
+  </section>
+</Base>

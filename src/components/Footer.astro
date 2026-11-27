@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/brand/emblem-weiss.png';
+import { site, openingShort, legalNav, nav } from '../data/site';
+import Wave from './Wave.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <Wave position="top" color="var(--surface)" />
+  <div class="wrap cols">
+    <div class="col brand">
+      <Image src={emblem} alt="" width={72} height={72} />
+      <p class="claim">{site.claim}</p>
+    </div>
+    <div class="col">
+      <span class="label">Besuchen</span>
+      <p>{site.name}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+      <a href={site.mapsUrl} target="_blank" rel="noopener">Route planen</a>
+    </div>
+    <div class="col">
+      <span class="label">Geöffnet</span>
+      <p>{openingShort.map((l) => <>{l}<br /></>)}und nach Vereinbarung</p>
+    </div>
+    <div class="col">
+      <span class="label">Kontakt</span>
+      <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p><a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <nav aria-label="Seitenübersicht" class="foot-nav">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <nav aria-label="Rechtliches" class="foot-nav">
+      <span>© {year} {site.name}</span>
+      {legalNav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer { position: relative; background: var(--surface); padding: 72px 0 40px; margin-top: 80px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 40px; }
+  .col p { margin: 0 0 12px; color: var(--text-2); font-size: 16px; line-height: 1.8; }
+  .col a { font-size: 16px; }
+  .claim { margin-top: 16px !important; letter-spacing: 0.1em; color: var(--muted) !important; }
+  .bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+  .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--muted); }
+  .foot-nav a { color: var(--muted); text-decoration: none; }
+  .foot-nav a:hover { color: var(--text); }
+</style>

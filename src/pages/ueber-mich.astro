@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { img } from '../lib/images';
+import { site } from '../data/site';
+
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Person',
+  name: site.owner, jobTitle: site.title, worksFor: { '@id': `${site.url}/#business` }, award: site.award,
+}];
+---
+<Base
+  title="Über mich – Guido Daugsch, Hörakustikmeister in Osthofen"
+  description="Guido Daugsch ist Hörakustikmeister und Inhaber von Hörakustik Daugsch in Osthofen. Ausgezeichnet mit dem Deutschen Hörakustik Award 2026 (Newcomer)."
+  image={img('guido-logo')}
+  overlayHeader
+  schema={schema}
+>
+  <PageHero label="Über mich" title="Hörakustik mit Herz und Handwerk." image={img('guido-logo')} imageAlt="Guido Daugsch vor dem Logo seines Fachgeschäfts" />
+
+  <section class="section" style="padding-top: 56px">
+    <div class="wrap split">
+      <div class="framed"><Image src={img('guido-tisch')} alt="Guido Daugsch am Beratungstisch" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 600px" /></div>
+      <div class="prose">
+        <span class="label">Guido Daugsch · Hörakustikmeister</span>
+        <h2 class="display h2" style="margin: 0 0 24px">Ich nehme mir Zeit.</h2>
+        <p>Zum Hörakustiker bin ich über eine Zweitausbildung gekommen – und habe schnell gemerkt, wie viel Lebensqualität gutes Hören bedeutet. Um tiefer in die Materie einzusteigen, habe ich anschließend meinen Meister gemacht.</p>
+        <p>Nach meiner Gesellenzeit und einigen Jahren in verschiedenen Betrieben wuchs der Wunsch nach einem eigenen Fachgeschäft: einem Ort, an dem Mensch und Handwerk im Mittelpunkt stehen. 2025 habe ich Hörakustik Daugsch in Osthofen eröffnet.</p>
+        <p><strong>Was mir wichtig ist:</strong> ehrliche, unabhängige Beratung, Transparenz bei jedem Schritt – und Ohrstücke aus meiner eigenen Manufaktur.</p>
+        <!-- Platz für persönliche Ergänzungen: Hobbys, Motivation, Familie, Region -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap split">
+      <div>
+        <span class="label">Ausgezeichnet</span>
+        <h2 class="display h2" style="margin-bottom: 20px">Deutscher Hörakustik Award 2026</h2>
+        <p class="lead">Gewinner in der Kategorie Newcomer – eine Bestätigung für den Weg, den ich mit meinem Fachgeschäft gehe.</p>
+      </div>
+      <div class="framed"><Image src={img('guido-award')} alt="Guido Daugsch mit dem Deutschen Hörakustik Award" widths={[480, 800]} sizes="(max-width: 900px) 100vw, 560px" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="label">Das Fachgeschäft</span>
+      <h2 class="display h2" style="margin-bottom: 40px">Ein Ort zum Ankommen.</h2>
+      <div class="grid grid-3 rooms">
+        <Image src={img('empfang')} alt="Empfang mit Holztheke" widths={[400, 700]} sizes="(max-width: 900px) 100vw, 400px" />
+        <Image src={img('beratung')} alt="Beratungsraum mit Messplatz" widths={[400, 700]} sizes="(max-width: 900px) 100vw, 400px" />
+        <Image src={img('lounge-2')} alt="Wartebereich mit Sesseln" widths={[400, 700]} sizes="(max-width: 900px) 100vw, 400px" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Lernen wir uns kennen." text="Ein Kennenlern-Termin dauert 30 Minuten und ist unverbindlich." href="/termin/?leistung=kennenlernen" button="Kennenlern-Termin buchen" />
+</Base>
+
+<style>
+  .rooms img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-s); }
+</style>

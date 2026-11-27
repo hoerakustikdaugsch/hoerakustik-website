@@ -1,0 +1,81 @@
+---
+/**
+ * CHAT-WIDGET (Grundgerüst)
+ * Während der Öffnungszeiten: Live-Chat mit Guido · außerhalb: KI-Assistent.
+ * Die eigentliche Chat-Anbindung (Supabase + KI) folgt in einem späteren Schritt.
+ */
+import { Image } from 'astro:assets';
+import portrait from '../assets/img/guido-portrait.jpg';
+import emblem from '../assets/brand/emblem-farbe.png';
+import { openingHours, site } from '../data/site';
+---
+<div class="chat" data-hours={JSON.stringify(openingHours)}>
+  <div class="panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-name" hidden>
+    <div class="head">
+      <div class="avatar live-only"><Image src={portrait} alt="" width={88} height={88} /></div>
+      <div class="avatar ki-only"><Image src={emblem} alt="" width={88} height={88} /></div>
+      <div>
+        <p id="chat-name" class="name"><span class="live-only">{site.owner}</span><span class="ki-only">Digitaler Assistent</span></p>
+        <p class="status"><span class="live-only">● Jetzt live im Geschäft</span><span class="ki-only">Antwortet sofort · Guido meldet sich zur Öffnungszeit</span></p>
+      </div>
+      <button type="button" class="close" data-close-chat aria-label="Chat schließen">×</button>
+    </div>
+    <p class="msg live-only">Hallo! Ich bin gerade im Geschäft. Schreiben Sie mir einfach – ich antworte persönlich.</p>
+    <p class="msg ki-only">Guten Tag! Guido ist gerade nicht im Geschäft. Ich beantworte Ihre Fragen rund ums Hören und notiere gern einen Rückrufwunsch.</p>
+    <div class="soon">
+      <p><strong>Der Chat wird gerade eingerichtet.</strong> Bis dahin erreichen Sie mich so:</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/termin/">Termin buchen</a>
+        <a class="btn btn-ghost-dark" href={site.phoneHref}>{site.phone}</a>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="launcher" data-open-chat aria-controls="chat-panel" aria-expanded="false">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    <span class="visually-hidden">Chat öffnen</span>
+  </button>
+</div>
+
+<style>
+  .chat { position: fixed; right: 80px; bottom: 24px; z-index: 45; }
+  .launcher { width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--sage-2); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.4); margin-left: auto; }
+  .launcher:hover { background: var(--sage-1); }
+  .panel { width: min(380px, calc(100vw - 32px)); background: var(--text); color: var(--ink); border-radius: 8px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); margin-bottom: 14px; }
+  .head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .avatar img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .name { margin: 0; font-weight: 700; font-size: 16px; }
+  .status { margin: 0; font-size: 13px; color: #3E5A52; }
+  .close { margin-left: auto; background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--ink); min-width: 44px; min-height: 44px; }
+  .msg { margin: 0 0 16px; font-size: 16px; line-height: 1.5; background: #DCE5E2; padding: 12px 14px; border-radius: 4px 12px 12px 12px; }
+  .soon p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .actions .btn { min-height: 46px; font-size: 15px; padding: 10px 18px; }
+  .btn-ghost-dark { border: 1px solid #3E5A52; color: var(--ink); }
+  .btn-ghost-dark:hover { background: #DCE5E2; color: var(--ink); }
+  .chat:not(.is-live) .live-only, .chat.is-live .ki-only { display: none; }
+  @media (max-width: 820px) {
+    .chat { right: 16px; bottom: 78px; }
+    .launcher { display: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.chat');
+  if (root) {
+    // Live oder KI – abhängig von den Öffnungszeiten (Zeitzone Berlin)
+    const hours: { day: number; open: string; close: string }[] = JSON.parse(root.dataset.hours || '[]');
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+    const day = now.getDay() === 0 ? 7 : now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const today = hours.find((h) => h.day === day);
+    const live = !!today && mins >= toMin(today.open) && mins < toMin(today.close);
+    root.classList.toggle('is-live', live);
+
+    const panel = document.getElementById('chat-panel')!;
+    const launcher = root.querySelector<HTMLButtonElement>('.launcher')!;
+    const setOpen = (open: boolean) => { panel.hidden = !open; launcher.setAttribute('aria-expanded', String(open)); };
+    document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', () => setOpen(panel.hidden)));
+    root.querySelector('[data-close-chat]')?.addEventListener('click', () => setOpen(false));
+  }
+</script>

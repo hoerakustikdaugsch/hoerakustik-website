@@ -1,0 +1,22 @@
+---
+/** Wellen-Übergang, abgeleitet aus dem Logo-Emblem. */
+interface Props { position?: 'top' | 'bottom'; color?: string; layered?: boolean }
+const { position = 'top', color = 'var(--surface)', layered = false } = Astro.props;
+---
+{layered ? (
+  <svg class:list={['wave', position]} viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 110 C 240 40, 480 40, 720 100 S 1200 180, 1440 80 L1440 200 L0 200 Z" fill="#1B493B" opacity="0.55" />
+    <path d="M0 140 C 260 90, 520 100, 760 140 S 1220 190, 1440 130 L1440 200 L0 200 Z" fill="#276955" opacity="0.55" />
+    <path d="M0 172 C 300 132, 600 140, 820 168 S 1240 200, 1440 168 L1440 200 L0 200 Z" fill={color} />
+  </svg>
+) : (
+  <svg class:list={['wave', position]} viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C 300 0, 620 10, 860 50 S 1250 80, 1440 30 L1440 80 L0 80 Z" fill={color} />
+  </svg>
+)}
+
+<style>
+  .wave { position: absolute; left: 0; width: 100%; pointer-events: none; }
+  .wave.top { top: -79px; height: 80px; }
+  .wave.bottom { bottom: 0; height: clamp(90px, 11vw, 160px); z-index: 1; }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Barrierefreiheit" description="Erklärung zur Barrierefreiheit der Website von Hörakustik Daugsch.">
+  <section class="section" style="padding-top: 72px">
+    <div class="wrap prose">
+      <span class="label">Rechtliches</span>
+      <h1 class="display h2">Barrierefreiheit</h1>
+      <p>Diese Website ist so gestaltet, dass sie für möglichst viele Menschen gut nutzbar ist: große, kontrastreiche Schrift, Bedienung per Tastatur, Bildbeschreibungen und ein Video, das sich pausieren lässt.</p>
+      <p>Sie stoßen auf eine Barriere? Melden Sie sich gern: <a href={site.phoneHref}>{site.phone}</a> oder <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <!-- Vollständige Erklärung nach BFSG vor Livegang ergänzen -->
+    </div>
+  </section>
+</Base>

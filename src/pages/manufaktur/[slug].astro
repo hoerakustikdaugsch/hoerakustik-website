@@ -1,0 +1,10 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { servicesByWorld } from '../../data/services';
+
+export function getStaticPaths() {
+  return servicesByWorld('manufaktur').map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+<ServicePage service={service} />

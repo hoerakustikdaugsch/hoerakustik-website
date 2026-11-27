@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorldOverview from '../../components/WorldOverview.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { img } from '../../lib/images';
+---
+<Base
+  title="Hörgeräte, Höranalyse & Service in Osthofen"
+  description="Alles rund ums Hören bei Hörakustik Daugsch in Osthofen: Höranalyse, unabhängige Hörgeräte-Beratung, kostenlose Ausprobe, Service, Reparatur, Hausbesuche und Finanzierung."
+  image={img('lounge')}
+  overlayHeader
+>
+  <PageHero
+    label="Hören & Hörsysteme"
+    title="Wieder mittendrin sein."
+    lead="Vom ersten Gespräch über die Höranalyse bis zur Nachbetreuung: Ich begleite Sie persönlich – ehrlich, unabhängig und mit Zeit."
+    image={img('lounge')}
+    imageAlt="Gemütlicher Beratungsbereich im Fachgeschäft"
+  >
+    <a class="btn btn-primary" href="/termin/?leistung=kennenlernen">Kennenlern-Termin buchen</a>
+    <a class="btn btn-ghost" href="/hoertest/">Online-Hörtest</a>
+  </PageHero>
+  <section class="section" style="padding-top: 56px">
+    <div class="wrap"><WorldOverview world="hoeren" /></div>
+  </section>
+  <CtaBand />
+</Base>

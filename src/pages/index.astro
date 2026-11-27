@@ -1,0 +1,266 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Wave from '../components/Wave.astro';
+import BookingCards from '../components/BookingCards.astro';
+import { site, openingShort } from '../data/site';
+import { img } from '../lib/images';
+import emblem from '../assets/brand/emblem-farbe.png';
+
+const steps = [
+  { n: '01', t: 'Abdruck', d: 'Ihr Ohr wird präzise abgeformt – die Basis für perfekten Sitz.', i: 'haende-otoplastik', a: 'Ohrabdruck wird zugeschnitten' },
+  { n: '02', t: 'Scan & Modellation', d: 'Digital vermessen und am Rechner für Ihr Ohr modelliert.', i: 'labor', a: 'Arbeitsplatz im Otoplastik-Labor' },
+  { n: '03', t: '3D-Druck', d: 'Schicht für Schicht entsteht Ihr Ohrstück im eigenen Labor.', i: 'druck', a: 'Frisch gedruckte Otoplastiken' },
+  { n: '04', t: 'Finish & Anpassung', d: 'Von Hand ausgearbeitet, poliert und an Ihrem Ohr angepasst.', i: 'werkzeug', a: 'Werkzeuge für die Ausarbeitung' },
+];
+---
+<Base
+  title="Hörgeräte & Hörakustikmeister in Osthofen | Hörakustik Daugsch"
+  description="Hörakustik Daugsch in Osthofen: ehrliche Hörgeräte-Beratung, Höranalyse, kostenlose Ausprobe, eigene Otoplastik-Manufaktur, In-Ear-Monitoring und Gehörschutz. Jetzt Termin buchen."
+  overlayHeader
+>
+  <!-- HERO -->
+  <section class="hero" data-world="hoeren">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/media/hero-poster.jpg" aria-hidden="true">
+      <source src="/media/hero-540.mp4" type="video/mp4" media="(max-width: 820px)" />
+      <source src="/media/hero-1080.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="label hero-label">Hörakustikmeister · Otoplastik-Manufaktur · Osthofen</span>
+      <div class="switch" role="group" aria-label="Was suchen Sie?">
+        <button type="button" data-world-btn="hoeren" aria-pressed="true">Besser hören</button>
+        <button type="button" data-world-btn="schutz" aria-pressed="false">Gehörschutz &amp; In-Ear</button>
+      </div>
+      <div class="world" data-world-panel="hoeren">
+        <h1 class="display h1">Natürlich.<br />Individuell.<br /><span class="accent">Hören.</span></h1>
+        <p class="lead">Ehrliche Beratung, moderne Hörsysteme und kostenlose Ausprobe im Alltag – persönlich vom Hörakustikmeister in Osthofen.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/termin/?leistung=kennenlernen">Kennenlern-Termin buchen</a>
+          <a class="btn btn-ghost" href="/hoertest/">Hörtest in 5 Minuten</a>
+        </div>
+      </div>
+      <div class="world" data-world-panel="schutz" hidden>
+        <p class="display h1" role="heading" aria-level="2">Laut leben.<br />Leise<br /><span class="accent">schützen.</span></p>
+        <p class="lead">In-Ear-Monitore und Schlafschutz aus meiner Manufaktur, dazu individueller Gehörschutz für Bühne, Festival, Werkstatt und Wasser.</p>
+        <div class="actions">
+          <a class="btn btn-sage" href="/termin/?leistung=gehoerschutz">Beratung buchen</a>
+          <a class="btn btn-ghost" href="/manufaktur/">Zur Manufaktur</a>
+        </div>
+      </div>
+      <button type="button" class="video-toggle" aria-label="Video pausieren">❚❚ <span>Video pausieren</span></button>
+    </div>
+    <Wave position="bottom" color="var(--surface)" layered />
+  </section>
+
+  <!-- INFO-LEISTE -->
+  <section class="infobar surface" aria-label="Auf einen Blick">
+    <div class="wrap infobar-grid">
+      <div><span class="label">Adresse</span><p>{site.address.street}<br />{site.address.zip} {site.address.city}</p></div>
+      <div><span class="label">Geöffnet</span><p>{openingShort[0]}<br />{openingShort[1]}</p></div>
+      <div><span class="label">Telefon</span><p><a href={site.phoneHref}>{site.phone}</a><br />Hausbesuche möglich</p></div>
+      <div><span class="label">Ausgezeichnet</span><p>Deutscher Hörakustik Award<br />2026 · Newcomer</p></div>
+    </div>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="framed about-img">
+        <Image src={img('guido-labor')} alt="Guido Daugsch in seinem Otoplastik-Labor" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 600px" />
+        <div class="award-badge">
+          <Image src={emblem} alt="" width={36} height={36} />
+          <div><strong>Hörakustik Award 2026</strong><span>Gewinner · Newcomer</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="label">01 — Über mich</span>
+        <h2 class="display h2">Erst zuhören.<br />Dann anpassen.</h2>
+        <p class="lead">Ich bin Guido Daugsch, Hörakustikmeister. In meinem Fachgeschäft in Osthofen stehen Mensch und Handwerk im Mittelpunkt – mit Zeit für Ihre Fragen und Lösungen, die wirklich zu Ihrem Alltag passen.</p>
+        <p class="lead">Otoplastiken, In-Ear-Monitore und Schlafschutz fertige ich in meiner eigenen Manufaktur.</p>
+        <a class="link-arrow" href="/ueber-mich/">Mehr über mich →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <span class="label">02 — Leistungen</span>
+      <h2 class="display h2" style="margin-bottom: 48px">Zwei Werkbänke. Ein Anspruch.</h2>
+      <div class="grid grid-2">
+        <a href="/hoeren/" class="world-card">
+          <Image src={img('lounge')} alt="Beratungsbereich im Fachgeschäft" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 620px" />
+          <div class="world-card-body">
+            <span class="label">Hören &amp; Hörsysteme</span>
+            <h3 class="h3">Wieder mittendrin sein.</h3>
+            <p>Höranalyse · Hörsysteme · kostenlose Ausprobe · Service &amp; Reparatur · Hausbesuche</p>
+            <span class="link-arrow">Entdecken →</span>
+          </div>
+        </a>
+        <a href="/manufaktur/" class="world-card">
+          <Image src={img('haende-otoplastik')} alt="Otoplastik wird in der Manufaktur bearbeitet" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 620px" />
+          <div class="world-card-body">
+            <span class="label">Manufaktur &amp; Gehörschutz</span>
+            <h3 class="h3">Gemacht für genau dein Ohr.</h3>
+            <p>In-Ear-Monitoring · Schlafschutz · Gehörschutz für Musik, Arbeit &amp; Freizeit</p>
+            <span class="link-arrow">Entdecken →</span>
+          </div>
+        </a>
+      </div>
+      <div class="grid grid-4" style="margin-top: 16px">
+        <a class="card" href="/hoeren/kostenlose-ausprobe/"><span class="label" style="margin:0">Kostenlos</span><strong class="card-t">Ausprobe zu Hause</strong></a>
+        <a class="card" href="/hoeren/service-reparatur/"><span class="label" style="margin:0">Auch Fremdgeräte</span><strong class="card-t">Service &amp; Reparatur</strong></a>
+        <a class="card" href="/hoeren/hausbesuche/"><span class="label" style="margin:0">Mobil</span><strong class="card-t">Hausbesuche</strong></a>
+        <a class="card card-sage" href="/wissen/kosten-krankenkasse/"><span class="label" style="margin:0">Ratgeber</span><strong class="card-t">Kosten &amp; Krankenkasse</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANUFAKTUR -->
+  <section class="section surface manufaktur">
+    <Wave position="top" color="var(--surface)" />
+    <div class="wrap">
+      <div class="m-head">
+        <div>
+          <span class="label">03 — Die Manufaktur</span>
+          <h2 class="display h2">Vom Abdruck<br />zum Unikat.</h2>
+        </div>
+        <div class="seal">Hand&shy;gefertigt<br />in Osthofen</div>
+      </div>
+      <ol class="grid grid-4 steps">
+        {steps.map((s) => (
+          <li>
+            <Image src={img(s.i)} alt={s.a} widths={[320, 560]} sizes="(max-width: 900px) 100vw, 300px" />
+            <span class="label step-n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p class="muted">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <a class="link-arrow" href="/manufaktur/">Einblick in die Manufaktur →</a>
+    </div>
+  </section>
+
+  <!-- HÖRTEST -->
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="label">04 — Online-Hörtest</span>
+        <h2 class="display h2">Wie gut hören Sie?</h2>
+        <p class="lead">Kopfhörer auf, fünf Minuten Zeit – Sie erhalten eine erste Einschätzung und auf Wunsch direkt einen passenden Termin. Der Test ersetzt keine Höranalyse beim Meister.</p>
+        <a class="btn btn-light" href="/hoertest/">Hörtest starten</a>
+      </div>
+      <div class="test-preview" aria-hidden="true">
+        <span class="label">Schritt 3 von 8 · Linkes Ohr · 4.000 Hz</span>
+        <p class="tp-q">Hören Sie den Ton?</p>
+        <div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i class="on" style="height:85%"></i><i style="height:40%"></i><i style="height:20%"></i><i style="height:12%"></i></div>
+        <div class="tp-btns"><span class="btn btn-sage">Ja, höre ich</span><span class="btn btn-ghost">Nein</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMIN -->
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <span class="label">05 — Termin</span>
+      <h2 class="display h2">Worum geht es bei Ihnen?</h2>
+      <p class="lead" style="margin: 16px 0 40px">Wählen Sie Ihr Anliegen – danach sehen Sie direkt freie Termine.</p>
+      <BookingCards />
+      <p class="muted" style="margin-top: 28px">Lieber persönlich? <a href={site.phoneHref}>{site.phone}</a> · oder schreiben Sie mir im Chat.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: max(720px, 100svh); display: flex; align-items: flex-end; overflow: hidden; background: var(--bg) url('/media/hero-poster.jpg') center/cover; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+  .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,21,19,0.8) 0%, rgba(15,21,19,0.35) 42%, rgba(15,21,19,0.92) 100%); }
+  .hero-inner { position: relative; z-index: 2; width: 100%; padding-top: 140px; padding-bottom: clamp(140px, 16vw, 200px); }
+  .hero-label { color: var(--sage-1); }
+  .switch { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 28px; border: 1px solid rgba(183,198,194,0.35); border-radius: var(--radius); background: rgba(15,21,19,0.5); }
+  .switch button { font: 600 15px var(--font); padding: 11px 18px; border: 0; border-radius: var(--radius-s); background: transparent; color: var(--text-2); cursor: pointer; min-height: 44px; }
+  .switch button[aria-pressed='true'] { background: var(--text); color: var(--ink); font-weight: 700; }
+  .world .lead { max-width: 580px; margin: 28px 0 36px; color: #D5DEDB; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .video-toggle { position: absolute; right: var(--gutter); bottom: clamp(120px, 14vw, 180px); background: rgba(15,21,19,0.5); color: var(--text-2); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 8px 12px; font: 500 13px var(--font); cursor: pointer; }
+  @media (max-width: 820px) { .video-toggle span { display: none; } .video-toggle { right: 16px; } }
+
+  /* Info-Leiste */
+  .infobar { border-bottom: 1px solid var(--line); }
+  .infobar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .infobar-grid > div { padding: 28px 24px; border-left: 1px solid var(--line); }
+  .infobar-grid > div:first-child { border-left: 0; padding-left: 0; }
+  .infobar .label { margin-bottom: 6px; }
+  .infobar p { margin: 0; color: var(--text-2); font-size: 16px; line-height: 1.7; }
+  @media (max-width: 820px) { .infobar-grid > div { border-left: 0; padding: 18px 0; border-bottom: 1px solid var(--line); } }
+
+  /* Über mich */
+  .about-img { position: relative; }
+  .award-badge { position: absolute; left: -16px; bottom: 56px; display: flex; gap: 12px; align-items: center; background: var(--text); color: var(--ink); border-radius: var(--radius); padding: 14px 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+  .award-badge strong { display: block; font-size: 15px; }
+  .award-badge span { font-size: 13px; color: #3E5A52; }
+  .split .h2 { margin-bottom: 24px; }
+  .split .lead { margin: 0 0 20px; }
+
+  /* Welten-Karten */
+  .world-card { position: relative; display: block; min-height: 520px; border-radius: var(--radius); overflow: hidden; color: var(--text); text-decoration: none; }
+  .world-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  .world-card:hover img { transform: scale(1.03); }
+  .world-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,21,19,0) 30%, rgba(15,21,19,0.95) 100%); }
+  .world-card-body { position: absolute; z-index: 1; left: 36px; right: 36px; bottom: 36px; }
+  .world-card-body .label { color: var(--sage-1); margin-bottom: 10px; }
+  .world-card-body p { color: #D5DEDB; margin: 12px 0 16px; font-size: 17px; }
+  .card-t { font-size: 19px; }
+  .card-sage { background: var(--sage-2); color: var(--ink); border-color: var(--sage-2); }
+  .card-sage .label { color: var(--green-dark); }
+  a.card-sage:hover { color: var(--ink); background: var(--sage-1); }
+
+  /* Manufaktur */
+  .manufaktur { position: relative; margin-top: 80px; }
+  .m-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 56px; }
+  .steps { list-style: none; padding: 0; margin: 0 0 40px; }
+  .steps li { border-top: 1px solid var(--sage-3); padding-top: 24px; }
+  .steps img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-s); margin-bottom: 20px; }
+  .step-n { margin-bottom: 6px; }
+  .steps h3 { font-size: 22px; margin-bottom: 8px; }
+  .steps p { margin: 0; font-size: 16px; }
+
+  /* Hörtest-Vorschau */
+  .test-preview { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 40px; }
+  .tp-q { font-size: 24px; font-weight: 700; margin: 0 0 28px; }
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 140px; margin-bottom: 28px; }
+  .bars i { flex: 1; background: var(--green-dark); border-radius: 3px; }
+  .bars i:nth-child(-n+2) { background: var(--green); }
+  .bars i.on { background: var(--sage-2); }
+  .tp-btns { display: flex; gap: 12px; }
+  .tp-btns .btn { flex: 1; }
+</style>
+
+<script>
+  // Umschalter „Besser hören“ / „Gehörschutz & In-Ear“
+  const hero = document.querySelector<HTMLElement>('.hero');
+  document.querySelectorAll<HTMLButtonElement>('[data-world-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const w = btn.dataset.worldBtn!;
+      hero?.setAttribute('data-world', w);
+      document.querySelectorAll<HTMLButtonElement>('[data-world-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll<HTMLElement>('[data-world-panel]').forEach((p) => (p.hidden = p.dataset.worldPanel !== w));
+    });
+  });
+
+  // Video: Pause-Knopf + reduzierte Bewegung respektieren
+  const video = document.querySelector<HTMLVideoElement>('.hero-video');
+  const toggle = document.querySelector<HTMLButtonElement>('.video-toggle');
+  const setLabel = () => {
+    if (!video || !toggle) return;
+    const paused = video.paused;
+    toggle.innerHTML = paused ? '▶ <span>Video abspielen</span>' : '❚❚ <span>Video pausieren</span>';
+    toggle.setAttribute('aria-label', paused ? 'Video abspielen' : 'Video pausieren');
+  };
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+  toggle?.addEventListener('click', () => { if (!video) return; video.paused ? video.play() : video.pause(); setLabel(); });
+  video?.addEventListener('play', setLabel);
+  video?.addEventListener('pause', setLabel);
+</script>

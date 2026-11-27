@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+interface Props { title?: string; text?: string; href?: string; button?: string }
+const {
+  title = 'Lassen Sie uns über Ihr Hören sprechen.',
+  text = 'Online buchen, anrufen oder einfach im Chat schreiben – ich freue mich auf Sie.',
+  href = '/termin/',
+  button = 'Termin vereinbaren',
+} = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 class="display h2">{title}</h2>
+        <p class="lead">{text}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href={href}>{button}</a>
+        <a class="btn btn-ghost" href={site.phoneHref}>{site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; background: linear-gradient(135deg, var(--green-dark), var(--surface) 70%); }
+  .cta > div:first-child { flex: 1 1 480px; }
+  .lead { margin: 16px 0 0; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>

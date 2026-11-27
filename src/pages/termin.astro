@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import BookingCards from '../components/BookingCards.astro';
+import { bookingServices, bookingUrl, site, type BookingKey } from '../data/site';
+
+const keys = Object.keys(bookingServices) as BookingKey[];
+const urls = Object.fromEntries(keys.map((k) => [k, { url: bookingUrl(k), title: bookingServices[k].title }]));
+---
+<Base
+  title="Termin online buchen"
+  description="Termin bei Hörakustik Daugsch in Osthofen online buchen: Kennenlern-Termin, Höranalyse, Hörsystem-Beratung, Service, Gehörschutz oder In-Ear-Monitoring."
+>
+  <section class="section" style="padding-top: 72px">
+    <div class="wrap">
+      <span class="label">Termin buchen</span>
+      <h1 class="display h2">Worum geht es bei Ihnen?</h1>
+      <p class="lead" style="margin: 16px 0 40px; max-width: 640px">Wählen Sie Ihr Anliegen – danach sehen Sie direkt freie Termine. Ihre Anfrage bestätige ich persönlich.</p>
+
+      <div id="auswahl">
+        <BookingCards keys={keys} />
+        <p class="muted" style="margin-top: 28px">Sie sind unsicher? Wählen Sie den <a href="?leistung=kennenlernen">Kennenlern-Termin</a> oder rufen Sie an: <a href={site.phoneHref}>{site.phone}</a></p>
+      </div>
+
+      <div id="kalender" hidden>
+        <div class="cal-head">
+          <div>
+            <span class="label" style="margin-bottom:6px">Ihre Auswahl</span>
+            <h2 class="h3" id="kalender-titel"></h2>
+          </div>
+          <a href="/termin/" class="btn btn-ghost">Andere Leistung wählen</a>
+        </div>
+        <div class="cal-frame">
+          <iframe id="mto" title="Terminbuchung über MeinTermin.online" scrolling="no" loading="lazy"></iframe>
+        </div>
+        <p class="muted small">Die Terminbuchung erfolgt über MeinTermin.online (opta data focus GmbH). Es gelten deren <a href="https://app.meintermin.online/Terminnehmer/Medium/Datenschutzerklaerung?unternehmenId=12d9a196-3725-4b1f-8e1b-a233c47cf1d6" target="_blank" rel="noopener">Datenschutzhinweise</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ urls }}>
+  const params = new URLSearchParams(location.search);
+  const key = params.get('leistung');
+  if (key && urls[key]) {
+    document.getElementById('auswahl').hidden = true;
+    document.getElementById('kalender').hidden = false;
+    document.getElementById('kalender-titel').textContent = urls[key].title;
+    const iframe = document.getElementById('mto');
+    iframe.src = urls[key].url;
+    // Höhe automatisch anpassen (Nachricht von MeinTermin.online)
+    window.addEventListener('message', (e) => {
+      if (e.origin !== 'https://app.meintermin.online') return;
+      if (e.data && e.data.frameHeight) iframe.style.height = e.data.frameHeight + 'px';
+    });
+  }
+</script>
+
+<style>
+  .cal-head { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
+  .cal-frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--green-dark); }
+  #mto { width: 100%; min-height: 720px; border: 0; display: block; }
+  .small { font-size: 14px; margin-top: 16px; }
+</style>

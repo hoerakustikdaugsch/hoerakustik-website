@@ -1,0 +1,22 @@
+/**
+ * HÄUFIGE FRAGEN (FAQ)
+ * Neue Frage = neuer Eintrag. Diese Liste wird später auch als Wissensbasis
+ * für den KI-Chat genutzt.
+ * ⚠ Bitte fachlich prüfen, bevor die Website live geht.
+ */
+export type Faq = { q: string; a: string; topic: string };
+
+export const faqTopics = ['Hören & Hörverlust', 'Hörsysteme', 'Kosten', 'Service', 'Gehörschutz & Manufaktur'];
+
+export const faqs: Faq[] = [
+  { topic: 'Hören & Hörverlust', q: 'Woran erkenne ich, dass ich schlechter höre?', a: 'Typische Anzeichen sind häufiges Nachfragen, ein lauter gestellter Fernseher oder Mühe, Gesprächen in Gesellschaft zu folgen. Oft bemerken Angehörige die Veränderung zuerst. Eine Höranalyse schafft Klarheit.' },
+  { topic: 'Hören & Hörverlust', q: 'Wie lange dauert eine Höranalyse?', a: 'Für eine ausführliche Höranalyse inklusive Gespräch und Erklärung der Ergebnisse planen wir etwa 60 Minuten ein.' },
+  { topic: 'Hörsysteme', q: 'Kann ich Hörsysteme vor dem Kauf ausprobieren?', a: 'Ja. Sie testen Hörsysteme kostenfrei in Ihrem gewohnten Alltag und entscheiden erst, wenn Sie zufrieden sind.' },
+  { topic: 'Hörsysteme', q: 'Sind Sie an bestimmte Hersteller gebunden?', a: 'Nein. Ich berate unabhängig und wähle mit Ihnen das Hörsystem, das am besten zu Ihrem Hören und Ihrem Alltag passt.' },
+  { topic: 'Kosten', q: 'Was kostet ein Hörgerät?', a: 'Das hängt von Ihrem Hörverlust und Ihren Ansprüchen ab. Mit ärztlicher Verordnung beteiligt sich die gesetzliche Krankenkasse an den Kosten; es gibt auch Versorgungen ohne private Mehrkosten. Ich erkläre Ihnen alle Möglichkeiten transparent.' },
+  { topic: 'Kosten', q: 'Brauche ich ein Rezept vom HNO-Arzt?', a: 'Für eine Kostenbeteiligung der Krankenkasse benötigen Sie eine ohrenärztliche Verordnung. Eine Höranalyse bei mir ist auch ohne Verordnung möglich.' },
+  { topic: 'Service', q: 'Reparieren Sie auch Hörgeräte, die ich nicht bei Ihnen gekauft habe?', a: 'Ja. Ich prüfe und repariere auch Fremdgeräte und optimiere bestehende Versorgungen.' },
+  { topic: 'Service', q: 'Machen Sie Hausbesuche?', a: 'Ja. Wenn der Weg ins Geschäft schwerfällt, komme ich zu Ihnen nach Hause oder in die Pflegeeinrichtung.' },
+  { topic: 'Gehörschutz & Manufaktur', q: 'Was ist eine Otoplastik?', a: 'Eine Otoplastik ist ein individuell nach Ihrem Ohrabdruck gefertigtes Ohrstück – zum Beispiel für Hörsysteme, In-Ear-Monitore oder Schlafschutz. Ich fertige Otoplastiken in meiner eigenen Manufaktur.' },
+  { topic: 'Gehörschutz & Manufaktur', q: 'Wie lange dauert die Fertigung von In-Ears oder Schlafschutz?', a: '[Bitte ergänzen: typische Fertigungsdauer]' },
+];

@@ -1,0 +1,44 @@
+/* ==========================================================
+   Design für MeinTermin.online (Terminbuchung im iFrame)
+   Wird im MeinTermin-Dashboard unter Design → Experte →
+   „Url für ein eigenes CSS“ verlinkt:
+   https://www.hoerakustik-daugsch.de/meintermin.css
+   Schrift: Asap (über „Url für das Schriftarten CSS“, z. B. Google Fonts)
+   ⚠ Startversion – wird nach dem Livegang am echten Formular feinjustiert.
+   ========================================================== */
+
+html, body, .container-fluid {
+  background-color: #1B493B !important;
+  color: #EEF2F0 !important;
+  font-family: 'Asap', system-ui, sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6, label, legend { color: #EEF2F0 !important; font-family: inherit !important; }
+
+a { color: #B7C6C2 !important; }
+a:hover { color: #FFFFFF !important; }
+
+.btn, button, input[type='submit'] {
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  border-radius: 4px !important;
+}
+.btn-primary, .btn-success, input[type='submit'] {
+  background-color: #EEF2F0 !important;
+  border-color: #EEF2F0 !important;
+  color: #0F1513 !important;
+}
+.btn-primary:hover, .btn-success:hover { background-color: #FFFFFF !important; }
+
+input, select, textarea, .form-control {
+  background-color: #132621 !important;
+  color: #EEF2F0 !important;
+  border: 1px solid rgba(183, 198, 194, 0.35) !important;
+  border-radius: 4px !important;
+}
+
+.card, .panel, .list-group-item, table, .table td, .table th {
+  background-color: #132621 !important;
+  color: #EEF2F0 !important;
+  border-color: rgba(183, 198, 194, 0.2) !important;
+}

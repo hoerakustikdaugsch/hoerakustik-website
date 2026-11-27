@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorldOverview from '../../components/WorldOverview.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { img } from '../../lib/images';
+
+const gallery = [
+  ['haende-otoplastik', 'Ohrabdruck wird zugeschnitten'],
+  ['druck', 'Frisch gedruckte Otoplastiken'],
+  ['labor-drucker', '3D-Drucker im Labor'],
+  ['werkzeug-2', 'Werkzeuge an der Werkbank'],
+  ['labor-geraet', 'Laborgerät zur Ausarbeitung'],
+  ['labor-sortiment', 'Materialsortiment'],
+  ['tablett', 'Fertige Ohrstücke auf dem Holztablett'],
+  ['guido-labor', 'Guido Daugsch im Labor'],
+];
+---
+<Base
+  title="Otoplastik-Manufaktur, In-Ear-Monitoring & Gehörschutz – Osthofen"
+  description="Eigene Otoplastik-Manufaktur in Osthofen: Otoplastiken für Hörsysteme, In-Ear-Monitore und Schlafschutz aus eigener Fertigung, dazu individueller Gehörschutz."
+  image={img('haende-otoplastik')}
+  overlayHeader
+>
+  <PageHero
+    label="Manufaktur & Gehörschutz"
+    title="Gemacht für genau dein Ohr."
+    lead="Otoplastiken, In-Ear-Monitore und Schlafschutz entstehen in meinem Labor – direkt neben dem Beratungsraum. Vom Abdruck bis zum fertigen Unikat."
+    image={img('haende-otoplastik')}
+    imageAlt="Hände bearbeiten eine Otoplastik"
+    handmade
+  >
+    <a class="btn btn-sage" href="/termin/?leistung=gehoerschutz">Beratung buchen</a>
+    <a class="btn btn-ghost" href="/termin/?leistung=in-ear">In-Ear-Beratung</a>
+  </PageHero>
+
+  <section class="section" style="padding-top: 56px">
+    <div class="wrap"><WorldOverview world="manufaktur" /></div>
+  </section>
+
+  <section class="section surface">
+    <div class="wrap">
+      <span class="label">Einblicke ins Labor</span>
+      <h2 class="display h2" style="margin-bottom: 40px">Handwerk, das man sieht.</h2>
+      <div class="gallery">
+        {gallery.map(([name, alt]) => (
+          <Image src={img(name)} alt={alt} widths={[360, 640]} sizes="(max-width: 900px) 50vw, 320px" />
+        ))}
+      </div>
+      <!-- Platz für Videos aus der Manufaktur, Materialien, Farbvarianten -->
+    </div>
+  </section>
+
+  <CtaBand title="Dein Ohr. Dein Unikat." text="Lass uns über dein Projekt sprechen – ob Bühne, Schlaf oder Hörsystem." href="/termin/?leistung=in-ear" button="Beratung buchen" />
+</Base>
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 260px), 1fr)); gap: 12px; }
+  .gallery img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius-s); }
+</style>

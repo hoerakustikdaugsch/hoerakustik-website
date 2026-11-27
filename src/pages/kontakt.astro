@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, openingHours, openingNote } from '../data/site';
+---
+<Base
+  title="Kontakt & Anfahrt – Hörakustik Daugsch Osthofen"
+  description="So erreichen Sie Hörakustik Daugsch: Ludwig-Schwamb-Straße 19, 67574 Osthofen · Telefon 06242 5069744 · Öffnungszeiten, Anfahrt und Kontakt."
+>
+  <PageHero label="Kontakt" title="Schön, dass Sie da sind." lead="Ob Termin, Frage oder einfach ein erstes Gespräch – ich freue mich auf Sie." />
+  <section class="section" style="padding-top: 0">
+    <div class="wrap grid grid-3">
+      <div class="card">
+        <span class="label" style="margin:0">Besuchen</span>
+        <p>{site.name}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+        <a class="link-arrow" href={site.mapsUrl} target="_blank" rel="noopener">Route planen →</a>
+      </div>
+      <div class="card">
+        <span class="label" style="margin:0">Öffnungszeiten</span>
+        <table class="hours">
+          <tbody>
+            {openingHours.map((h) => <tr><th scope="row">{h.label}</th><td>{h.open}–{h.close} Uhr</td></tr>)}
+            <tr><th scope="row">Sa · So</th><td>geschlossen</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size: 15px">{openingNote}</p>
+      </div>
+      <div class="card">
+        <span class="label" style="margin:0">Schreiben &amp; anrufen</span>
+        <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <a class="btn btn-light" href="/termin/">Termin buchen</a>
+      </div>
+    </div>
+    <!-- Platz für Karte (datenschutzfreundlich per Klick laden), Parkhinweise, Rückruf-Formular -->
+  </section>
+</Base>
+
+<style>
+  .card p { margin: 0; color: var(--text-2); }
+  .hours { border-collapse: collapse; width: 100%; font-size: 16px; }
+  .hours th { text-align: left; font-weight: 500; color: var(--text-2); padding: 4px 0; }
+  .hours td { text-align: right; color: var(--text); }
+</style>

@@ -1,0 +1,29 @@
+---
+/** Leistungskarten für die Terminbuchung – führen direkt in den passenden Kalender. */
+import { bookingServices, type BookingKey } from '../data/site';
+interface Props { keys?: BookingKey[] }
+const { keys = ['kennenlernen', 'hoeranalyse', 'neuversorgung', 'service', 'gehoerschutz', 'in-ear'] } = Astro.props;
+---
+<div class="booking-grid">
+  {keys.map((k) => {
+    const s = bookingServices[k];
+    return (
+      <a href={`/termin/?leistung=${k}`} class="b-card">
+        <span class="label">{s.minutes} Min</span>
+        <span class="t">{s.title}</span>
+        <span class="d">{s.text}</span>
+        <span class="go" aria-hidden="true">Freie Termine →</span>
+      </a>
+    );
+  })}
+</div>
+
+<style>
+  .booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .b-card { background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text); transition: background 0.2s; }
+  .b-card:hover { background: var(--surface-2); color: var(--text); }
+  .b-card .label { margin: 0; }
+  .t { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .d { font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .go { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--sage-1); font-size: 15px; }
+</style>

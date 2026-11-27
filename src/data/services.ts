@@ -1,0 +1,110 @@
+/**
+ * LEISTUNGEN
+ * ----------
+ * Jede Leistung bekommt automatisch eine eigene Unterseite.
+ * world: 'hoeren' → /hoeren/<slug>/   ·   world: 'manufaktur' → /manufaktur/<slug>/
+ * handmade: true → Siegel „Handgefertigt in Osthofen“ (nur bei echter Eigenfertigung!)
+ * image: Dateiname aus src/assets/img (ohne .jpg)
+ */
+import type { BookingKey } from './site';
+
+export type Service = {
+  slug: string;
+  world: 'hoeren' | 'manufaktur';
+  title: string;
+  kicker: string;
+  seoTitle: string;
+  description: string;
+  lead: string;
+  points: string[];
+  image: string;
+  booking: BookingKey;
+  handmade?: boolean;
+};
+
+export const services: Service[] = [
+  /* -------- Hören & Hörsysteme -------- */
+  {
+    slug: 'hoeranalyse', world: 'hoeren', title: 'Höranalyse', kicker: 'Hören verstehen',
+    seoTitle: 'Höranalyse & Hörtest in Osthofen',
+    description: 'Ausführliche Höranalyse beim Hörakustikmeister in Osthofen: modernes Messverfahren, individuelles Hörprofil und transparente Erklärung der Ergebnisse.',
+    lead: 'Mit einer ausführlichen Höranalyse verschaffe ich mir ein genaues Bild Ihres Hörvermögens. Die Ergebnisse erkläre ich Ihnen verständlich – sie sind die Grundlage für jede weitere Entscheidung.',
+    points: ['Ausführliches Gespräch über Ihren Hör-Alltag', 'Moderne Messungen in ruhiger Atmosphäre', 'Ihr persönliches Hörprofil – transparent erklärt', 'Klare Empfehlung, ohne Verkaufsdruck'],
+    image: 'beratung', booking: 'hoeranalyse',
+  },
+  {
+    slug: 'hoersysteme', world: 'hoeren', title: 'Hörsysteme', kicker: 'Beratung & Anpassung',
+    seoTitle: 'Hörgeräte & Hörsysteme in Osthofen',
+    description: 'Ehrliche, unabhängige Hörgeräte-Beratung und präzise Anpassung in Osthofen – vom Hörakustikmeister mit eigener Otoplastik-Manufaktur.',
+    lead: 'Gemeinsam finden wir das Hörsystem, das zu Ihrem Leben passt. Ich berate Sie ehrlich und unabhängig und passe Ihr Hörsystem präzise an Ihr Hörvermögen an.',
+    points: ['Unabhängige Beratung über verschiedene Hersteller', 'Neuversorgung und Folgeversorgung', 'Präzise Anpassung in mehreren Schritten', 'Individuelle Ohrstücke aus eigener Manufaktur'],
+    image: 'tablett', booking: 'neuversorgung',
+  },
+  {
+    slug: 'kostenlose-ausprobe', world: 'hoeren', title: 'Kostenlose Ausprobe', kicker: 'Im eigenen Alltag testen',
+    seoTitle: 'Hörgeräte kostenlos ausprobieren in Osthofen',
+    description: 'Testen Sie Hörsysteme kostenlos in Ihrem gewohnten Alltag – zu Hause, bei der Arbeit, mit Familie und Freunden. Sie entscheiden erst, wenn alles passt.',
+    lead: 'Ein Hörsystem muss sich im echten Leben bewähren. Deshalb testen Sie es kostenfrei in Ihrer gewohnten Umgebung – und entscheiden erst, wenn Sie wirklich zufrieden sind.',
+    points: ['Ausprobe zu Hause und im Alltag', 'Regelmäßige Feinanpassung während der Testphase', 'Vergleich verschiedener Lösungen möglich', 'Entscheidung ohne Druck'],
+    image: 'lounge', booking: 'kennenlernen',
+  },
+  {
+    slug: 'service-reparatur', world: 'hoeren', title: 'Service & Reparatur', kicker: 'Auch für Fremdgeräte',
+    seoTitle: 'Hörgeräte-Service & Reparatur in Osthofen – auch Fremdgeräte',
+    description: 'Wartung, Reinigung, Feinanpassung und Reparatur von Hörsystemen in Osthofen – auch wenn Sie Ihr Hörgerät nicht bei mir gekauft haben.',
+    lead: 'Damit Ihr Hörsystem zuverlässig funktioniert, kümmere ich mich um Wartung, Reinigung und Feinanpassung. Reparaturen übernehme ich auch für Hörsysteme, die nicht bei mir gekauft wurden.',
+    points: ['Regelmäßige Kontrolle und Reinigung', 'Prüfung und Reparatur – auch von Fremdgeräten', 'Optimierung unzufriedener Versorgungen', 'Pflegeprodukte, Batterien und Zubehör vor Ort'],
+    image: 'labor-geraet', booking: 'service',
+  },
+  {
+    slug: 'hausbesuche', world: 'hoeren', title: 'Hausbesuche', kicker: 'Hörakustik zu Hause',
+    seoTitle: 'Hörakustiker Hausbesuch in Osthofen und Umgebung',
+    description: 'Sie sind nicht mobil? Ich komme zu Ihnen nach Hause oder in die Pflegeeinrichtung – alle Leistungen sind auch im gewohnten Umfeld möglich.',
+    lead: 'Wenn der Weg ins Geschäft schwerfällt, komme ich zu Ihnen. Beratung, Anpassung und Service sind auch in Ihrem gewohnten Umfeld möglich.',
+    points: ['Besuch zu Hause oder in der Pflegeeinrichtung', 'Beratung, Anpassung und Service vor Ort', 'Angehörige sind herzlich willkommen', 'Termin einfach telefonisch vereinbaren'],
+    image: 'guido-tisch', booking: 'kennenlernen',
+  },
+  {
+    slug: 'finanzierung-versicherung', world: 'hoeren', title: 'Finanzierung & Versicherung', kicker: 'Sicher versorgt',
+    seoTitle: 'Hörgeräte finanzieren & versichern',
+    description: 'Beratung zu Versicherungslösungen und Finanzierungsmodellen für Hörsysteme bei Hörakustik Daugsch in Osthofen.',
+    lead: 'Gutes Hören soll nicht am Budget scheitern. Ich berate Sie zu passenden Versicherungslösungen und flexiblen Finanzierungsmodellen für Ihre Hörsysteme.',
+    points: ['Versicherung gegen Verlust und Beschädigung', 'Flexible Finanzierungsmodelle', 'Transparente Kostenübersicht', 'Unterstützung bei Krankenkassen-Fragen'],
+    image: 'pflege', booking: 'kennenlernen',
+  },
+  /* -------- Manufaktur & Gehörschutz -------- */
+  {
+    slug: 'otoplastiken', world: 'manufaktur', title: 'Otoplastiken für Hörsysteme', kicker: 'Eigene Fertigung',
+    seoTitle: 'Otoplastiken aus eigener Manufaktur – Osthofen',
+    description: 'Individuelle Otoplastiken für Hörsysteme, gefertigt in der eigenen Manufaktur von Hörakustik Daugsch in Osthofen – für perfekten Sitz und besten Klang.',
+    lead: 'Ein Hörsystem ist nur so gut wie sein Sitz im Ohr. Deshalb fertige ich Otoplastiken in meiner eigenen Manufaktur – vom Abdruck bis zum fertigen Ohrstück.',
+    points: ['Präziser Ohrabdruck', 'Digitale Modellation und 3D-Druck im eigenen Labor', 'Von Hand ausgearbeitet und angepasst', 'Schnelle Anpassung, kurze Wege'],
+    image: 'haende-otoplastik', booking: 'anpassung', handmade: true,
+  },
+  {
+    slug: 'in-ear-monitoring', world: 'manufaktur', title: 'In-Ear-Monitoring', kicker: 'Für Bühne & Studio',
+    seoTitle: 'Individuelle In-Ear-Monitore für Musiker – Osthofen',
+    description: 'Individuell gefertigte In-Ear-Monitore für Musiker, Sänger, DJs und Sportler – aus der eigenen Manufaktur in Osthofen.',
+    lead: 'Für Musiker, Sänger und alle, die ihren Sound ernst nehmen: In-Ear-Monitore, maßgefertigt in meiner Manufaktur – mit sicherem Sitz und hohem Tragekomfort.',
+    points: ['Maßgefertigt nach deinem Ohrabdruck', 'Sicherer Sitz auch bei Bewegung', 'Schützt dein Gehör auf der Bühne', 'Persönliche Beratung zu Systemen und Klang'],
+    image: 'druck', booking: 'in-ear', handmade: true,
+  },
+  {
+    slug: 'schlafschutz', world: 'manufaktur', title: 'Schlafschutz', kicker: 'Ruhe für die Nacht',
+    seoTitle: 'Individueller Schlafschutz nach Maß – Osthofen',
+    description: 'Maßgefertigter Gehörschutz zum Schlafen aus der eigenen Manufaktur – bequem, leise, passgenau.',
+    lead: 'Schnarchen, Straßenlärm, Schichtarbeit? Maßgefertigter Schlafschutz aus meiner Manufaktur sitzt bequem die ganze Nacht – und sorgt für Ruhe.',
+    points: ['Angenehm weich und passgenau', 'Bequem auch für Seitenschläfer', 'Langlebig und leicht zu reinigen', 'Gefertigt in Osthofen'],
+    image: 'labor-material', booking: 'gehoerschutz', handmade: true,
+  },
+  {
+    slug: 'gehoerschutz', world: 'manufaktur', title: 'Gehörschutz', kicker: 'Musik · Arbeit · Freizeit',
+    seoTitle: 'Individueller Gehörschutz in Osthofen – Musik, Arbeit, Freizeit',
+    description: 'Individuell angepasster Gehörschutz für Konzerte, Festivals, Werkstatt, Motorrad und Wasser – Beratung und Ohrabdruck beim Hörakustikmeister in Osthofen.',
+    lead: 'Laut leben, leise schützen: Ich berate dich zu individuellem Gehörschutz – abgestimmt auf Konzert, Festival, Werkstatt, Motorrad oder Schwimmen. Ohrabdruck und Anpassung erfolgen bei mir im Geschäft.',
+    points: ['Musiker- und Festival-Gehörschutz mit klarem Klang', 'Gehörschutz für Arbeit und Handwerk', 'Schwimm- und Motorrad-Gehörschutz', 'Ohrabdruck, Beratung und Anpassung im Haus'],
+    image: 'werkzeug', booking: 'gehoerschutz',
+  },
+];
+
+export const servicesByWorld = (world: Service['world']) => services.filter((s) => s.world === world);

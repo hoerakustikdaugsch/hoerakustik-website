@@ -1,0 +1,34 @@
+---
+/** Übersichtsseite einer „Welt“ (Hören bzw. Manufaktur) mit allen Leistungen als Bildkarten. */
+import { Image } from 'astro:assets';
+import { img } from '../lib/images';
+import { servicesByWorld, type Service } from '../data/services';
+interface Props { world: Service['world'] }
+const { world } = Astro.props;
+const base = world === 'hoeren' ? '/hoeren/' : '/manufaktur/';
+const list = servicesByWorld(world);
+---
+<div class="grid grid-3">
+  {list.map((s) => (
+    <a class="svc" href={`${base}${s.slug}/`}>
+      <Image src={img(s.image)} alt="" widths={[400, 700]} sizes="(max-width: 900px) 100vw, 400px" />
+      <div class="svc-body">
+        <span class="label">{s.kicker}{s.handmade ? ' · Eigene Fertigung' : ''}</span>
+        <h2 class="t">{s.title}</h2>
+        <p class="muted">{s.lead.split('. ')[0]}.</p>
+        <span class="link-arrow">Mehr erfahren →</span>
+      </div>
+    </a>
+  ))}
+</div>
+
+<style>
+  .svc { display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid rgba(183,198,194,0.14); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--text); transition: border-color 0.2s; }
+  .svc:hover { border-color: var(--sage-3); color: var(--text); }
+  .svc img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .svc-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+  .svc-body .label { margin-bottom: 10px; }
+  .t { font-size: 24px; margin-bottom: 10px; }
+  .svc-body p { margin: 0 0 20px; font-size: 16px; }
+  .svc-body .link-arrow { margin-top: auto; }
+</style>

@@ -1,0 +1,99 @@
+---
+import '@fontsource/asap/400.css';
+import '@fontsource/asap/500.css';
+import '@fontsource/asap/600.css';
+import '@fontsource/asap/700.css';
+import '@fontsource/asap/400-italic.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactRail from '../components/ContactRail.astro';
+import ChatWidget from '../components/ChatWidget.astro';
+import { site, openingHours } from '../data/site';
+import defaultOg from '../assets/img/guido-logo.jpg';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  overlayHeader?: boolean;
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
+}
+const { title, description, image = defaultOg, overlayHeader = false, noindex = false, schema = [] } = Astro.props;
+
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await getImage({ src: image, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+const ogUrl = new URL(og.src, site.url).href;
+
+const dayNames = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const business = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalBusiness', 'LocalBusiness'],
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  slogan: site.claim,
+  url: site.url,
+  telephone: '+49 6242 5069744',
+  email: site.email,
+  image: ogUrl,
+  founder: { '@type': 'Person', name: site.owner, jobTitle: site.title },
+  foundingDate: String(site.founded),
+  award: site.award,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.zip,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    addressCountry: site.address.country,
+  },
+  openingHoursSpecification: openingHours.map((h) => ({
+    '@type': 'OpeningHoursSpecification', dayOfWeek: dayNames[h.day], opens: h.open, closes: h.close,
+  })),
+  sameAs: [site.social.instagram, site.social.facebook],
+};
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#0F1513" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <Header overlay={overlayHeader} />
+  <main id="inhalt">
+    <slot />
+  </main>
+  <Footer />
+  <ContactRail />
+  <ChatWidget />
+</body>
+</html>
+
+<style is:global>
+  @media (max-width: 820px) { body { padding-bottom: 62px; } }
+</style>

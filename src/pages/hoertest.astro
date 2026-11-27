@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base
+  title="Online-Hörtest – kostenlos in 5 Minuten"
+  description="Kostenloser Online-Hörtest von Hörakustik Daugsch: Mit Kopfhörern in wenigen Minuten eine erste Einschätzung Ihres Hörvermögens erhalten."
+>
+  <PageHero label="Online-Hörtest" title="Wie gut hören Sie?" lead="Kopfhörer auf, fünf Minuten Zeit – und Sie erhalten eine erste Einschätzung Ihres Hörvermögens." />
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="placeholder">
+        <span class="label">In Arbeit</span>
+        <p class="lead">Der Hörtest wird gerade gebaut. Bis dahin messe ich Ihr Gehör gern persönlich – genauer als jeder Online-Test.</p>
+        <a class="btn btn-light" href="/termin/?leistung=hoeranalyse">Höranalyse buchen</a>
+      </div>
+      <p class="muted small">Hinweis: Ein Online-Hörtest ersetzt keine Höranalyse beim Hörakustiker oder eine ärztliche Untersuchung.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .placeholder { border: 1px dashed var(--sage-3); border-radius: var(--radius); padding: clamp(32px, 5vw, 64px); }
+  .placeholder .lead { margin: 0 0 28px; max-width: 640px; }
+  .small { font-size: 14px; margin-top: 16px; }
+</style>

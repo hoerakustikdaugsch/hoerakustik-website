@@ -71,11 +71,16 @@ export const services: Service[] = [
     image: 'ausprobe', focus: 'center 50%', booking: 'kennenlernen',
   },
   {
-    slug: 'service-reparatur', world: 'hoeren', title: 'Service & Reparatur', kicker: 'Auch für Fremdgeräte',
+    slug: 'service-reparatur', world: 'hoeren', title: 'Service & Reparatur', kicker: 'Auch wenn Sie nicht bei mir gekauft haben',
     seoTitle: 'Hörgeräte-Service & Reparatur in Osthofen – auch Fremdgeräte',
-    description: 'Wartung, Reinigung, Feinanpassung und Reparatur von Hörsystemen in Osthofen – auch wenn Sie Ihr Hörgerät nicht bei mir gekauft haben.',
-    lead: 'Damit Ihr Hörsystem zuverlässig funktioniert, kümmere ich mich um Wartung, Reinigung und Feinanpassung. Reparaturen übernehme ich auch für Hörsysteme, die nicht bei mir gekauft wurden.',
-    points: ['Regelmäßige Kontrolle und Reinigung', 'Prüfung und Reparatur – auch von Fremdgeräten', 'Optimierung unzufriedener Versorgungen', 'Pflegeprodukte, Batterien und Zubehör vor Ort'],
+    description: 'Hörgeräte-Reinigung, Kontrolle und Reparatur in Osthofen – auch für Fremdgeräte: professionelle Reinigung inkl. Filter- und Schlauchwechsel für 16 € pro Hörsystem.',
+    lead: 'Ihr Hörgerät pfeift, klingt dumpf oder geht nicht mehr richtig? Kommen Sie vorbei – ich helfe auch bei Hörsystemen, die nicht bei mir gekauft wurden.',
+    points: ['Regelmäßige Kontrolle und Reinigung', 'Prüfung und Reparatur – auch von Fremdgeräten', 'Zweitmeinung bei unzufriedener Versorgung', 'Pflegeprodukte, Batterien und Zubehör vor Ort'],
+    body: [
+      { h: 'Reinigung & Kontrolle', p: 'Haben Sie Ihre Hörsysteme bei mir gekauft, sind Reinigung und Kontrolle für Sie kostenfrei – im Rahmen der Servicepauschale Ihrer Krankenkasse. Für Hörsysteme, die woanders gekauft wurden, berechne ich 16 € pro Hörsystem. Darin enthalten: professionelle Reinigung, bei Bedarf Filter- und Schlauchwechsel, eine akustische Kontrolle und Beratung.' },
+      { h: 'Mit oder ohne Termin?', p: 'Eine schnelle Reinigung ist auch ohne Termin möglich – mit etwas Wartezeit. Da ich oft im Kundentermin bin, buchen Sie am besten online einen Termin oder rufen morgens kurz an. So kann ich mir Zeit für Sie nehmen.' },
+      { h: 'Reparatur', p: 'Kleinere Reparaturen erledige ich direkt selbst. Ist ein Bauteil defekt oder eine Reparatur vor Ort nicht möglich, schicke ich Ihr Hörsystem zum Hersteller ein. Haben Sie Ihre Hörsysteme bei mir gekauft, erhalten Sie für die Zeit der Reparatur ein Leihgerät.' },
+    ],
     image: 'labor-geraet', booking: 'service',
   },
   {

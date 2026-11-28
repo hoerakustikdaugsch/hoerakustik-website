@@ -44,11 +44,17 @@ export const services: Service[] = [
     image: 'hoeranalyse-kopfhoerer', focus: 'center 60%', booking: 'hoeranalyse',
   },
   {
-    slug: 'hoersysteme', world: 'hoeren', title: 'Hörsysteme', kicker: 'Beratung & Anpassung',
-    seoTitle: 'Hörgeräte & Hörsysteme in Osthofen',
-    description: 'Ehrliche, unabhängige Hörgeräte-Beratung und präzise Anpassung in Osthofen – vom Hörakustikmeister mit eigener Otoplastik-Manufaktur.',
-    lead: 'Gemeinsam finden wir das Hörsystem, das zu Ihrem Leben passt. Ich berate Sie ehrlich und unabhängig und passe Ihr Hörsystem präzise an Ihr Hörvermögen an.',
-    points: ['Unabhängige Beratung über verschiedene Hersteller', 'Neuversorgung und Folgeversorgung', 'Präzise Anpassung in mehreren Schritten', 'Individuelle Ohrstücke aus eigener Manufaktur'],
+    slug: 'hoersysteme', world: 'hoeren', title: 'Hörsysteme', kicker: 'Neu- & Folgeversorgung',
+    seoTitle: 'Hörgeräte in Osthofen – Oticon, Signia, Starkey, Sonic & mehr',
+    description: 'Herstellerunabhängige Hörgeräte-Beratung in Osthofen mit Oticon, Sonic, Starkey, Signia und Audio Service. Präzise Anpassung mit Lautheitsmessung und Matrix-Test, auch Versorgungen ohne Zuzahlung.',
+    lead: 'Ob erstes Hörsystem oder Nachfolger: Ich nehme mir Zeit, höre zu und finde mit Ihnen die Lösung, die zu Ihrem Alltag passt.',
+    points: ['Herstellerunabhängige Beratung', 'Moderne Technik: Bluetooth, Akku, App-Steuerung', 'Präzise Anpassung in mehreren Schritten', 'Individuelle Ohrstücke aus eigener Manufaktur'],
+    body: [
+      { h: 'Herstellerunabhängig – mit gutem Gewissen', p: 'Ich arbeite nur mit Herstellern, deren Hörsysteme ich mit gutem Gewissen anpassen kann. Dazu gehören namhafte Marken wie Oticon, Sonic, Starkey, Signia und Audio Service. So finden wir gemeinsam die Lösung, die wirklich zu Ihnen passt – nicht zu einer Marke.' },
+      { h: 'So läuft die Anpassung ab', p: 'Im ersten Termin passe ich Ihre Hörsysteme an. Danach testen Sie sie in Ihrem gewohnten Umfeld. In wöchentlichen Terminen nehmen wir die Feinanpassung vor – und vergleichen bei Bedarf auch verschiedene Hörsysteme miteinander.' },
+      { h: 'Messbar gut eingestellt', p: 'Mit Audiosus stimme ich die Hörsysteme auf Ihr persönliches Hörempfinden ab. Anschließend messe ich mit Revoloud Ihre Lautheitswahrnehmung: Sie hören verschiedene Alltagsgeräusche und bewerten, wie laut sie sich für Sie anfühlen. So sehe ich genau, wann es zu laut oder zu leise ist – das Ergebnis ist eine nahezu perfekte Einstellung. Zum Schluss überprüfe ich alles mit dem Matrix-Test: Er misst Ihr Satzverstehen im Störgeräusch und zeigt Ihre Hörleistung in Prozent.' },
+      { h: 'Auch ohne Zuzahlung', p: 'Versorgungen ohne private Zuzahlung spreche ich in jeder Beratung an – und teste sie auf Wunsch gern mit Ihnen.' },
+    ],
     image: 'tablett', booking: 'neuversorgung',
   },
   {

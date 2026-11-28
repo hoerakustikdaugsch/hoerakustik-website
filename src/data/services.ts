@@ -58,11 +58,16 @@ export const services: Service[] = [
     image: 'tablett', booking: 'neuversorgung',
   },
   {
-    slug: 'kostenlose-ausprobe', world: 'hoeren', title: 'Kostenlose Ausprobe', kicker: 'Im eigenen Alltag testen',
+    slug: 'kostenlose-ausprobe', world: 'hoeren', title: 'Kostenlose Ausprobe', kicker: 'Kostenlos & unverbindlich',
     seoTitle: 'Hörgeräte kostenlos ausprobieren in Osthofen',
-    description: 'Testen Sie Hörsysteme kostenlos in Ihrem gewohnten Alltag – zu Hause, bei der Arbeit, mit Familie und Freunden. Sie entscheiden erst, wenn alles passt.',
-    lead: 'Ein Hörsystem muss sich im echten Leben bewähren. Deshalb testen Sie es kostenfrei in Ihrer gewohnten Umgebung – und entscheiden erst, wenn Sie wirklich zufrieden sind.',
-    points: ['Ausprobe zu Hause und im Alltag', 'Regelmäßige Feinanpassung während der Testphase', 'Vergleich verschiedener Lösungen möglich', 'Entscheidung ohne Druck'],
+    description: 'Hörgeräte kostenlos und unverbindlich testen: 4–6 Wochen im eigenen Alltag, wöchentliche Feinanpassung, Vergleich verschiedener Hörsysteme – auch ohne Zuzahlung. Hörakustik Daugsch, Osthofen.',
+    lead: 'Wie gut ein Hörsystem ist, zeigt sich nicht im Geschäft, sondern in Ihrem Alltag: beim Familienessen, im Gespräch, beim Fernsehen. Genau dort testen Sie es – kostenlos.',
+    points: ['Ausprobe zu Hause und im Alltag', 'Wöchentliche Feinanpassung während der Testphase', 'Vergleich verschiedener Hörsysteme – auch ohne Zuzahlung', 'Entscheidung ohne Druck'],
+    body: [
+      { h: 'Wie lange dauert die Ausprobe?', p: 'Das ist ganz unterschiedlich – in der Regel vier bis sechs Wochen. Wir nehmen uns so viel Zeit, wie Sie brauchen, um sich sicher zu fühlen.' },
+      { h: 'So läuft die Testphase ab', p: 'Nach der ersten Anpassung tragen Sie Ihr Hörsystem im Alltag. In wöchentlichen Terminen besprechen wir Ihre Erfahrungen und stimmen die Einstellung fein ab. Auf Wunsch vergleichen wir verschiedene Hörsysteme direkt miteinander – auch Versorgungen ohne Zuzahlung.' },
+      { h: 'Was kostet die Ausprobe?', p: 'Nichts. Die Ausprobe ist kostenlos und unverbindlich. Entscheiden Sie sich gegen ein Hörsystem, fallen keinerlei Kosten an.' },
+    ],
     image: 'ausprobe', focus: 'center 50%', booking: 'kennenlernen',
   },
   {

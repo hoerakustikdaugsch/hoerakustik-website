@@ -141,12 +141,17 @@ export const services: Service[] = [
     image: 'guido-drums', focus: 'center 32%', booking: 'in-ear', handmade: true, du: true,
   },
   {
-    slug: 'schlafschutz', world: 'manufaktur', title: 'Schlafschutz', kicker: 'Ruhe für die Nacht',
-    seoTitle: 'Individueller Schlafschutz nach Maß – Osthofen',
-    description: 'Maßgefertigter Gehörschutz zum Schlafen aus der eigenen Manufaktur – bequem, leise, passgenau.',
-    lead: 'Schnarchen, Straßenlärm oder Schichtarbeit? Dein maßgefertigter Schlafschutz aus meiner Manufaktur sitzt die ganze Nacht bequem – und sorgt für Ruhe.',
-    points: ['Angenehm weich und passgenau für dein Ohr', 'Bequem auch für Seitenschläfer', 'Langlebig und leicht zu reinigen', 'Gefertigt in Osthofen'],
-    image: 'labor-material', booking: 'gehoerschutz', handmade: true, du: true,
+    slug: 'schlafschutz', world: 'manufaktur', title: 'Schlafschutz', kicker: 'Maßgefertigt für deine Nacht',
+    seoTitle: 'Schlafschutz nach Maß aus Silikon – Osthofen',
+    description: 'Maßgefertigter Schlafschutz aus weichem Silikon – bequem auch für Seitenschläfer, wiederverwendbar, gefertigt in Osthofen. 120 € pro Paar inkl. MwSt.',
+    lead: 'Schaumstöpsel, die drücken oder rausfallen? Muss nicht sein. Dein Schlafschutz aus meiner Manufaktur ist weich, passgenau und so bequem, dass du ihn kaum spürst.',
+    points: ['Angenehm weich und passgenau für dein Ohr', 'Bequem auch für Seitenschläfer', 'Wiederverwendbar statt Wegwerf-Stöpsel', 'Gefertigt in Osthofen'],
+    body: [
+      { h: 'Weiches Silikon, perfekt geformt', p: 'Dein Schlafschutz entsteht aus weichem Silikon – geformt nach einem Abdruck deines Ohrs. So sitzt er sicher, drückt nicht und bleibt die ganze Nacht, wo er hingehört.' },
+      { h: 'Fertigung & Haltbarkeit', p: 'Nach dem Abdruck ist dein Schlafschutz in etwa sieben Tagen fertig. Bei guter Pflege begleitet er dich mehrere Jahre.' },
+      { h: 'Was kostet der Schlafschutz?', p: 'Dein maßgefertigter Schlafschutz kostet 120 € pro Paar (inkl. MwSt.).' },
+    ],
+    image: 'schlafschutz', focus: 'center 50%', booking: 'gehoerschutz', handmade: true, du: true,
   },
   {
     slug: 'gehoerschutz', world: 'manufaktur', title: 'Gehörschutz', kicker: 'Musik · Arbeit · Freizeit',

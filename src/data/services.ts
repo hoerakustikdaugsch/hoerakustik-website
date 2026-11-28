@@ -104,9 +104,9 @@ export const services: Service[] = [
     lead: 'Ein hochwertiges Hörsystem ist eine Investition in Lebensqualität. Damit sie bezahlbar bleibt und gut geschützt ist, biete ich Ihnen Finanzierung und Schutz aus einer Hand.',
     points: ['Rundum-Sorglos-Schutz: alle Reparaturen für 6 Jahre', 'Bequeme Ratenzahlung', 'Transparente Kostenübersicht', 'Abrechnung direkt mit Ihrer Krankenkasse'],
     body: [
-      { h: 'Rundum-Sorglos-Schutz', p: 'Für 250 € pro Hörsystem sind Sie sechs Jahre lang abgesichert. Abgedeckt sind alle Reparaturen, die anfallen können – zum Beispiel ein Gehäusedefekt, der Austausch des externen Hörers, ein Akkutausch und vieles mehr.' },
+      { h: 'Rundum-Sorglos-Schutz', p: 'Für 250 € pro Hörsystem (inkl. MwSt.) sind Sie sechs Jahre lang abgesichert. Abgedeckt sind alle Reparaturen, die anfallen können – zum Beispiel ein Gehäusedefekt, der Austausch des externen Hörers, ein Akkutausch und vieles mehr.' },
       { h: 'Verlustbonus', p: 'Geht ein Hörsystem verloren, erhalten Sie einen Bonus von 40 % auf den Eigenanteil Ihres neuen Hörsystems. Voraussetzung sind eine ohrenärztliche Verordnung und der Festbetrag Ihrer Krankenkasse. Mit dem Verlust endet der Schutz für das verlorene Hörsystem.' },
-      { h: 'Passstück-Schutz (optional)', p: 'Ihre individuellen Ohrpassstücke können Sie zusätzlich absichern – für 49 € pro Seite, ebenfalls für sechs Jahre.' },
+      { h: 'Passstück-Schutz (optional)', p: 'Ihre individuellen Ohrpassstücke können Sie zusätzlich absichern – für 49 € pro Seite (inkl. MwSt.), ebenfalls für sechs Jahre.' },
       { h: 'Finanzierung', p: 'Sie möchten die Kosten lieber verteilen? Auf Wunsch finanzieren Sie Ihr Hörsystem bequem in Raten. Sprechen Sie mich einfach an – ich erkläre Ihnen die Möglichkeiten in Ruhe.' },
       { h: 'Abrechnung mit der Krankenkasse', p: 'Ich rechne direkt mit Ihrer Krankenkasse ab. Um den Papierkram müssen Sie sich nicht kümmern.' },
     ],
@@ -119,6 +119,11 @@ export const services: Service[] = [
     description: 'Individuelle Otoplastiken für Hörsysteme, gefertigt in der eigenen Manufaktur von Hörakustik Daugsch in Osthofen – für perfekten Sitz und besten Klang.',
     lead: 'Ein Hörsystem ist nur so gut wie sein Sitz im Ohr. Deshalb fertige ich Otoplastiken in meiner eigenen Manufaktur – vom Abdruck bis zum fertigen Ohrstück.',
     points: ['Präziser Ohrabdruck', 'Digitale Modellation und 3D-Druck im eigenen Labor', 'Von Hand ausgearbeitet und angepasst', 'Schnelle Anpassung, kurze Wege'],
+    body: [
+      { h: 'Vom Abdruck zum Ohrstück', p: 'Zuerst nehme ich eine präzise Abformung Ihres Ohrs. Diese scanne ich digital, modelliere die Otoplastik am Rechner und fertige sie anschließend im 3D-Druck in meinem Labor. Zum Schluss wird jedes Stück von Hand ausgearbeitet und an Ihrem Ohr angepasst.' },
+      { h: 'Materialien', p: 'Otoplastiken aus Hartmaterial und Silikon fertige ich selbst in meiner Manufaktur. Titan und thermoplastische Materialien lasse ich bei einem spezialisierten Partner fertigen.' },
+      { h: 'Wie lange dauert die Fertigung?', p: 'In der Regel ist Ihre Otoplastik nach etwa sieben Tagen fertig. Sind Änderungen nötig, erledige ich sie direkt vor Ort – ohne lange Wege.' },
+    ],
     image: 'haende-otoplastik', booking: 'anpassung', handmade: true,
   },
   {

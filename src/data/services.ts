@@ -125,3 +125,6 @@ export const services: Service[] = [
 ];
 
 export const servicesByWorld = (world: Service['world']) => services.filter((s) => s.world === world);
+
+/** Erster Satz eines Textes (für Vorschaukarten). */
+export const firstSentence = (t: string) => (t.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? t);

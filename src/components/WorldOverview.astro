@@ -2,7 +2,7 @@
 /** Übersichtsseite einer „Welt“ (Hören bzw. Manufaktur) mit allen Leistungen als Bildkarten. */
 import { Image } from 'astro:assets';
 import { img } from '../lib/images';
-import { servicesByWorld, type Service } from '../data/services';
+import { servicesByWorld, firstSentence, type Service } from '../data/services';
 interface Props { world: Service['world'] }
 const { world } = Astro.props;
 const base = world === 'hoeren' ? '/hoeren/' : '/manufaktur/';
@@ -15,7 +15,7 @@ const list = servicesByWorld(world);
       <div class="svc-body">
         <span class="label">{s.kicker}{s.handmade ? ' · Eigene Fertigung' : ''}</span>
         <h2 class="t">{s.title}</h2>
-        <p class="muted">{s.lead.split('. ')[0]}.</p>
+        <p class="muted">{firstSentence(s.lead)}</p>
         <span class="link-arrow">Mehr erfahren →</span>
       </div>
     </a>

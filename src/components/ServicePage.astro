@@ -6,7 +6,7 @@ import PageHero from './PageHero.astro';
 import CtaBand from './CtaBand.astro';
 import { img } from '../lib/images';
 import { bookingServices, site } from '../data/site';
-import { services, type Service } from '../data/services';
+import { services, firstSentence, type Service } from '../data/services';
 
 interface Props { service: Service }
 const { service: s } = Astro.props;
@@ -77,7 +77,7 @@ const schema = [
           <a class="card" href={`${worldHref}${r.slug}/`}>
             <span class="label" style="margin:0">{r.kicker}</span>
             <strong style="font-size: 21px">{r.title}</strong>
-            <span class="muted" style="font-size: 16px">{r.lead.split('. ')[0]}.</span>
+            <span class="muted" style="font-size: 16px">{firstSentence(r.lead)}</span>
           </a>
         ))}
       </div>

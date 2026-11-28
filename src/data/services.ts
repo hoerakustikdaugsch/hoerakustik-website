@@ -127,11 +127,17 @@ export const services: Service[] = [
     image: 'haende-otoplastik', booking: 'anpassung', handmade: true,
   },
   {
-    slug: 'in-ear-monitoring', world: 'manufaktur', title: 'In-Ear-Monitoring', kicker: 'Für Bühne & Studio',
-    seoTitle: 'Individuelle In-Ear-Monitore für Musiker – Osthofen',
-    description: 'Individuell gefertigte In-Ear-Monitore für Musiker, Sänger, DJs und Sportler – aus der eigenen Manufaktur in Osthofen.',
-    lead: 'Für Musiker, Sänger und alle, die ihren Sound ernst nehmen: In-Ear-Monitore, maßgefertigt in meiner Manufaktur – mit sicherem Sitz und hohem Tragekomfort.',
-    points: ['Maßgefertigt nach deinem Ohrabdruck', 'Sicherer Sitz auch bei Bewegung', 'Schützt dein Gehör auf der Bühne', 'Persönliche Beratung zu Systemen und Klang'],
+    slug: 'in-ear-monitoring', world: 'manufaktur', title: 'In-Ear-Monitoring', kicker: 'Vom Drummer für Musiker',
+    seoTitle: 'Custom In-Ear-Monitore nach Maß – Manufaktur in Osthofen',
+    description: 'Maßgefertigte In-Ear-Monitore mit Knowles Balanced-Armature-Treibern und individuelle Passstücke für deine In-Ears – aus der eigenen Manufaktur in Osthofen. Farben und Designs nach Wunsch.',
+    lead: 'Ich stehe selbst hinterm Drumset – und weiß, wie wichtig ein In-Ear ist, das perfekt sitzt und klingt. Genau das fertige ich für dich: maßgeschneidert in meiner Manufaktur.',
+    points: ['Maßgefertigt nach deinem Ohrabdruck', 'Sicherer Sitz auch bei Bewegung', 'Leiserer Bühnenpegel = gesündere Ohren', 'Beratung von Musiker zu Musiker'],
+    body: [
+      { h: 'Komplette In-Ears oder Passstücke', p: 'Ich fertige beides: komplette In-Ear-Monitore aus meiner Manufaktur – und individuelle Passstücke für deine vorhandenen In-Ears.' },
+      { h: 'Technik, auf die du dich verlassen kannst', p: 'In meinen In-Ears arbeiten bewährte Balanced-Armature-Treiber von Knowles – für einen klaren, detailreichen Sound, Gig für Gig.' },
+      { h: 'Dein Design', p: 'Farben und Designs sind fast keine Grenzen gesetzt. Am besten besprechen wir deine Wünsche direkt bei mir im Laden – kein Wunsch bleibt offen.' },
+      { h: 'Fertigung & Preis', p: 'Die Fertigung dauert etwa 30 Tage. Der Preis richtet sich nach deinen Wünschen und deinem Bedarf – ich berate dich gern persönlich. 2027 präsentiere ich meine In-Ears unter einer eigenen Marke – sei gespannt.' },
+    ],
     image: 'guido-drums', focus: 'center 32%', booking: 'in-ear', handmade: true, du: true,
   },
   {

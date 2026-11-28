@@ -154,11 +154,16 @@ export const services: Service[] = [
     image: 'schlafschutz', focus: 'center 50%', booking: 'gehoerschutz', handmade: true, du: true,
   },
   {
-    slug: 'gehoerschutz', world: 'manufaktur', title: 'Gehörschutz', kicker: 'Musik · Arbeit · Freizeit',
-    seoTitle: 'Individueller Gehörschutz in Osthofen – Musik, Arbeit, Freizeit',
-    description: 'Individuell angepasster Gehörschutz für Konzerte, Festivals, Werkstatt, Motorrad und Wasser – Beratung und Ohrabdruck beim Hörakustikmeister in Osthofen.',
-    lead: 'Laut leben, leise schützen: Ich berate dich zu individuellem Gehörschutz – abgestimmt auf Konzert, Festival, Werkstatt, Motorrad oder Schwimmen. Ohrabdruck und Anpassung erfolgen bei mir im Geschäft.',
+    slug: 'gehoerschutz', world: 'manufaktur', title: 'Gehörschutz', kicker: 'Für jeden Einsatz',
+    seoTitle: 'Individueller Gehörschutz in Osthofen – Musik, Arbeit, Motorrad',
+    description: 'Individueller Gehörschutz in Osthofen: Musiker-Gehörschutz mit linearen Filtern, zertifizierter Arbeitsschutz von Hörluchs, Motorrad- und Schwimmschutz. Ca. 230 € pro Paar inkl. MwSt.',
+    lead: 'Dein Gehör hast du nur einmal. Ob Festival, Baustelle oder Motorrad – ich finde mit dir den Gehörschutz, der zu deinem Alltag passt. Abdruck, Beratung und Anpassung bekommst du bei mir.',
     points: ['Musiker- und Festival-Gehörschutz mit klarem Klang', 'Gehörschutz für Arbeit und Handwerk', 'Schwimm- und Motorrad-Gehörschutz', 'Ohrabdruck, Beratung und Anpassung im Haus'],
+    body: [
+      { h: 'Für Musik: lineare Filter', p: 'Mit sogenannten linearen Dämmfiltern wird alles gleichmäßig leiser – Musik klingt natürlich, nur eben gehörschonend. Ideal für Konzerte, Festivals, Proberaum und Bühne.' },
+      { h: 'Für die Arbeit: zertifizierter Gehörschutz', p: 'Für Handwerk, Industrie und Betriebe biete ich zertifizierten Gehörschutz der Firma Hörluchs an – angepasst an dein Ohr und deinen Arbeitsplatz.' },
+      { h: 'Fertigung & Preis', p: 'Dein Gehörschutz wird bei meinem Partnerlabor gefertigt und ist in 5–7 Tagen zzgl. Versand fertig. Ein Paar kostet ca. 230 € (inkl. MwSt.) – je nach Ausführung.' },
+    ],
     image: 'werkzeug', booking: 'gehoerschutz', du: true,
   },
 ];

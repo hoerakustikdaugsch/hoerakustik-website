@@ -1,36 +1,66 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { img } from '../../lib/images';
 
-/* Geplante Ratgeber-Themen – werden nach und nach zu eigenen Artikeln */
-const topics = [
-  { k: 'Hören & Verstehen', t: 'Woran erkenne ich einen Hörverlust?', href: '/wissen/faq/' },
-  { k: 'Kosten', t: 'Was zahlt die Krankenkasse?', href: '/wissen/kosten-krankenkasse/' },
-  { k: 'Hörsysteme', t: 'Welche Bauformen gibt es?', href: null },
-  { k: 'Tinnitus', t: 'Was hilft bei Ohrgeräuschen?', href: null },
-  { k: 'Gehörschutz', t: 'Wie laut ist zu laut?', href: null },
-  { k: 'Leben mit Hörgeräten', t: 'Pflege & Alltagstipps', href: null },
-];
+const articles = (await getCollection('wissen')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base
   title="Ratgeber Hören – Wissen rund um Hörgeräte & Gehörschutz"
-  description="Verständliches Wissen rund ums Hören: Hörverlust erkennen, Hörgeräte, Kosten und Krankenkasse, Tinnitus, Gehörschutz und Pflege – vom Hörakustikmeister aus Osthofen."
+  description="Verständliches Wissen vom Hörakustikmeister: Hörverlust erkennen, Hörgeräte-Bauformen, Kosten und Krankenkasse, Tinnitus, Gehörschutz und Pflege."
+  image={img('hoeranalyse-kopfhoerer')}
+  overlayHeader
 >
-  <PageHero label="Wissen" title="Ihre Fragen verdienen klare Antworten." lead="Wissen, das Orientierung gibt – in Ihrem Tempo, für Ihren Alltag." />
-  <section class="section" style="padding-top: 0">
-    <div class="wrap grid grid-3">
-      {topics.map((x) => x.href ? (
-        <a class="card" href={x.href}><span class="label" style="margin:0">{x.k}</span><strong class="t">{x.t}</strong><span class="link-arrow">Lesen →</span></a>
-      ) : (
-        <div class="card soon"><span class="label" style="margin:0">{x.k}</span><strong class="t">{x.t}</strong><span class="muted">Artikel folgt</span></div>
-      ))}
+  <PageHero
+    label="Wissen"
+    title="Ihre Fragen verdienen klare Antworten."
+    lead="Wissen, das Orientierung gibt – verständlich erklärt, in Ihrem Tempo."
+    image={img('hoeranalyse-kopfhoerer')}
+    focus="center 60%"
+  />
+
+  <section class="section" style="padding-top: 48px">
+    <div class="wrap">
+      <div class="grid grid-3">
+        {articles.map((a) => (
+          <a class="article-card" href={`/wissen/${a.id}/`}>
+            <Image src={img(a.data.image)} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px" />
+            <div class="body">
+              <span class="label">{a.data.topic}</span>
+              <h2 class="t">{a.data.title}</h2>
+              <p class="muted">{a.data.description}</p>
+              <span class="link-arrow">Lesen →</span>
+            </div>
+          </a>
+        ))}
+        <a class="article-card faq-card" href="/wissen/faq/">
+          <div class="body">
+            <span class="label">Kurz & knapp</span>
+            <h2 class="t">Häufige Fragen</h2>
+            <p>Von „Was kostet eine Höranalyse?“ bis „Wie lange dauert die Fertigung?“ – die häufigsten Fragen aus meinem Alltag.</p>
+            <span class="link-arrow">Zu den Fragen →</span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
   <CtaBand />
 </Base>
 
 <style>
-  .t { font-size: 22px; line-height: 1.25; }
-  .soon { opacity: 0.7; }
+  .article-card { display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid rgba(183,198,194,0.14); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--text); transition: border-color 0.2s; }
+  .article-card:hover { border-color: var(--sage-3); color: var(--text); }
+  .article-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+  .body .label { margin-bottom: 10px; }
+  .t { font-size: 22px; line-height: 1.25; margin-bottom: 10px; }
+  .body p { margin: 0 0 20px; font-size: 16px; }
+  .body .link-arrow { margin-top: auto; }
+  .faq-card { background: var(--sage-2); color: var(--ink); border-color: var(--sage-2); }
+  .faq-card:hover { color: var(--ink); background: var(--sage-1); }
+  .faq-card .label { color: var(--green-dark); }
+  .faq-card .link-arrow { color: var(--ink); }
 </style>

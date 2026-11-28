@@ -2,13 +2,30 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site, openingHours, openingNote } from '../data/site';
+import { img } from '../lib/images';
+
+const mapQuery = encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.zip} ${site.address.city}`);
+const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 ---
 <Base
   title="Kontakt & Anfahrt – Hörakustik Daugsch Osthofen"
-  description="So erreichen Sie Hörakustik Daugsch: Ludwig-Schwamb-Straße 19, 67574 Osthofen · Telefon 06242 5069744 · Öffnungszeiten, Anfahrt und Kontakt."
+  description="So erreichen Sie Hörakustik Daugsch: Ludwig-Schwamb-Straße 19, 67574 Osthofen · Telefon 06242 5069744 · Öffnungszeiten, Anfahrt, Chat und Online-Terminbuchung."
+  image={img('empfang-theke')}
+  overlayHeader
 >
-  <PageHero label="Kontakt" title="Schön, dass Sie da sind." lead="Ob Termin, Frage oder einfach ein erstes Gespräch – ich freue mich auf Sie." />
-  <section class="section" style="padding-top: 0">
+  <PageHero
+    label="Kontakt"
+    title="Schön, dass Sie da sind."
+    lead="Ob Termin, Frage oder einfach ein erstes Gespräch – rufen Sie an, schreiben Sie mir oder kommen Sie vorbei. Ich freue mich auf Sie."
+    image={img('empfang-theke')}
+    imageAlt="Empfangstheke im Fachgeschäft Hörakustik Daugsch"
+    focus="center 45%"
+  >
+    <a class="btn btn-light" href="/termin/">Termin online buchen</a>
+    <a class="btn btn-ghost" href={site.phoneHref}>{site.phone}</a>
+  </PageHero>
+
+  <section class="section" style="padding-top: 48px">
     <div class="wrap grid grid-3">
       <div class="card">
         <span class="label" style="margin:0">Besuchen</span>
@@ -20,24 +37,61 @@ import { site, openingHours, openingNote } from '../data/site';
         <table class="hours">
           <tbody>
             {openingHours.map((h) => <tr><th scope="row">{h.label}</th><td>{h.open}–{h.close} Uhr</td></tr>)}
-            <tr><th scope="row">Sa · So</th><td>geschlossen</td></tr>
+            <tr><th scope="row">Samstag &amp; Sonntag</th><td>geschlossen</td></tr>
           </tbody>
         </table>
         <p class="muted" style="font-size: 15px">{openingNote}</p>
       </div>
       <div class="card">
-        <span class="label" style="margin:0">Schreiben &amp; anrufen</span>
+        <span class="label" style="margin:0">Anrufen, schreiben, chatten</span>
         <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <a class="btn btn-light" href="/termin/">Termin buchen</a>
+        <p class="muted" style="font-size: 15px">Während der Öffnungszeiten antworte ich im Chat persönlich – danach hilft Ihnen mein digitaler Assistent weiter.</p>
+        <button type="button" class="btn btn-ghost" data-open-chat>Chat öffnen</button>
       </div>
     </div>
-    <!-- Platz für Karte (datenschutzfreundlich per Klick laden), Parkhinweise, Rückruf-Formular -->
+  </section>
+
+  <section class="section surface">
+    <div class="wrap split">
+      <div>
+        <span class="label">Anfahrt</span>
+        <h2 class="display h2" style="margin-bottom: 20px">Mitten in Osthofen.</h2>
+        <p class="lead">Sie finden mich in der Ludwig-Schwamb-Straße 19 – gut erreichbar aus Worms, Westhofen, Mettenheim, Bechtheim, Gimbsheim und Guntersblum.</p>
+        <p class="lead">Der Weg ins Geschäft fällt schwer? Dann <a href="/hoeren/hausbesuche/">komme ich gern zu Ihnen</a>.</p>
+      </div>
+      <div class="map" id="map">
+        <div class="map-consent">
+          <p>Zum Schutz Ihrer Daten wird die Karte erst nach Ihrem Klick geladen. Dabei werden Daten an Google übertragen.</p>
+          <button type="button" class="btn btn-light" id="map-load">Karte anzeigen</button>
+          <a href={site.mapsUrl} target="_blank" rel="noopener">Oder direkt in Google Maps öffnen →</a>
+        </div>
+      </div>
+    </div>
   </section>
 </Base>
 
+<script is:inline define:vars={{ mapEmbed }}>
+  document.getElementById('map-load')?.addEventListener('click', () => {
+    const box = document.getElementById('map');
+    box.innerHTML = '';
+    const f = document.createElement('iframe');
+    f.src = mapEmbed;
+    f.title = 'Karte: Hörakustik Daugsch in Osthofen';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    box.appendChild(f);
+  });
+</script>
+
 <style>
   .card p { margin: 0; color: var(--text-2); }
+  .card .btn { align-self: flex-start; margin-top: 8px; }
   .hours { border-collapse: collapse; width: 100%; font-size: 16px; }
   .hours th { text-align: left; font-weight: 500; color: var(--text-2); padding: 4px 0; }
   .hours td { text-align: right; color: var(--text); }
+  .map { min-height: 380px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); display: flex; }
+  .map :global(iframe) { width: 100%; min-height: 380px; border: 0; filter: grayscale(0.3); }
+  .map-consent { margin: auto; padding: 32px; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; max-width: 420px; }
+  .map-consent p { margin: 0; color: var(--muted); font-size: 15px; }
+  .map-consent a { font-size: 15px; }
 </style>

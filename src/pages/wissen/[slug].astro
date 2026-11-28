@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { img } from '../../lib/images';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('wissen');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const more = all.filter((e) => e.id !== entry.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: d.title, description: d.description,
+    author: { '@type': 'Person', name: site.owner, jobTitle: site.title },
+    publisher: { '@id': `${site.url}/#business` },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Start', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Wissen', item: `${site.url}/wissen/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: `${site.url}/wissen/${entry.id}/` },
+    ],
+  },
+];
+---
+<Base title={d.title} description={d.description} image={img(d.image)} overlayHeader schema={schema}>
+  <PageHero label={`Wissen · ${d.topic}`} title={d.title} lead={d.description} image={img(d.image)} />
+  <nav class="wrap crumbs" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">Wissen</a> / <span>{d.topic}</span></nav>
+
+  <section class="section" style="padding-top: 40px">
+    <div class="wrap">
+      <article class="prose article">
+        <Content />
+        <p class="byline">Von {site.owner}, {site.title} · Stand: {d.updated}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section surface" style="padding-block: 72px">
+    <div class="wrap">
+      <span class="label">Weiterlesen</span>
+      <div class="grid grid-3" style="margin-top: 8px">
+        {more.map((m) => (
+          <a class="card" href={`/wissen/${m.id}/`}>
+            <span class="label" style="margin:0">{m.data.topic}</span>
+            <strong style="font-size: 20px; line-height: 1.3">{m.data.title}</strong>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Noch Fragen?" text="Fragen Sie mich einfach – im Chat, am Telefon oder im kostenlosen Kennenlern-Termin." href="/termin/?leistung=kennenlernen" button="Kennenlern-Termin buchen" />
+</Base>
+
+<style>
+  .crumbs { padding-top: 20px; font-size: 14px; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .article { font-size: 19px; }
+  .article :global(h2) { font-size: 26px; margin: 44px 0 14px; }
+  .article :global(ul), .article :global(ol) { padding-left: 22px; }
+  .article :global(li) { margin-bottom: 8px; }
+  .article :global(table) { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-size: 17px; }
+  .article :global(th), .article :global(td) { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
+  .article :global(th) { color: var(--sage-2); font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .article :global(em) { color: var(--muted); font-size: 16px; }
+  .byline { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted) !important; }
+</style>

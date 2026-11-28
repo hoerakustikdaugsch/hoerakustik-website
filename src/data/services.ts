@@ -98,11 +98,18 @@ export const services: Service[] = [
     image: 'hausbesuch', focus: 'center 40%', booking: 'kennenlernen',
   },
   {
-    slug: 'finanzierung-versicherung', world: 'hoeren', title: 'Finanzierung & Versicherung', kicker: 'Sicher versorgt',
-    seoTitle: 'Hörgeräte finanzieren & versichern',
-    description: 'Beratung zu Versicherungslösungen und Finanzierungsmodellen für Hörsysteme bei Hörakustik Daugsch in Osthofen.',
-    lead: 'Gutes Hören soll nicht am Budget scheitern. Ich berate Sie zu passenden Versicherungslösungen und flexiblen Finanzierungsmodellen für Ihre Hörsysteme.',
-    points: ['Versicherung gegen Verlust und Beschädigung', 'Flexible Finanzierungsmodelle', 'Transparente Kostenübersicht', 'Unterstützung bei Krankenkassen-Fragen'],
+    slug: 'finanzierung-versicherung', world: 'hoeren', title: 'Finanzierung & Versicherung', kicker: 'Flexibel & sicher',
+    seoTitle: 'Hörgeräte absichern & finanzieren – Rundum-Sorglos-Schutz',
+    description: 'Rundum-Sorglos-Schutz für Hörgeräte: alle Reparaturen für 6 Jahre, Verlustbonus und optionaler Passstück-Schutz. Dazu Finanzierung und direkte Abrechnung mit der Krankenkasse – Hörakustik Daugsch, Osthofen.',
+    lead: 'Ein hochwertiges Hörsystem ist eine Investition in Lebensqualität. Damit sie bezahlbar bleibt und gut geschützt ist, biete ich Ihnen Finanzierung und Schutz aus einer Hand.',
+    points: ['Rundum-Sorglos-Schutz: alle Reparaturen für 6 Jahre', 'Bequeme Ratenzahlung', 'Transparente Kostenübersicht', 'Abrechnung direkt mit Ihrer Krankenkasse'],
+    body: [
+      { h: 'Rundum-Sorglos-Schutz', p: 'Für 250 € pro Hörsystem sind Sie sechs Jahre lang abgesichert. Abgedeckt sind alle Reparaturen, die anfallen können – zum Beispiel ein Gehäusedefekt, der Austausch des externen Hörers, ein Akkutausch und vieles mehr.' },
+      { h: 'Verlustbonus', p: 'Geht ein Hörsystem verloren, erhalten Sie einen Bonus von 40 % auf den Eigenanteil Ihres neuen Hörsystems. Voraussetzung sind eine ohrenärztliche Verordnung und der Festbetrag Ihrer Krankenkasse. Mit dem Verlust endet der Schutz für das verlorene Hörsystem.' },
+      { h: 'Passstück-Schutz (optional)', p: 'Ihre individuellen Ohrpassstücke können Sie zusätzlich absichern – für 49 € pro Seite, ebenfalls für sechs Jahre.' },
+      { h: 'Finanzierung', p: 'Sie möchten die Kosten lieber verteilen? Auf Wunsch finanzieren Sie Ihr Hörsystem bequem in Raten. Sprechen Sie mich einfach an – ich erkläre Ihnen die Möglichkeiten in Ruhe.' },
+      { h: 'Abrechnung mit der Krankenkasse', p: 'Ich rechne direkt mit Ihrer Krankenkasse ab. Um den Papierkram müssen Sie sich nicht kümmern.' },
+    ],
     image: 'pflege', booking: 'kennenlernen',
   },
   /* -------- Manufaktur & Gehörschutz -------- */

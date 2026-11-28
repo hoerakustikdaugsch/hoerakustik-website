@@ -11,6 +11,7 @@ export const faqTopics = ['Hören & Hörverlust', 'Hörsysteme', 'Kosten', 'Serv
 export const faqs: Faq[] = [
   { topic: 'Hören & Hörverlust', q: 'Woran erkenne ich, dass ich schlechter höre?', a: 'Typische Anzeichen sind häufiges Nachfragen, ein lauter gestellter Fernseher oder Mühe, Gesprächen in Gesellschaft zu folgen. Oft bemerken Angehörige die Veränderung zuerst. Eine Höranalyse schafft Klarheit.' },
   { topic: 'Hören & Hörverlust', q: 'Wie lange dauert eine Höranalyse?', a: 'Für eine ausführliche Höranalyse inklusive Gespräch und Erklärung der Ergebnisse planen wir etwa 60 Minuten ein.' },
+  { topic: 'Hören & Hörverlust', q: 'Was kostet eine Höranalyse?', a: 'Die Höranalyse ist bei mir kostenlos und unverbindlich. Sie besteht aus einem Tontest, einem Sprachtest und einem Hörleistungstest, dessen Ergebnis ich Ihnen in Prozent angebe.' },
   { topic: 'Hörsysteme', q: 'Kann ich Hörsysteme vor dem Kauf ausprobieren?', a: 'Ja. Sie testen Hörsysteme kostenfrei in Ihrem gewohnten Alltag und entscheiden erst, wenn Sie zufrieden sind.' },
   { topic: 'Hörsysteme', q: 'Sind Sie an bestimmte Hersteller gebunden?', a: 'Nein. Ich berate unabhängig und wähle mit Ihnen das Hörsystem, das am besten zu Ihrem Hören und Ihrem Alltag passt.' },
   { topic: 'Kosten', q: 'Was kostet ein Hörgerät?', a: 'Das hängt von Ihrem Hörverlust und Ihren Ansprüchen ab. Mit ärztlicher Verordnung beteiligt sich die gesetzliche Krankenkasse an den Kosten; es gibt auch Versorgungen ohne private Mehrkosten. Ich erkläre Ihnen alle Möglichkeiten transparent.' },

@@ -24,16 +24,23 @@ export type Service = {
   focus?: string;
   /** true = Ansprache in Du-Form (jüngere Zielgruppe: Gehörschutz, In-Ears, Schlafschutz) */
   du?: boolean;
+  /** Ausführlicher Text unter der Liste (wichtig für Google): Zwischenüberschrift + Absatz */
+  body?: { h: string; p: string }[];
 };
 
 export const services: Service[] = [
   /* -------- Hören & Hörsysteme -------- */
   {
-    slug: 'hoeranalyse', world: 'hoeren', title: 'Höranalyse', kicker: 'Hören verstehen',
-    seoTitle: 'Höranalyse & Hörtest in Osthofen',
-    description: 'Ausführliche Höranalyse beim Hörakustikmeister in Osthofen: modernes Messverfahren, individuelles Hörprofil und transparente Erklärung der Ergebnisse.',
-    lead: 'Mit einer ausführlichen Höranalyse verschaffe ich mir ein genaues Bild Ihres Hörvermögens. Die Ergebnisse erkläre ich Ihnen verständlich – sie sind die Grundlage für jede weitere Entscheidung.',
-    points: ['Ausführliches Gespräch über Ihren Hör-Alltag', 'Moderne Messungen in ruhiger Atmosphäre', 'Ihr persönliches Hörprofil – transparent erklärt', 'Klare Empfehlung, ohne Verkaufsdruck'],
+    slug: 'hoeranalyse', world: 'hoeren', title: 'Höranalyse', kicker: 'Der erste Schritt',
+    seoTitle: 'Kostenlose Höranalyse & Hörtest in Osthofen',
+    description: 'Kostenlose Höranalyse beim Hörakustikmeister in Osthofen: Tonaudiometrie, Sprachtest und Hörleistung in Prozent – verständlich erklärt, ohne Verkaufsdruck.',
+    lead: 'Bevor wir über Hörsysteme sprechen, schauen wir genau hin: Die Höranalyse zeigt, was Ihr Gehör leistet – verständlich erklärt, ohne Fachchinesisch.',
+    points: ['Kostenlos und unverbindlich', 'Ausführliches Gespräch über Ihren Hör-Alltag', 'Ton- und Sprachtest – Ihre Hörleistung in Prozent', 'Klare Empfehlung, ohne Verkaufsdruck'],
+    body: [
+      { h: 'Wie läuft die Höranalyse ab?', p: 'Zuerst sprechen wir über Ihren Alltag: In welchen Situationen fällt Ihnen das Hören schwer? Danach spiele ich Ihnen über Kopfhörer verschiedene Töne vor. Sie geben mir ein Zeichen, sobald Sie einen Ton ganz leise hören. So entsteht Ihr persönliches Hörprofil.' },
+      { h: 'Der Sprachtest', p: 'Im Sprachtest schauen wir, ab welcher Lautstärke Sie Sprache verstehen – und ab wann es unangenehm laut wird. Am Ende erhalten Sie Ihre Hörleistung in Prozent und wissen genau, wo Sie stehen.' },
+      { h: 'Was kostet die Höranalyse?', p: 'Nichts. Die Höranalyse ist bei mir kostenlos und unverbindlich. Planen Sie etwa 60 Minuten ein – Zeit für Ihre Fragen inklusive.' },
+    ],
     image: 'hoeranalyse-kopfhoerer', focus: 'center 60%', booking: 'hoeranalyse',
   },
   {
@@ -50,7 +57,7 @@ export const services: Service[] = [
     description: 'Testen Sie Hörsysteme kostenlos in Ihrem gewohnten Alltag – zu Hause, bei der Arbeit, mit Familie und Freunden. Sie entscheiden erst, wenn alles passt.',
     lead: 'Ein Hörsystem muss sich im echten Leben bewähren. Deshalb testen Sie es kostenfrei in Ihrer gewohnten Umgebung – und entscheiden erst, wenn Sie wirklich zufrieden sind.',
     points: ['Ausprobe zu Hause und im Alltag', 'Regelmäßige Feinanpassung während der Testphase', 'Vergleich verschiedener Lösungen möglich', 'Entscheidung ohne Druck'],
-    image: 'lounge', booking: 'kennenlernen',
+    image: 'ausprobe', focus: 'center 50%', booking: 'kennenlernen',
   },
   {
     slug: 'service-reparatur', world: 'hoeren', title: 'Service & Reparatur', kicker: 'Auch für Fremdgeräte',

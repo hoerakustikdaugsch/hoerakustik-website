@@ -46,7 +46,11 @@ const schema = [
         <ul class="points">
           {s.points.map((p) => <li>{p}</li>)}
         </ul>
-        <!-- Platz für ausführlichen Text (SEO): Ablauf, Dauer, Kosten, Besonderheiten -->
+        {s.body && (
+          <div class="body">
+            {s.body.map((b) => (<><h2>{b.h}</h2><p>{b.p}</p></>))}
+          </div>
+        )}
       </div>
       <div class="framed">
         <Image src={img(s.image)} alt={s.title} widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
@@ -91,6 +95,10 @@ const schema = [
   .points { list-style: none; padding: 0; margin: 0; }
   .points li { padding: 18px 0 18px 36px; border-bottom: 1px solid var(--line); position: relative; font-size: 19px; }
   .points li::before { content: ''; position: absolute; left: 0; top: 28px; width: 18px; height: 1px; background: var(--sage-2); }
+  .framed > :global(img) { aspect-ratio: 4 / 5; object-fit: cover; max-height: 720px; }
+  .body { margin-top: 40px; }
+  .body h2 { font-size: 22px; margin: 32px 0 10px; }
+  .body p { margin: 0; color: var(--text-2); }
   .book { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; }
   .book > div { flex: 1 1 480px; }
   .book .lead { margin: 12px 0 0; }

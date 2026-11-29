@@ -2,7 +2,9 @@
 
 Der Code ist fertig. Stand 29.11.2026: Schritte 1, 2 und 4 erledigt (Projekt `nrvypkuhxynvdlwlsfka`,
 Funktion `website-chat` mit aktiver JWT-Prüfung, Website nutzt den öffentlichen anon-Schlüssel).
-Offen: Schritt 3 (Claude-API-Schlüssel) und Schritt 5 (Antworten im Portal).
+Schritt 3 erledigt (Key ohne Ablauf, Monatslimit in der Anthropic Console empfohlen). KI-Assistent getestet.
+Offen: Schritt 5 (Antworten im Portal). Achtung: Funktions-Code wird im Supabase-Dashboard
+(Edge Functions → website-chat → Code) aktualisiert – nach Änderungen an index.ts dort einfügen und „Deploy updates“.
 
 Damit der Chat live geht, sind diese Schritte nötig:
 

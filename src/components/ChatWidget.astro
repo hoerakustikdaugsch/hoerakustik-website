@@ -4,141 +4,161 @@
  * Während der Öffnungszeiten: Live-Chat mit Guido (Antwort kommt aus dem Portal).
  * Antwortet Guido nicht innerhalb von 2 Minuten oder ist das Geschäft geschlossen: KI-Assistent.
  * Technik: Supabase Edge Function "website-chat" (Konfiguration in src/data/site.ts → chat).
+ * Hinweis: Styles sind global (mit .chat-Präfix), weil Nachrichten per Script eingefügt werden.
  */
 import { Image } from 'astro:assets';
 import portrait from '../assets/img/guido-portrait.jpg';
-import emblem from '../assets/brand/emblem-farbe.png';
+import emblem from '../assets/brand/emblem-weiss.png';
 import { openingHours, site, chat } from '../data/site';
 const enabled = Boolean(chat.endpoint && chat.anonKey);
 ---
 <div class="chat" data-hours={JSON.stringify(openingHours)} data-endpoint={chat.endpoint} data-key={chat.anonKey} data-enabled={String(enabled)}>
-  <div class="panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-name" hidden>
-    <div class="head">
-      <div class="avatar live-only"><Image src={portrait} alt="" width={88} height={88} /></div>
-      <div class="avatar ki-only"><Image src={emblem} alt="" width={88} height={88} /></div>
-      <div class="who">
-        <p id="chat-name" class="name"><span class="live-only">{site.owner}</span><span class="ki-only">Digitaler Assistent</span></p>
-        <p class="status"><span class="live-only">● Jetzt im Geschäft</span><span class="ki-only">KI · antwortet sofort · Guido meldet sich zur Öffnungszeit</span></p>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-name" hidden>
+    <div class="chat-head">
+      <div class="chat-avatar live-only"><Image src={portrait} alt="" width={88} height={88} /></div>
+      <div class="chat-avatar emblem ki-only"><Image src={emblem} alt="" width={88} height={88} /></div>
+      <div class="chat-who">
+        <p id="chat-name" class="chat-name"><span class="live-only">{site.owner}</span><span class="ki-only">Digitaler Assistent</span></p>
+        <p class="chat-status"><i class="dot"></i><span class="live-only">Online · im Geschäft</span><span class="ki-only">Online · antwortet sofort</span></p>
       </div>
-      <button type="button" class="close" data-close-chat aria-label="Chat schließen">×</button>
+      <button type="button" class="chat-close" data-close-chat aria-label="Chat schließen">×</button>
     </div>
 
-    <div class="log" id="chat-log" aria-live="polite">
-      <p class="msg in live-only">Hallo! Ich bin gerade im Geschäft. Schreiben Sie mir einfach – ich antworte persönlich, sobald ich kann.</p>
-      <p class="msg in ki-only">Guten Tag! Ich bin der digitale Assistent von Hörakustik Daugsch. Fragen Sie mich alles rund ums Hören, Hörsysteme, Gehörschutz oder Termine.</p>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="chat-row in live-only"><span class="chat-from">{site.owner}:</span><p class="chat-bubble">Hallo! Ich bin gerade im Geschäft. Schreiben Sie mir einfach – ich antworte persönlich, sobald ich kann.</p></div>
+      <div class="chat-row in ki-only"><span class="chat-from">Digitaler Assistent:</span><p class="chat-bubble">Guten Tag! Wie kann ich Ihnen helfen? Fragen Sie mich alles rund ums Hören, Hörsysteme, Gehörschutz oder Termine.</p></div>
     </div>
 
     {enabled ? (
       <>
-        <div class="chips" id="chat-chips">
-          <button type="button" class="chip" data-ask="Was kostet ein Hörgerät?">Was kostet ein Hörgerät?</button>
-          <button type="button" class="chip" data-ask="Ist die Höranalyse kostenlos?">Ist die Höranalyse kostenlos?</button>
-          <button type="button" class="chip" data-ask="Machen Sie auch Hausbesuche?">Hausbesuche?</button>
+        <div class="chat-chips" id="chat-chips">
+          <button type="button" class="chat-chip" data-ask="Was kostet ein Hörgerät?">Was kostet ein Hörgerät?</button>
+          <button type="button" class="chat-chip" data-ask="Ist die Höranalyse kostenlos?">Ist die Höranalyse kostenlos?</button>
+          <button type="button" class="chat-chip" data-ask="Machen Sie auch Hausbesuche?">Hausbesuche?</button>
         </div>
-        <form class="compose" id="chat-form">
+        <form class="chat-compose" id="chat-form">
           <label class="visually-hidden" for="chat-input">Ihre Nachricht</label>
           <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Ihre Nachricht …" required></textarea>
-          <button type="submit" class="send" aria-label="Nachricht senden">
+          <button type="submit" class="chat-send" aria-label="Nachricht senden">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg>
           </button>
         </form>
-        <div class="foot">
-          <button type="button" class="linklike" id="chat-cb-open">Rückruf anfordern</button>
+        <div class="chat-foot">
+          <button type="button" class="chat-link" id="chat-cb-open">Rückruf anfordern</button>
           <span>·</span>
-          <a href="/datenschutz/">Datenschutz</a>
+          <a class="chat-link" href="/datenschutz/">Datenschutz</a>
         </div>
-        <form class="callback" id="chat-cb" hidden>
+        <form class="chat-callback" id="chat-cb" hidden>
           <p class="cb-title">Guido ruft Sie zurück</p>
           <label>Name<input name="name" autocomplete="name" required maxlength="120" /></label>
           <label>Telefon<input name="phone" type="tel" autocomplete="tel" required maxlength="60" /></label>
           <label>Worum geht es? <span class="opt">(optional)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
           <p class="cb-hint">Ihre Angaben nutze ich nur für den Rückruf.</p>
           <div class="cb-actions">
-            <button type="submit" class="btn btn-primary">Rückruf anfordern</button>
-            <button type="button" class="linklike" id="chat-cb-cancel">Abbrechen</button>
+            <button type="submit" class="btn btn-primary">Rückruf absenden</button>
+            <button type="button" class="chat-link" id="chat-cb-cancel">Zurück zum Chat</button>
           </div>
         </form>
       </>
     ) : (
-      <div class="soon">
+      <div class="chat-soon">
         <p><strong>Der Chat wird gerade eingerichtet.</strong> Bis dahin erreichen Sie mich so:</p>
-        <div class="actions">
+        <div class="chat-actions">
           <a class="btn btn-primary" href="/termin/">Termin buchen</a>
-          <a class="btn btn-ghost-dark" href={site.phoneHref}>{site.phone}</a>
+          <a class="btn chat-btn-ghost" href={site.phoneHref}>{site.phone}</a>
         </div>
       </div>
     )}
   </div>
-  <button type="button" class="launcher" data-open-chat aria-controls="chat-panel" aria-expanded="false">
+  <button type="button" class="chat-launcher" data-open-chat aria-controls="chat-panel" aria-expanded="false">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
     <span class="visually-hidden">Chat öffnen</span>
   </button>
 </div>
 
-<style>
-  .chat { position: fixed; right: 80px; bottom: 24px; z-index: 45; }
-  .launcher { width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--sage-2); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.4); margin-left: auto; }
-  .launcher:hover { background: var(--sage-1); }
-  .panel { width: min(400px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 120px)); display: flex; flex-direction: column; background: var(--text); color: var(--ink); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); margin-bottom: 14px; overflow: hidden; }
-  .panel[hidden] { display: none; }
-  .head { display: flex; gap: 12px; align-items: center; padding: 16px 16px 14px 18px; background: var(--green-dark); color: var(--text); }
-  .avatar img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--text); }
-  .who { min-width: 0; }
-  .name { margin: 0; font-weight: 700; font-size: 16px; }
-  .status { margin: 0; font-size: 12.5px; color: var(--sage-1); line-height: 1.4; }
-  .close { margin-left: auto; background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--text); min-width: 44px; min-height: 44px; }
-  .log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; }
-  .msg { margin: 0; font-size: 15.5px; line-height: 1.5; padding: 10px 14px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .msg.in { background: #DCE5E2; border-radius: 4px 14px 14px 14px; align-self: flex-start; }
-  .msg.out { background: var(--green); color: #fff; border-radius: 14px 4px 14px 14px; align-self: flex-end; }
-  .msg.in :global(a) { color: #1B493B; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
-  .msg.in :global(strong) { font-weight: 700; }
-  .msg .tag { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3E5A52; margin-bottom: 2px; }
-  .msg.note { background: none; color: #4C6560; font-size: 13px; align-self: center; text-align: center; padding: 2px 8px; }
-  .typing { display: inline-flex; gap: 4px; }
-  .typing i { width: 6px; height: 6px; border-radius: 50%; background: #5A8278; animation: blink 1.2s infinite; }
-  .typing i:nth-child(2) { animation-delay: 0.2s; } .typing i:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 10px; }
-  .chip { font: 500 13px var(--font); background: #fff; border: 1px solid #B7C6C2; color: var(--ink); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
-  .chip:hover { border-color: var(--green); }
-  .compose { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #C9D5D1; background: #fff; }
-  .compose textarea { flex: 1; resize: none; border: 0; font: 16px/1.4 var(--font); color: var(--ink); background: transparent; padding: 8px 6px; max-height: 120px; outline: none; }
-  .send { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--green); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; align-self: flex-end; }
-  .send:disabled { opacity: 0.5; }
-  .foot { display: flex; gap: 8px; justify-content: center; padding: 8px 12px 12px; background: #fff; font-size: 13px; color: #4C6560; }
-  .foot a, .linklike { color: #2F5F52; font: inherit; font-size: 13px; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
-  .callback { padding: 16px; background: #fff; border-top: 1px solid #C9D5D1; display: flex; flex-direction: column; gap: 10px; }
-  .callback[hidden] { display: none; }
-  .cb-title { margin: 0; font-weight: 700; }
-  .callback label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
-  .callback input, .callback textarea { font: 16px var(--font); padding: 10px 12px; border: 1px solid #A9B8B3; border-radius: 4px; color: var(--ink); }
-  .opt { font-weight: 400; color: #4C6560; }
-  .cb-hint { margin: 0; font-size: 12.5px; color: #4C6560; }
-  .cb-actions { display: flex; gap: 14px; align-items: center; }
-  .cb-actions .btn { min-height: 46px; font-size: 15px; padding: 10px 18px; }
-  .soon { padding: 0 16px 18px; }
-  .soon p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .actions .btn { min-height: 46px; font-size: 15px; padding: 10px 18px; }
-  .btn-ghost-dark { border: 1px solid #3E5A52; color: var(--ink); background: transparent; }
+<style is:global>
+  .chat { position: fixed; right: 80px; bottom: 24px; z-index: 45; font-family: var(--font); }
+  .chat .chat-launcher { width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--sage-2); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.4); margin-left: auto; }
+  .chat .chat-launcher:hover { background: var(--sage-1); }
+  .chat .chat-panel { width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #F4F7F6; color: var(--ink); border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); margin-bottom: 14px; overflow: hidden; }
+  .chat .chat-panel[hidden] { display: none; }
+
+  /* Kopf */
+  .chat .chat-head { display: flex; gap: 12px; align-items: center; padding: 14px 12px 14px 16px; background: var(--green-dark); color: var(--text); flex: none; }
+  .chat .chat-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; }
+  .chat .chat-avatar img { width: 44px; height: 44px; object-fit: cover; display: block; }
+  .chat .chat-avatar.emblem { background: var(--green); display: flex; align-items: center; justify-content: center; }
+  .chat .chat-avatar.emblem img { width: 32px; height: 32px; object-fit: contain; }
+  .chat .chat-who { min-width: 0; flex: 1; }
+  .chat .chat-name { margin: 0; font-weight: 700; font-size: 16px; }
+  .chat .chat-status { margin: 2px 0 0; font-size: 13px; color: var(--sage-1); display: flex; align-items: center; gap: 6px; }
+  .chat .chat-status .dot { width: 8px; height: 8px; border-radius: 50%; background: #5FD08A; box-shadow: 0 0 0 3px rgba(95,208,138,0.25); flex: none; }
+  .chat .chat-close { background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--text); min-width: 44px; min-height: 44px; flex: none; }
+
+  /* Verlauf */
+  .chat .chat-log { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 14px; }
+  .chat .chat-row { display: flex; flex-direction: column; gap: 4px; max-width: 86%; }
+  .chat .chat-row.in { align-self: flex-start; }
+  .chat .chat-row.out { align-self: flex-end; align-items: flex-end; }
+  .chat .chat-from { font-size: 12.5px; font-weight: 700; color: #3E5A52; padding-left: 4px; }
+  .chat .chat-bubble { margin: 0; font-size: 15.5px; line-height: 1.5; padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .chat .chat-row.in .chat-bubble { background: #fff; border: 1px solid #DCE5E2; border-radius: 4px 16px 16px 16px; }
+  .chat .chat-row.out .chat-bubble { background: var(--green); color: #fff; border-radius: 16px 4px 16px 16px; }
+  .chat .chat-row.out .chat-time { font-size: 11.5px; color: #6B807A; padding-right: 4px; }
+  .chat .chat-bubble a { color: #1B493B; font-weight: 600; text-decoration: underline; }
+  .chat .chat-bubble strong { font-weight: 700; }
+  .chat .chat-note { align-self: center; text-align: center; font-size: 13px; color: #4C6560; max-width: 92%; margin: 0; }
+  .chat .chat-typing { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #4C6560; font-style: italic; }
+  .chat .chat-dots { display: inline-flex; gap: 4px; background: #fff; border: 1px solid #DCE5E2; border-radius: 4px 16px 16px 16px; padding: 10px 12px; }
+  .chat .chat-dots i { width: 7px; height: 7px; border-radius: 50%; background: #5A8278; animation: chatblink 1.2s infinite; }
+  .chat .chat-dots i:nth-child(2) { animation-delay: 0.2s; } .chat .chat-dots i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes chatblink { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+  /* Eingabe */
+  .chat .chat-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 10px; flex: none; }
+  .chat .chat-chip { font: 500 13px var(--font); background: #fff; border: 1px solid #B7C6C2; color: var(--ink); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .chat .chat-chip:hover { border-color: var(--green); }
+  .chat .chat-compose { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #C9D5D1; background: #fff; flex: none; }
+  .chat .chat-compose textarea { flex: 1; resize: none; border: 0; font: 16px/1.4 var(--font); color: var(--ink); background: transparent; padding: 10px 6px; max-height: 120px; outline: none; }
+  .chat .chat-send { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--green); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; align-self: flex-end; }
+  .chat .chat-send:disabled { opacity: 0.5; }
+  .chat .chat-foot { display: flex; gap: 8px; justify-content: center; padding: 6px 12px 12px; background: #fff; font-size: 13px; color: #4C6560; flex: none; }
+  .chat .chat-link { color: #2F5F52; font: inherit; font-size: 13px; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+  /* Rückruf – ersetzt im Fenster den Chat-Verlauf */
+  .chat .chat-callback { padding: 18px 16px; background: #fff; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; flex: 1; }
+  .chat .chat-callback[hidden] { display: none; }
+  .chat.cb-mode .chat-log, .chat.cb-mode .chat-chips, .chat.cb-mode .chat-compose, .chat.cb-mode .chat-foot { display: none; }
+  .chat .cb-title { margin: 0; font-weight: 700; font-size: 17px; }
+  .chat .chat-callback label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+  .chat .chat-callback input, .chat .chat-callback textarea { font: 16px var(--font); padding: 10px 12px; border: 1px solid #A9B8B3; border-radius: 4px; color: var(--ink); background: #fff; }
+  .chat .opt { font-weight: 400; color: #4C6560; }
+  .chat .cb-hint { margin: 0; font-size: 12.5px; color: #4C6560; }
+  .chat .cb-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+  .chat .cb-actions .btn { min-height: 48px; font-size: 15px; padding: 10px 20px; }
+
+  .chat .chat-soon { padding: 0 16px 18px; }
+  .chat .chat-soon p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+  .chat .chat-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chat .chat-actions .btn { min-height: 46px; font-size: 15px; padding: 10px 18px; }
+  .chat .chat-btn-ghost { border: 1px solid #3E5A52; color: var(--ink); background: transparent; }
   .chat:not(.is-live) .live-only, .chat.is-live .ki-only { display: none; }
   @media (max-width: 820px) {
     .chat { right: 16px; bottom: 78px; left: 16px; }
-    .panel { width: 100%; max-height: calc(100vh - 160px); }
-    .launcher { display: none; }
+    .chat .chat-panel { width: 100%; height: calc(100vh - 160px); }
+    .chat .chat-launcher { display: none; }
   }
 </style>
 
 <script>
-  type Msg = { id: number; sender: 'besucher' | 'guido' | 'ki'; body: string };
+  type Msg = { id: number; sender: 'besucher' | 'guido' | 'ki'; body: string; created_at?: string };
   const root = document.querySelector<HTMLElement>('.chat');
   if (root) {
     const endpoint = root.dataset.endpoint || '';
     const anonKey = root.dataset.key || '';
     const enabled = root.dataset.enabled === 'true';
     const panel = document.getElementById('chat-panel')!;
-    const launcher = root.querySelector<HTMLButtonElement>('.launcher')!;
+    const launcher = root.querySelector<HTMLButtonElement>('.chat-launcher')!;
     const log = document.getElementById('chat-log')!;
     const form = document.getElementById('chat-form') as HTMLFormElement | null;
     const input = document.getElementById('chat-input') as HTMLTextAreaElement | null;
@@ -181,6 +201,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
       let kiAsked = false;
       let pollTimer: number | undefined;
       const shown = new Set<number>();
+      const pendingTexts: string[] = [];   // eigene Nachrichten, die schon angezeigt, aber noch nicht vom Server bestätigt sind
 
       const api = async (payload: Record<string, unknown>) => {
         const res = await fetch(endpoint, {
@@ -202,33 +223,57 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
           .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
           .replace(/https?:\/\/[^\s<)]+[^\s<).,!?:;]/g, (url) => {
             const own = url.replace(/^https?:\/\/(www\.)?hoerakustik-daugsch\.de/, '');
-            const href = own !== url ? (base + own || '/') : url;
-            const label = own !== url ? (own.replace(/\?.*$/, '').replace(/\/$/, '') || 'Startseite') : url.replace(/^https?:\/\//, '');
-            const ext = own === url ? ' target="_blank" rel="noopener"' : '';
-            return `<a href="${href}"${ext}>${own !== url ? 'hoerakustik-daugsch.de' + label : label}</a>`;
+            if (own === url) return `<a href="${url}" target="_blank" rel="noopener">${url.replace(/^https?:\/\//, '')}</a>`;
+            const label = own.replace(/\?.*$/, '').replace(/\/$/, '');
+            return `<a href="${base + own || '/'}">hoerakustik-daugsch.de${label}</a>`;
           });
       };
-      const add = (text: string, cls: 'in' | 'out' | 'note', tag?: string) => {
-        const p = document.createElement('p');
-        p.className = `msg ${cls}`;
-        if (tag) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = tag; p.appendChild(s); }
-        if (cls === 'in') { const span = document.createElement('span'); span.innerHTML = format(text); p.appendChild(span); }
-        else p.appendChild(document.createTextNode(text));
-        log.appendChild(p);
+      const time = () => new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+
+      const addRow = (text: string, dir: 'in' | 'out', from?: string) => {
+        const row = document.createElement('div');
+        row.className = `chat-row ${dir}`;
+        if (from) { const f = document.createElement('span'); f.className = 'chat-from'; f.textContent = `${from}:`; row.appendChild(f); }
+        const b = document.createElement('p');
+        b.className = 'chat-bubble';
+        if (dir === 'in') b.innerHTML = format(text); else b.textContent = text;
+        row.appendChild(b);
+        if (dir === 'out') { const t = document.createElement('span'); t.className = 'chat-time'; t.textContent = `Gesendet · ${time()}`; row.appendChild(t); }
+        log.insertBefore(row, typingEl ?? null);
         scroll();
-        return p;
+        return row;
       };
+      const addNote = (text: string) => {
+        const p = document.createElement('p'); p.className = 'chat-note'; p.textContent = text;
+        log.insertBefore(p, typingEl ?? null); scroll();
+      };
+
+      // „… schreibt“-Anzeige
       let typingEl: HTMLElement | null = null;
-      const typing = (on: boolean) => {
-        if (on && !typingEl) { typingEl = document.createElement('p'); typingEl.className = 'msg in'; typingEl.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; log.appendChild(typingEl); scroll(); }
+      const typing = (on: boolean, who = 'Digitaler Assistent') => {
+        if (on && !typingEl) {
+          typingEl = document.createElement('div');
+          typingEl.className = 'chat-row in';
+          typingEl.innerHTML = `<span class="chat-from"></span><div class="chat-typing"><span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chat-typing-text"></span></div>`;
+          (typingEl.querySelector('.chat-from') as HTMLElement).textContent = `${who}:`;
+          (typingEl.querySelector('.chat-typing-text') as HTMLElement).textContent = 'schreibt …';
+          log.appendChild(typingEl); scroll();
+        }
         if (!on && typingEl) { typingEl.remove(); typingEl = null; }
       };
+
       const render = (m: Msg) => {
         if (shown.has(m.id)) return;
         shown.add(m.id);
         lastId = Math.max(lastId, m.id);
-        if (m.sender === 'besucher') add(m.body, 'out');
-        else { typing(false); add(m.body, 'in', m.sender === 'guido' ? 'Guido' : 'Digitaler Assistent'); }
+        if (m.sender === 'besucher') {
+          const i = pendingTexts.indexOf(m.body);
+          if (i >= 0) { pendingTexts.splice(i, 1); return; }   // schon angezeigt
+          addRow(m.body, 'out');
+        } else {
+          typing(false);
+          addRow(m.body, 'in', m.sender === 'guido' ? 'Guido' : 'Digitaler Assistent');
+        }
       };
 
       const poll = async () => {
@@ -268,23 +313,26 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
         chips?.remove();
         input.value = '';
         input.style.height = '';
-        const pending = add(text, 'out');
-        typing(true);
+        // 1. Nachricht sofort als eigene Sprechblase zeigen
+        pendingTexts.push(text);
+        addRow(text, 'out');
         try {
           const c = await ensureConversation();
           lastVisitorAt = Date.now();
           kiAsked = false;
+          // 2. Je nach Modus: Guido (live) oder Assistent „schreibt …“
+          if (!live) setTimeout(() => typing(true), 350);
           const res = await api({ action: 'send', ...c, text });
-          pending.remove();
           if (res.live) {
             typing(false);
-            add('Danke! Guido ist im Geschäft und antwortet gleich. Falls er gerade im Kundentermin ist, hilft Ihnen nach 2 Minuten der digitale Assistent weiter.', 'note');
+            addNote('Guido ist im Geschäft und antwortet gleich. Ist er gerade im Kundentermin, hilft Ihnen nach 2 Minuten der digitale Assistent weiter.');
           }
+          // 3. Antwort holen und anzeigen
           await poll();
           startPolling();
         } catch (err) {
           typing(false);
-          add((err as Error).message + ' Telefon: 06242 5069744', 'note');
+          addNote((err as Error).message + ' Telefon: 06242 5069744');
         }
       };
 
@@ -293,9 +341,15 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
       input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 120)}px`; });
       chips?.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach((b) => b.addEventListener('click', () => send(b.dataset.ask || '')));
 
-      // ---- Rückruf ----
-      document.getElementById('chat-cb-open')?.addEventListener('click', () => { if (cbForm) { cbForm.hidden = false; form.hidden = true; (cbForm.elements.namedItem('name') as HTMLInputElement).focus(); } });
-      document.getElementById('chat-cb-cancel')?.addEventListener('click', () => { if (cbForm) { cbForm.hidden = true; form.hidden = false; } });
+      // ---- Rückruf (ersetzt im Fenster kurz den Chat) ----
+      const cbMode = (on: boolean) => {
+        root.classList.toggle('cb-mode', on);
+        if (cbForm) cbForm.hidden = !on;
+        if (on) (cbForm?.elements.namedItem('name') as HTMLInputElement | null)?.focus();
+        else input.focus();
+      };
+      document.getElementById('chat-cb-open')?.addEventListener('click', () => cbMode(true));
+      document.getElementById('chat-cb-cancel')?.addEventListener('click', () => cbMode(false));
       cbForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const fd = new FormData(cbForm);
@@ -303,10 +357,11 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
         btn.disabled = true;
         try {
           await api({ action: 'callback', name: fd.get('name'), phone: fd.get('phone'), note: fd.get('note'), ...(conv ?? {}) });
-          cbForm.reset(); cbForm.hidden = true; form.hidden = false;
-          add('Danke! Guido ruft Sie so bald wie möglich zurück – spätestens am nächsten Öffnungstag.', 'note');
+          cbForm.reset();
+          cbMode(false);
+          addNote('Danke! Ihr Rückrufwunsch ist angekommen. Guido ruft Sie so bald wie möglich zurück – spätestens am nächsten Öffnungstag.');
         } catch (err) {
-          add((err as Error).message, 'note');
+          alert((err as Error).message);
         } finally { btn.disabled = false; }
       });
 

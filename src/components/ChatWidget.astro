@@ -91,6 +91,8 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
   .msg { margin: 0; font-size: 15.5px; line-height: 1.5; padding: 10px 14px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
   .msg.in { background: #DCE5E2; border-radius: 4px 14px 14px 14px; align-self: flex-start; }
   .msg.out { background: var(--green); color: #fff; border-radius: 14px 4px 14px 14px; align-self: flex-end; }
+  .msg.in :global(a) { color: #1B493B; font-weight: 600; text-decoration: underline; overflow-wrap: anywhere; }
+  .msg.in :global(strong) { font-weight: 700; }
   .msg .tag { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3E5A52; margin-bottom: 2px; }
   .msg.note { background: none; color: #4C6560; font-size: 13px; align-self: center; text-align: center; padding: 2px 8px; }
   .typing { display: inline-flex; gap: 4px; }
@@ -192,11 +194,26 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
       };
 
       const scroll = () => { log.scrollTop = log.scrollHeight; };
+      // Antworttext sicher formatieren: **fett** und Links klickbar (Links auf die eigene Domain bleiben auf dieser Website)
+      const base = location.pathname.startsWith('/hoerakustik-website') ? '/hoerakustik-website' : ''; // Vorschau-Unterordner
+      const format = (text: string) => {
+        const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return esc
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/https?:\/\/[^\s<)]+[^\s<).,!?:;]/g, (url) => {
+            const own = url.replace(/^https?:\/\/(www\.)?hoerakustik-daugsch\.de/, '');
+            const href = own !== url ? (base + own || '/') : url;
+            const label = own !== url ? (own.replace(/\?.*$/, '').replace(/\/$/, '') || 'Startseite') : url.replace(/^https?:\/\//, '');
+            const ext = own === url ? ' target="_blank" rel="noopener"' : '';
+            return `<a href="${href}"${ext}>${own !== url ? 'hoerakustik-daugsch.de' + label : label}</a>`;
+          });
+      };
       const add = (text: string, cls: 'in' | 'out' | 'note', tag?: string) => {
         const p = document.createElement('p');
         p.className = `msg ${cls}`;
         if (tag) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = tag; p.appendChild(s); }
-        p.appendChild(document.createTextNode(text));
+        if (cls === 'in') { const span = document.createElement('span'); span.innerHTML = format(text); p.appendChild(span); }
+        else p.appendChild(document.createTextNode(text));
         log.appendChild(p);
         scroll();
         return p;

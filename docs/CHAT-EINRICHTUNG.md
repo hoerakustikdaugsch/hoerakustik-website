@@ -1,6 +1,10 @@
 # Chat einrichten (Supabase + Claude)
 
-Der Code ist fertig. Damit der Chat live geht, sind diese Schritte nötig:
+Der Code ist fertig. Stand 29.11.2026: Schritte 1, 2 und 4 erledigt (Projekt `nrvypkuhxynvdlwlsfka`,
+Funktion `website-chat` mit aktiver JWT-Prüfung, Website nutzt den öffentlichen anon-Schlüssel).
+Offen: Schritt 3 (Claude-API-Schlüssel) und Schritt 5 (Antworten im Portal).
+
+Damit der Chat live geht, sind diese Schritte nötig:
 
 ## 1. Datenbank-Tabellen anlegen *(macht Claude im Supabase-Dashboard)*
 Supabase → Projekt **hoerakustik-aufgaben** → SQL Editor → Inhalt von

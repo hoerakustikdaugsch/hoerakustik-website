@@ -1,0 +1,148 @@
+/* Sicherung: bisheriges "Benutzerdefiniertes CSS" aus dem MeinTermin-Dashboard (Design → Experte), Stand 29.11.2026.
+   Ersetzt durch public/meintermin.css (verlinkt über "Url für ein eigenes CSS"). */
+
+/* ==================================================
+   GLOBALER HINTERGRUND
+   ================================================== */
+html,
+body,
+.container-fluid {
+  background-color: #1B493B !important;
+}
+
+/* ==================================================
+   TEXT & TYPOGRAFIE
+   ================================================== */
+body {
+  color: #ffffff !important;
+  font-family: inherit !important;
+}
+
+/* Überschriften – hohe Spezifität */
+h1, h2, h3, h4, h5, h6,
+.container-fluid h1,
+.container-fluid h2,
+.container-fluid h3,
+.container-fluid h4,
+.container-fluid h5,
+.container-fluid h6 {
+  color: #ffffff !important;
+}
+
+/* ==================================================
+   LINKS
+   ================================================== */
+a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: #ffffff !important;
+}
+
+a:focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px !important;
+}
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+button,
+.btn,
+button[type="submit"],
+input[type="submit"] {
+  background-color: #B7C6C2 !important;
+  color: #1B493B !important;
+  border: none !important;
+  padding: 10px 18px !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:hover,
+.btn:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+  background-color: #5A8278 !important;
+  color: #ffffff !important;
+}
+
+/* ==================================================
+   FORMULARFELDER – 70 % TRANSPARENT
+   ================================================== */
+.form-control,
+input.form-control,
+select.form-control,
+textarea.form-control {
+  background-color: rgba(255, 255, 255, 0.7) !important; /* 70 % transparent */
+  color: #1B493B !important;                             /* Textfarbe */
+  border: none !important;
+  padding: 10px 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: 4px !important;
+}
+
+/* ==================================================
+   PLACEHOLDER – EXAKT #1B493B
+   ================================================== */
+.form-control::placeholder,
+input.form-control::placeholder,
+textarea.form-control::placeholder {
+  color: #1B493B  !important;
+  opacity: 1 !important; /* wichtig für Firefox */
+}
+
+/* Browser-spezifische Fallbacks */
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+  color: #1B493B  !important;
+}
+
+input::-moz-placeholder,
+textarea::-moz-placeholder {
+  color: #1B493B  !important;
+}
+
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder {
+  color: #1B493B  !important;
+}
+
+/* ==================================================
+   FOKUS-ZUSTAND
+   ================================================== */
+.form-control:focus {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  color: #1B493B  !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(27, 73, 59, 0.35) !important;
+}
+
+/* ==================================================
+   KARTEN / WRAPPER
+   ================================================== */
+.card,
+.panel,
+.section,
+.form-group,
+.wrapper {
+  background-color: transparent !important;
+}
+
+/* ==================================================
+   FEHLER & HINWEISE
+   ================================================== */
+.error,
+.text-danger,
+.form-control.error {
+  color: #ffffff !important;
+}
+
+.form-control.error {
+  box-shadow: 0 0 0 2px rgba(255, 76, 76, 0.8) !important;
+}

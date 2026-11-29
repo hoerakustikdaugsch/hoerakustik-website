@@ -46,6 +46,15 @@ export const openingHours = [
 export const openingNote = 'Termine außerhalb der Öffnungszeiten nach Vereinbarung.';
 export const openingShort = ['Mo · Di · Do 10–17 Uhr', 'Mi · Fr 10–14 Uhr'];
 
+/* ---------------- Chat (Supabase Edge Function "website-chat") ----------------
+ * endpoint: URL der Edge Function · anonKey: öffentlicher Supabase-Schlüssel (anon/publishable – darf öffentlich sein)
+ * Leer = Chat zeigt nur Kontaktwege (Telefon, Termin).
+ */
+export const chat = {
+  endpoint: '',
+  anonKey: '',
+};
+
 /* ---------------- Terminbuchung (MeinTermin.online) ---------------- */
 
 export const booking = {

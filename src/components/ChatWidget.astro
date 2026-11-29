@@ -1,34 +1,73 @@
 ---
 /**
- * CHAT-WIDGET (Grundgerüst)
- * Während der Öffnungszeiten: Live-Chat mit Guido · außerhalb: KI-Assistent.
- * Die eigentliche Chat-Anbindung (Supabase + KI) folgt in einem späteren Schritt.
+ * CHAT-WIDGET
+ * Während der Öffnungszeiten: Live-Chat mit Guido (Antwort kommt aus dem Portal).
+ * Antwortet Guido nicht innerhalb von 2 Minuten oder ist das Geschäft geschlossen: KI-Assistent.
+ * Technik: Supabase Edge Function "website-chat" (Konfiguration in src/data/site.ts → chat).
  */
 import { Image } from 'astro:assets';
 import portrait from '../assets/img/guido-portrait.jpg';
 import emblem from '../assets/brand/emblem-farbe.png';
-import { openingHours, site } from '../data/site';
+import { openingHours, site, chat } from '../data/site';
+const enabled = Boolean(chat.endpoint && chat.anonKey);
 ---
-<div class="chat" data-hours={JSON.stringify(openingHours)}>
+<div class="chat" data-hours={JSON.stringify(openingHours)} data-endpoint={chat.endpoint} data-key={chat.anonKey} data-enabled={String(enabled)}>
   <div class="panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-name" hidden>
     <div class="head">
       <div class="avatar live-only"><Image src={portrait} alt="" width={88} height={88} /></div>
       <div class="avatar ki-only"><Image src={emblem} alt="" width={88} height={88} /></div>
-      <div>
+      <div class="who">
         <p id="chat-name" class="name"><span class="live-only">{site.owner}</span><span class="ki-only">Digitaler Assistent</span></p>
-        <p class="status"><span class="live-only">● Jetzt live im Geschäft</span><span class="ki-only">Antwortet sofort · Guido meldet sich zur Öffnungszeit</span></p>
+        <p class="status"><span class="live-only">● Jetzt im Geschäft</span><span class="ki-only">KI · antwortet sofort · Guido meldet sich zur Öffnungszeit</span></p>
       </div>
       <button type="button" class="close" data-close-chat aria-label="Chat schließen">×</button>
     </div>
-    <p class="msg live-only">Hallo! Ich bin gerade im Geschäft. Schreiben Sie mir einfach – ich antworte persönlich.</p>
-    <p class="msg ki-only">Guten Tag! Guido ist gerade nicht im Geschäft. Ich beantworte Ihre Fragen rund ums Hören und notiere gern einen Rückrufwunsch.</p>
-    <div class="soon">
-      <p><strong>Der Chat wird gerade eingerichtet.</strong> Bis dahin erreichen Sie mich so:</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/termin/">Termin buchen</a>
-        <a class="btn btn-ghost-dark" href={site.phoneHref}>{site.phone}</a>
-      </div>
+
+    <div class="log" id="chat-log" aria-live="polite">
+      <p class="msg in live-only">Hallo! Ich bin gerade im Geschäft. Schreiben Sie mir einfach – ich antworte persönlich, sobald ich kann.</p>
+      <p class="msg in ki-only">Guten Tag! Ich bin der digitale Assistent von Hörakustik Daugsch. Fragen Sie mich alles rund ums Hören, Hörsysteme, Gehörschutz oder Termine.</p>
     </div>
+
+    {enabled ? (
+      <>
+        <div class="chips" id="chat-chips">
+          <button type="button" class="chip" data-ask="Was kostet ein Hörgerät?">Was kostet ein Hörgerät?</button>
+          <button type="button" class="chip" data-ask="Ist die Höranalyse kostenlos?">Ist die Höranalyse kostenlos?</button>
+          <button type="button" class="chip" data-ask="Machen Sie auch Hausbesuche?">Hausbesuche?</button>
+        </div>
+        <form class="compose" id="chat-form">
+          <label class="visually-hidden" for="chat-input">Ihre Nachricht</label>
+          <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Ihre Nachricht …" required></textarea>
+          <button type="submit" class="send" aria-label="Nachricht senden">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg>
+          </button>
+        </form>
+        <div class="foot">
+          <button type="button" class="linklike" id="chat-cb-open">Rückruf anfordern</button>
+          <span>·</span>
+          <a href="/datenschutz/">Datenschutz</a>
+        </div>
+        <form class="callback" id="chat-cb" hidden>
+          <p class="cb-title">Guido ruft Sie zurück</p>
+          <label>Name<input name="name" autocomplete="name" required maxlength="120" /></label>
+          <label>Telefon<input name="phone" type="tel" autocomplete="tel" required maxlength="60" /></label>
+          <label>Worum geht es? <span class="opt">(optional)</span><textarea name="note" rows="2" maxlength="1000"></textarea></label>
+          <p class="cb-hint">Ihre Angaben nutze ich nur für den Rückruf.</p>
+          <div class="cb-actions">
+            <button type="submit" class="btn btn-primary">Rückruf anfordern</button>
+            <button type="button" class="linklike" id="chat-cb-cancel">Abbrechen</button>
+          </div>
+        </form>
+      </>
+    ) : (
+      <div class="soon">
+        <p><strong>Der Chat wird gerade eingerichtet.</strong> Bis dahin erreichen Sie mich so:</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/termin/">Termin buchen</a>
+          <a class="btn btn-ghost-dark" href={site.phoneHref}>{site.phone}</a>
+        </div>
+      </div>
+    )}
   </div>
   <button type="button" class="launcher" data-open-chat aria-controls="chat-panel" aria-expanded="false">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
@@ -40,42 +79,222 @@ import { openingHours, site } from '../data/site';
   .chat { position: fixed; right: 80px; bottom: 24px; z-index: 45; }
   .launcher { width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--sage-2); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.4); margin-left: auto; }
   .launcher:hover { background: var(--sage-1); }
-  .panel { width: min(380px, calc(100vw - 32px)); background: var(--text); color: var(--ink); border-radius: 8px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); margin-bottom: 14px; }
-  .head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
-  .avatar img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .panel { width: min(400px, calc(100vw - 32px)); max-height: min(640px, calc(100vh - 120px)); display: flex; flex-direction: column; background: var(--text); color: var(--ink); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); margin-bottom: 14px; overflow: hidden; }
+  .panel[hidden] { display: none; }
+  .head { display: flex; gap: 12px; align-items: center; padding: 16px 16px 14px 18px; background: var(--green-dark); color: var(--text); }
+  .avatar img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--text); }
+  .who { min-width: 0; }
   .name { margin: 0; font-weight: 700; font-size: 16px; }
-  .status { margin: 0; font-size: 13px; color: #3E5A52; }
-  .close { margin-left: auto; background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--ink); min-width: 44px; min-height: 44px; }
-  .msg { margin: 0 0 16px; font-size: 16px; line-height: 1.5; background: #DCE5E2; padding: 12px 14px; border-radius: 4px 12px 12px 12px; }
+  .status { margin: 0; font-size: 12.5px; color: var(--sage-1); line-height: 1.4; }
+  .close { margin-left: auto; background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--text); min-width: 44px; min-height: 44px; }
+  .log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 160px; }
+  .msg { margin: 0; font-size: 15.5px; line-height: 1.5; padding: 10px 14px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg.in { background: #DCE5E2; border-radius: 4px 14px 14px 14px; align-self: flex-start; }
+  .msg.out { background: var(--green); color: #fff; border-radius: 14px 4px 14px 14px; align-self: flex-end; }
+  .msg .tag { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3E5A52; margin-bottom: 2px; }
+  .msg.note { background: none; color: #4C6560; font-size: 13px; align-self: center; text-align: center; padding: 2px 8px; }
+  .typing { display: inline-flex; gap: 4px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: #5A8278; animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.2s; } .typing i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 10px; }
+  .chip { font: 500 13px var(--font); background: #fff; border: 1px solid #B7C6C2; color: var(--ink); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .chip:hover { border-color: var(--green); }
+  .compose { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #C9D5D1; background: #fff; }
+  .compose textarea { flex: 1; resize: none; border: 0; font: 16px/1.4 var(--font); color: var(--ink); background: transparent; padding: 8px 6px; max-height: 120px; outline: none; }
+  .send { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--green); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; align-self: flex-end; }
+  .send:disabled { opacity: 0.5; }
+  .foot { display: flex; gap: 8px; justify-content: center; padding: 8px 12px 12px; background: #fff; font-size: 13px; color: #4C6560; }
+  .foot a, .linklike { color: #2F5F52; font: inherit; font-size: 13px; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  .callback { padding: 16px; background: #fff; border-top: 1px solid #C9D5D1; display: flex; flex-direction: column; gap: 10px; }
+  .callback[hidden] { display: none; }
+  .cb-title { margin: 0; font-weight: 700; }
+  .callback label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+  .callback input, .callback textarea { font: 16px var(--font); padding: 10px 12px; border: 1px solid #A9B8B3; border-radius: 4px; color: var(--ink); }
+  .opt { font-weight: 400; color: #4C6560; }
+  .cb-hint { margin: 0; font-size: 12.5px; color: #4C6560; }
+  .cb-actions { display: flex; gap: 14px; align-items: center; }
+  .cb-actions .btn { min-height: 46px; font-size: 15px; padding: 10px 18px; }
+  .soon { padding: 0 16px 18px; }
   .soon p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .actions .btn { min-height: 46px; font-size: 15px; padding: 10px 18px; }
-  .btn-ghost-dark { border: 1px solid #3E5A52; color: var(--ink); }
-  .btn-ghost-dark:hover { background: #DCE5E2; color: var(--ink); }
+  .btn-ghost-dark { border: 1px solid #3E5A52; color: var(--ink); background: transparent; }
   .chat:not(.is-live) .live-only, .chat.is-live .ki-only { display: none; }
   @media (max-width: 820px) {
-    .chat { right: 16px; bottom: 78px; }
+    .chat { right: 16px; bottom: 78px; left: 16px; }
+    .panel { width: 100%; max-height: calc(100vh - 160px); }
     .launcher { display: none; }
   }
 </style>
 
 <script>
+  type Msg = { id: number; sender: 'besucher' | 'guido' | 'ki'; body: string };
   const root = document.querySelector<HTMLElement>('.chat');
   if (root) {
-    // Live oder KI – abhängig von den Öffnungszeiten (Zeitzone Berlin)
-    const hours: { day: number; open: string; close: string }[] = JSON.parse(root.dataset.hours || '[]');
-    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
-    const day = now.getDay() === 0 ? 7 : now.getDay();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-    const today = hours.find((h) => h.day === day);
-    const live = !!today && mins >= toMin(today.open) && mins < toMin(today.close);
-    root.classList.toggle('is-live', live);
-
+    const endpoint = root.dataset.endpoint || '';
+    const anonKey = root.dataset.key || '';
+    const enabled = root.dataset.enabled === 'true';
     const panel = document.getElementById('chat-panel')!;
     const launcher = root.querySelector<HTMLButtonElement>('.launcher')!;
-    const setOpen = (open: boolean) => { panel.hidden = !open; launcher.setAttribute('aria-expanded', String(open)); };
+    const log = document.getElementById('chat-log')!;
+    const form = document.getElementById('chat-form') as HTMLFormElement | null;
+    const input = document.getElementById('chat-input') as HTMLTextAreaElement | null;
+    const chips = document.getElementById('chat-chips');
+    const cbForm = document.getElementById('chat-cb') as HTMLFormElement | null;
+
+    // ---- Live oder KI nach Öffnungszeiten (Berlin) ----
+    const hours: { day: number; open: string; close: string }[] = JSON.parse(root.dataset.hours || '[]');
+    const localLive = () => {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+      const day = now.getDay() === 0 ? 7 : now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+      const t = hours.find((h) => h.day === day);
+      return !!t && mins >= toMin(t.open) && mins < toMin(t.close);
+    };
+    let live = localLive();
+    const setLive = (v: boolean) => { live = v; root.classList.toggle('is-live', v); };
+    setLive(live);
+
+    // ---- Öffnen / Schließen ----
+    let onOpen = () => {};
+    let onClose = () => {};
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      launcher.setAttribute('aria-expanded', String(open));
+      if (open) { input?.focus(); onOpen(); }
+      else onClose();
+    };
     document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', () => setOpen(panel.hidden)));
     root.querySelector('[data-close-chat]')?.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+
+    if (enabled && form && input) {
+      // ---- Unterhaltung (pro Besucher im Browser gemerkt) ----
+      let conv: { conversationId: string; token: string } | null = null;
+      try { conv = JSON.parse(localStorage.getItem('hd-chat') || 'null'); } catch { conv = null; }
+      let lastId = 0;
+      let lastVisitorAt = 0;
+      let kiAsked = false;
+      let pollTimer: number | undefined;
+      const shown = new Set<number>();
+
+      const api = async (payload: Record<string, unknown>) => {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${anonKey}`, apikey: anonKey },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Der Chat ist gerade nicht erreichbar.');
+        return data;
+      };
+
+      const scroll = () => { log.scrollTop = log.scrollHeight; };
+      const add = (text: string, cls: 'in' | 'out' | 'note', tag?: string) => {
+        const p = document.createElement('p');
+        p.className = `msg ${cls}`;
+        if (tag) { const s = document.createElement('span'); s.className = 'tag'; s.textContent = tag; p.appendChild(s); }
+        p.appendChild(document.createTextNode(text));
+        log.appendChild(p);
+        scroll();
+        return p;
+      };
+      let typingEl: HTMLElement | null = null;
+      const typing = (on: boolean) => {
+        if (on && !typingEl) { typingEl = document.createElement('p'); typingEl.className = 'msg in'; typingEl.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; log.appendChild(typingEl); scroll(); }
+        if (!on && typingEl) { typingEl.remove(); typingEl = null; }
+      };
+      const render = (m: Msg) => {
+        if (shown.has(m.id)) return;
+        shown.add(m.id);
+        lastId = Math.max(lastId, m.id);
+        if (m.sender === 'besucher') add(m.body, 'out');
+        else { typing(false); add(m.body, 'in', m.sender === 'guido' ? 'Guido' : 'Digitaler Assistent'); }
+      };
+
+      const poll = async () => {
+        if (!conv) return;
+        try {
+          const data = await api({ action: 'poll', ...conv, after: lastId });
+          (data.messages as Msg[]).forEach(render);
+          setLive(Boolean(data.live));
+          const lastMsg = (data.messages as Msg[]).at(-1);
+          if (lastMsg && lastMsg.sender !== 'besucher') { typing(false); lastVisitorAt = 0; }
+          // Guido antwortet nicht innerhalb von 2 Minuten → KI hilft weiter
+          if (live && lastVisitorAt && !kiAsked && Date.now() - lastVisitorAt > 120000) {
+            kiAsked = true;
+            typing(true);
+            await api({ action: 'ki', ...conv });
+            await poll();
+          }
+        } catch { /* nächster Versuch beim nächsten Intervall */ }
+      };
+      const startPolling = () => { stopPolling(); pollTimer = window.setInterval(poll, 4000); poll(); };
+      const stopPolling = () => { if (pollTimer) window.clearInterval(pollTimer); pollTimer = undefined; };
+      onOpen = () => { if (conv) startPolling(); };
+      onClose = stopPolling;
+
+      const ensureConversation = async () => {
+        if (conv) return conv;
+        const data = await api({ action: 'start', page: location.pathname });
+        conv = { conversationId: data.conversationId, token: data.token };
+        try { localStorage.setItem('hd-chat', JSON.stringify(conv)); } catch { /* ohne Speicher weiter */ }
+        setLive(Boolean(data.live));
+        return conv;
+      };
+
+      const send = async (text: string) => {
+        text = text.trim();
+        if (!text) return;
+        chips?.remove();
+        input.value = '';
+        input.style.height = '';
+        const pending = add(text, 'out');
+        typing(true);
+        try {
+          const c = await ensureConversation();
+          lastVisitorAt = Date.now();
+          kiAsked = false;
+          const res = await api({ action: 'send', ...c, text });
+          pending.remove();
+          if (res.live) {
+            typing(false);
+            add('Danke! Guido ist im Geschäft und antwortet gleich. Falls er gerade im Kundentermin ist, hilft Ihnen nach 2 Minuten der digitale Assistent weiter.', 'note');
+          }
+          await poll();
+          startPolling();
+        } catch (err) {
+          typing(false);
+          add((err as Error).message + ' Telefon: 06242 5069744', 'note');
+        }
+      };
+
+      form.addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input.value); } });
+      input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 120)}px`; });
+      chips?.querySelectorAll<HTMLButtonElement>('[data-ask]').forEach((b) => b.addEventListener('click', () => send(b.dataset.ask || '')));
+
+      // ---- Rückruf ----
+      document.getElementById('chat-cb-open')?.addEventListener('click', () => { if (cbForm) { cbForm.hidden = false; form.hidden = true; (cbForm.elements.namedItem('name') as HTMLInputElement).focus(); } });
+      document.getElementById('chat-cb-cancel')?.addEventListener('click', () => { if (cbForm) { cbForm.hidden = true; form.hidden = false; } });
+      cbForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(cbForm);
+        const btn = cbForm.querySelector<HTMLButtonElement>('button[type=submit]')!;
+        btn.disabled = true;
+        try {
+          await api({ action: 'callback', name: fd.get('name'), phone: fd.get('phone'), note: fd.get('note'), ...(conv ?? {}) });
+          cbForm.reset(); cbForm.hidden = true; form.hidden = false;
+          add('Danke! Guido ruft Sie so bald wie möglich zurück – spätestens am nächsten Öffnungstag.', 'note');
+        } catch (err) {
+          add((err as Error).message, 'note');
+        } finally { btn.disabled = false; }
+      });
+
+      // Bestehende Unterhaltung wiederherstellen
+      if (conv) poll().catch(() => { conv = null; try { localStorage.removeItem('hd-chat'); } catch { /* egal */ } });
+    }
   }
 </script>

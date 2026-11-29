@@ -296,7 +296,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
       };
       const startPolling = () => { stopPolling(); pollTimer = window.setInterval(poll, 4000); poll(); };
       const stopPolling = () => { if (pollTimer) window.clearInterval(pollTimer); pollTimer = undefined; };
-      onOpen = () => { requestAnimationFrame(scroll); if (conv) startPolling(); };
+      onOpen = () => { setTimeout(scroll, 30); setTimeout(scroll, 300); if (conv) startPolling(); };
       onClose = stopPolling;
 
       const ensureConversation = async () => {

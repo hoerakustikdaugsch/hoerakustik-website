@@ -15,10 +15,10 @@ const { label, title, lead, image, imageAlt = '', handmade = false, focus = 'cen
     </>
   )}
   <div class="wrap inner">
-    <span class="label">{label}</span>
-    <h1 class="display h1" set:html={title} />
-    {lead && <p class="lead">{lead}</p>}
-    <div class="actions"><slot /></div>
+    <span class="label rise">{label}</span>
+    <h1 class="display h1 rise" style="--rise-delay: 0.1s" set:html={title} />
+    {lead && <p class="lead rise" style="--rise-delay: 0.25s">{lead}</p>}
+    <div class="actions rise" style="--rise-delay: 0.4s"><slot /></div>
     {handmade && <div class="seal hero-seal">Hand&shy;gefertigt<br />in Osthofen</div>}
   </div>
   {image && <Wave position="bottom" color="var(--bg)" layered />}

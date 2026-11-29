@@ -1,17 +1,25 @@
 ---
-/** Wellen-Übergang, abgeleitet aus dem Logo-Emblem. */
-interface Props { position?: 'top' | 'bottom'; color?: string; layered?: boolean }
-const { position = 'top', color = 'var(--surface)', layered = false } = Astro.props;
+/** Wellen-Übergang, abgeleitet aus dem Logo-Emblem – mit sanfter, ruhiger Bewegung.
+ *  Bei „reduzierter Bewegung“ (Systemeinstellung) steht die Welle still. */
+interface Props { position?: 'top' | 'bottom'; color?: string; layered?: boolean; still?: boolean }
+const { position = 'top', color = 'var(--surface)', layered = false, still = false } = Astro.props;
+
+const ease = { calcMode: 'spline', keyTimes: '0;0.5;1', keySplines: '0.45 0 0.55 1;0.45 0 0.55 1', repeatCount: 'indefinite' };
+const L1 = ['M0 110 C 240 40, 480 40, 720 100 S 1200 180, 1440 80 L1440 200 L0 200 Z', 'M0 80 C 260 140, 520 130, 760 90 S 1180 30, 1440 110 L1440 200 L0 200 Z'];
+const L2 = ['M0 140 C 260 90, 520 100, 760 140 S 1220 190, 1440 130 L1440 200 L0 200 Z', 'M0 125 C 280 165, 560 160, 780 125 S 1200 95, 1440 150 L1440 200 L0 200 Z'];
+const L3 = ['M0 172 C 300 132, 600 140, 820 168 S 1240 200, 1440 168 L1440 200 L0 200 Z', 'M0 166 C 320 184, 620 180, 840 162 S 1220 148, 1440 174 L1440 200 L0 200 Z'];
+const S = ['M0 60 C 300 0, 620 10, 860 50 S 1250 80, 1440 30 L1440 80 L0 80 Z', 'M0 40 C 320 70, 640 66, 880 36 S 1240 10, 1440 50 L1440 80 L0 80 Z'];
+const vals = (p: string[]) => `${p[0]};${p[1]};${p[0]}`;
 ---
 {layered ? (
-  <svg class:list={['wave', position]} viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 110 C 240 40, 480 40, 720 100 S 1200 180, 1440 80 L1440 200 L0 200 Z" fill="#1B493B" opacity="0.55" />
-    <path d="M0 140 C 260 90, 520 100, 760 140 S 1220 190, 1440 130 L1440 200 L0 200 Z" fill="#276955" opacity="0.55" />
-    <path d="M0 172 C 300 132, 600 140, 820 168 S 1240 200, 1440 168 L1440 200 L0 200 Z" fill={color} />
+  <svg class:list={['wave', position]} viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" data-wave>
+    <path d={L1[0]} fill="#1B493B" opacity="0.55">{!still && <animate attributeName="d" dur="14s" values={vals(L1)} {...ease} />}</path>
+    <path d={L2[0]} fill="#276955" opacity="0.55">{!still && <animate attributeName="d" dur="11s" values={vals(L2)} {...ease} />}</path>
+    <path d={L3[0]} fill={color}>{!still && <animate attributeName="d" dur="17s" values={vals(L3)} {...ease} />}</path>
   </svg>
 ) : (
-  <svg class:list={['wave', position]} viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 60 C 300 0, 620 10, 860 50 S 1250 80, 1440 30 L1440 80 L0 80 Z" fill={color} />
+  <svg class:list={['wave', position]} viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" data-wave>
+    <path d={S[0]} fill={color}>{!still && <animate attributeName="d" dur="16s" values={vals(S)} {...ease} />}</path>
   </svg>
 )}
 
@@ -20,3 +28,10 @@ const { position = 'top', color = 'var(--surface)', layered = false } = Astro.pr
   .wave.top { top: -79px; height: 80px; }
   .wave.bottom { bottom: 0; height: clamp(90px, 11vw, 160px); z-index: 1; }
 </style>
+
+<script>
+  // Systemeinstellung „Bewegung reduzieren“ respektieren
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<SVGSVGElement>('svg[data-wave]').forEach((s) => s.pauseAnimations());
+  }
+</script>

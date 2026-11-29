@@ -97,3 +97,29 @@ const business = {
 <style is:global>
   @media (max-width: 820px) { body { padding-bottom: 62px; } }
 </style>
+
+<script>
+  // Inhalte beim Scrollen sanft einblenden (nicht bei „Bewegung reduzieren“)
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const selector = [
+      'main .section h2', 'main .section .lead', 'main .label',
+      'main .grid > *', 'main .split > *', 'main .steps > li',
+      'main .booking-grid > *', 'main .points li', 'main .infobar-grid > div',
+      'main .gallery > *', 'main .cta', 'main .shop', 'main .faq details',
+    ].join(',');
+    const els = [...document.querySelectorAll<HTMLElement>(selector)].filter((el) => !el.closest('.hero, .page-hero'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach((el) => {
+      // Elemente in Rastern nacheinander einblenden
+      const siblings = el.parentElement ? [...el.parentElement.children] : [];
+      const i = siblings.indexOf(el);
+      if (siblings.length > 1 && i > 0) el.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 0.08}s`);
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+</script>

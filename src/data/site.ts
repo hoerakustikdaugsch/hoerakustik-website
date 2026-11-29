@@ -52,7 +52,7 @@ export const openingShort = ['Mo · Di · Do 10–17 Uhr', 'Mi · Fr 10–14 Uhr
  */
 export const chat = {
   endpoint: 'https://nrvypkuhxynvdlwlsfka.supabase.co/functions/v1/website-chat',
-  anonKey: 'sb_publishable_zmvmJy06hh-0ls68C7NDkA_hc2JvVkq',
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ydnlwa3VoeHludmRsd2xzZmthIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNTUwNjgsImV4cCI6MjExMDczMTA2OH0.JgZmRqd6ZAYXRczS8fXOqz0d6ThpbuJvvxSTw8Epuxo',
 };
 
 /* ---------------- Terminbuchung (MeinTermin.online) ---------------- */

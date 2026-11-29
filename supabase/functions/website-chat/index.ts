@@ -29,7 +29,18 @@ const HOURS: Record<number, [string, string]> = {
   1: ['10:00', '17:00'], 2: ['10:00', '17:00'], 3: ['10:00', '14:00'], 4: ['10:00', '17:00'], 5: ['10:00', '14:00'],
 };
 
-const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+// Server-Schlüssel: neues Format (SUPABASE_SECRET_KEYS, JSON) oder klassischer Service-Role-Key
+function serverKey(): string {
+  const legacy = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (legacy) return legacy;
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+    return keys.default ?? Object.values(keys)[0] ?? '';
+  } catch {
+    return '';
+  }
+}
+const db = createClient(Deno.env.get('SUPABASE_URL')!, serverKey(), { auth: { persistSession: false } });
 const claude = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') });
 
 function isOpen(now = new Date()): boolean {

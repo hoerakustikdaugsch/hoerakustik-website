@@ -36,6 +36,13 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 - Bild am Drumset als Kopfbild für In-Ear-Monitoring (Foto fehlt noch im Ordner)
 - `otoplastiken-tablett.jpg` (IMG_1314) liegt bereit, noch keiner Seite zugeordnet
 
+## Chat, Hörtest, Terminbuchung
+- Chat: `src/components/ChatWidget.astro` + `supabase/functions/website-chat/` + `supabase/migrations/` – Einrichtung: `docs/CHAT-EINRICHTUNG.md`
+- KI-Wissen: `/wissensbasis.json` wird automatisch aus site.ts, services.ts, faq.ts und den Ratgeber-Artikeln erzeugt
+- Ratgeber-Artikel: `src/content/wissen/*.md` (neue Datei = neuer Artikel)
+- Hörtest: `src/components/HearingTest.astro` (läuft nur im Browser, speichert nichts)
+- MeinTermin-Design: `public/meintermin.css`, im MeinTermin-Dashboard als „Url für ein eigenes CSS“ verlinkt (aktuell Vorschau-URL → beim Domain-Umzug auf www.hoerakustik-daugsch.de/meintermin.css ändern!). Altes CSS: `docs/meintermin-backup-2026-11-29.css`
+
 ## Offen vor Livegang
 - Datenschutzerklärung (Platzhalter), Impressum rechtlich prüfen
 - Texte Kosten & Krankenkasse, FAQ fachlich prüfen

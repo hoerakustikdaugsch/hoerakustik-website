@@ -51,8 +51,8 @@ export const openingShort = ['Mo · Di · Do 10–17 Uhr', 'Mi · Fr 10–14 Uhr
  * Leer = Chat zeigt nur Kontaktwege (Telefon, Termin).
  */
 export const chat = {
-  endpoint: '',
-  anonKey: '',
+  endpoint: 'https://nrvypkuhxynvdlwlsfka.supabase.co/functions/v1/website-chat',
+  anonKey: 'sb_publishable_zmvmJy06hh-0ls68C7NDkA_hc2JvVkq',
 };
 
 /* ---------------- Terminbuchung (MeinTermin.online) ---------------- */

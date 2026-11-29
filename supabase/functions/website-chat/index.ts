@@ -83,7 +83,16 @@ Wissensbasis (Stand der Website):`;
 
 type Row = { id: number; sender: 'besucher' | 'guido' | 'ki'; body: string; created_at: string };
 
+const MAX_KI_PER_HOUR = 200;     // Schutz vor Missbrauch / unerwarteten Kosten
+
 async function answerWithClaude(conversationId: string, guidoBusy: boolean): Promise<string> {
+  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const { count: kiCount } = await db.from('web_chat_messages').select('id', { count: 'exact', head: true })
+    .eq('sender', 'ki').gte('created_at', since);
+  if ((kiCount ?? 0) >= MAX_KI_PER_HOUR) {
+    return 'Gerade ist sehr viel los. Rufen Sie gern direkt an (06242 5069744) oder fordern Sie einen Rückruf an – Guido meldet sich persönlich.';
+  }
+
   const { data: rows, error } = await db
     .from('web_chat_messages').select('id,sender,body,created_at')
     .eq('conversation_id', conversationId).order('id', { ascending: true }).limit(60);

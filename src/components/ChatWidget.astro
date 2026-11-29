@@ -228,9 +228,9 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
             return `<a href="${base + own || '/'}">hoerakustik-daugsch.de${label}</a>`;
           });
       };
-      const time = () => new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      const time = (iso?: string) => (iso ? new Date(iso) : new Date()).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 
-      const addRow = (text: string, dir: 'in' | 'out', from?: string) => {
+      const addRow = (text: string, dir: 'in' | 'out', from?: string, at?: string) => {
         const row = document.createElement('div');
         row.className = `chat-row ${dir}`;
         if (from) { const f = document.createElement('span'); f.className = 'chat-from'; f.textContent = `${from}:`; row.appendChild(f); }
@@ -238,7 +238,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
         b.className = 'chat-bubble';
         if (dir === 'in') b.innerHTML = format(text); else b.textContent = text;
         row.appendChild(b);
-        if (dir === 'out') { const t = document.createElement('span'); t.className = 'chat-time'; t.textContent = `Gesendet · ${time()}`; row.appendChild(t); }
+        if (dir === 'out') { const t = document.createElement('span'); t.className = 'chat-time'; t.textContent = `Gesendet · ${time(at)}`; row.appendChild(t); }
         log.insertBefore(row, typingEl ?? null);
         scroll();
         return row;
@@ -266,10 +266,11 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
         if (shown.has(m.id)) return;
         shown.add(m.id);
         lastId = Math.max(lastId, m.id);
+        chips?.remove();   // laufende Unterhaltung → keine Vorschläge mehr
         if (m.sender === 'besucher') {
           const i = pendingTexts.indexOf(m.body);
           if (i >= 0) { pendingTexts.splice(i, 1); return; }   // schon angezeigt
-          addRow(m.body, 'out');
+          addRow(m.body, 'out', undefined, m.created_at);
         } else {
           typing(false);
           addRow(m.body, 'in', m.sender === 'guido' ? 'Guido' : 'Digitaler Assistent');
@@ -295,7 +296,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
       };
       const startPolling = () => { stopPolling(); pollTimer = window.setInterval(poll, 4000); poll(); };
       const stopPolling = () => { if (pollTimer) window.clearInterval(pollTimer); pollTimer = undefined; };
-      onOpen = () => { if (conv) startPolling(); };
+      onOpen = () => { requestAnimationFrame(scroll); if (conv) startPolling(); };
       onClose = stopPolling;
 
       const ensureConversation = async () => {

@@ -1,44 +1,193 @@
 /* ==========================================================
-   Design für MeinTermin.online (Terminbuchung im iFrame)
-   Wird im MeinTermin-Dashboard unter Design → Experte →
-   „Url für ein eigenes CSS“ verlinkt:
-   https://www.hoerakustik-daugsch.de/meintermin.css
-   Schrift: Asap (über „Url für das Schriftarten CSS“, z. B. Google Fonts)
-   ⚠ Startversion – wird nach dem Livegang am echten Formular feinjustiert.
+   Design der Terminbuchung (MeinTermin.online) – Hörakustik Daugsch
+   ----------------------------------------------------------
+   Eingebunden im MeinTermin-Dashboard unter
+   Design → Experte → „Url für ein eigenes CSS“.
+   Änderungen hier wirken nach dem Hochladen automatisch im Buchungsformular.
+   Farben: Brand Guideline · Schrift: Asap (lokal, ohne Google)
    ========================================================== */
 
-html, body, .container-fluid {
-  background-color: #1B493B !important;
-  color: #EEF2F0 !important;
-  font-family: 'Asap', system-ui, sans-serif !important;
+@font-face { font-family: 'Asap'; font-weight: 400; font-display: swap; src: url('fonts/asap-400.woff2') format('woff2'); }
+@font-face { font-family: 'Asap'; font-weight: 600; font-display: swap; src: url('fonts/asap-600.woff2') format('woff2'); }
+@font-face { font-family: 'Asap'; font-weight: 700; font-display: swap; src: url('fonts/asap-700.woff2') format('woff2'); }
+
+/* ---------- Farbvariablen von MeinTermin überschreiben ---------- */
+:root {
+  --defaultTextColor: #CAD5D1;
+  --tableTextColor: #CAD5D1;
+  --titleColor: #EEF2F0;
+  --linkColor: #B7C6C2;
+  --placeholderColor: #7F918C;
+  --stateTextColor: #8BAAA2;
+
+  --accentColor: 139, 170, 162;
+  --accentColor2: 22, 35, 31;
+  --boxColor: #16231F;
+  --prozessschrittColor: 183, 198, 194;
+  --ressourcenAuswahlColor: #8BAAA2;
+  --suchergebnisTrennlinieFarbe: rgba(183, 198, 194, 0.18);
+
+  --buttonColorEnabled: #8BAAA2;
+  --buttonTextColorEnabled: #0F1513;
+  --buttonTextColorHover: #0F1513;
+  --buttonColorDisabled: rgba(183, 198, 194, 0.06);
+  --buttonTextColorDisabled: rgba(183, 198, 194, 0.32);
+
+  --inputFieldsBackgroundColor: #131C19;
+  --inputFieldsBorderColor: rgba(183, 198, 194, 0.32);
 }
 
-h1, h2, h3, h4, h5, h6, label, legend { color: #EEF2F0 !important; font-family: inherit !important; }
+/* ---------- Grundlayout ---------- */
+html, body, #body-container, .container, .container-fluid {
+  background: #0F1513 !important;
+  color: #CAD5D1 !important;
+  font-family: 'Asap', system-ui, sans-serif !important;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+.container-terminanfrage { margin-top: 0 !important; }
+hr { border-color: rgba(183, 198, 194, 0.15) !important; }
 
-a { color: #B7C6C2 !important; }
-a:hover { color: #FFFFFF !important; }
+h1, h2, h3, h4, .prozessschritt-headline, .data-headline {
+  font-family: 'Asap', system-ui, sans-serif !important;
+  color: #EEF2F0 !important;
+}
 
-.btn, button, input[type='submit'] {
-  font-family: inherit !important;
+/* Überschrift „Bitte wählen Sie …“ */
+.prozessschritt-headline {
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Prozessschritte (Standort › Leistung › Termin › Senden) ---------- */
+.row-prozessschritte { margin-top: 0.5rem !important; }
+.prozessschritt-title {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+}
+.prozessschritt-active { color: #B7C6C2 !important; }
+.prozessschritt-previous { color: rgba(183, 198, 194, 0.55) !important; }
+.prozessschritt-pending { color: rgba(183, 198, 194, 0.22) !important; }
+
+/* ---------- Info-Kästen (Standort, Leistung, Hinweise) ---------- */
+.termindata-kasten, .row-info .info {
+  background: #16231F !important;
+  border: 1px solid rgba(183, 198, 194, 0.14);
+  border-radius: 6px;
+  color: #CAD5D1 !important;
+}
+.row-info .info pre { font-family: inherit; color: #CAD5D1; white-space: pre-wrap; }
+
+/* ---------- Kalender ---------- */
+.row-kalender-navigationheader > td > div,
+.row-kalender-dateheader > td > div,
+.row-kalender-dateheader > th > div {
+  background: #16231F !important;
+  border-radius: 6px;
+  color: #EEF2F0 !important;
+}
+.row-kalender-navigationheader .zeitbereich { font-weight: 700 !important; letter-spacing: 0.02em; }
+.row-kalender-dateheader h3 { color: #EEF2F0 !important; font-size: 1.05rem !important; font-weight: 600 !important; margin: 0; }
+.row-kalender-dateheader h3 + h3 { color: #A9B8B3 !important; font-weight: 400 !important; font-size: 0.95rem !important; }
+
+/* Freie Termine */
+.row-kalender td > a {
+  background: #8BAAA2 !important;
+  color: #0F1513 !important;
   font-weight: 700 !important;
   border-radius: 4px !important;
+  padding: 0.55rem 0.25rem !important;
+  transition: background 0.15s, transform 0.15s;
 }
-.btn-primary, .btn-success, input[type='submit'] {
-  background-color: #EEF2F0 !important;
-  border-color: #EEF2F0 !important;
+.row-kalender td > a:hover, .row-kalender td > a:focus {
+  background: #B7C6C2 !important;
+  color: #0F1513 !important;
+  transform: translateY(-1px);
+}
+/* Belegte / nicht verfügbare Termine */
+.row-kalender a.disabled {
+  background: rgba(183, 198, 194, 0.05) !important;
+  color: rgba(183, 198, 194, 0.28) !important;
+  font-weight: 400 !important;
+  text-decoration: line-through;
+  transform: none !important;
+}
+.available-dot { background: #8BAAA2 !important; }
+
+/* Wochen-Navigation */
+a.btn-kalenderNavigation { background: transparent !important; color: #B7C6C2 !important; }
+a.btn-kalenderNavigation:hover { color: #FFFFFF !important; }
+
+/* Mobile Tages-Buttons */
+.row-kalender-dateheader > td > button,
+.row-kalender-dateheader > th > button {
+  background: #16231F !important;
+  color: #EEF2F0 !important;
+  border-radius: 6px !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn, button, a.navBtn, .navBtn, a.btn, input[type='submit'] {
+  font-family: 'Asap', system-ui, sans-serif !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+}
+a.navBtn, .navBtn, #AnfrageSenden, button[type='submit'] {
+  background: #EEF2F0 !important;
+  color: #0F1513 !important;
+  padding: 0.7rem 1.6rem !important;
+  min-height: 48px;
+}
+a.navBtn:hover, .navBtn:hover, #AnfrageSenden:hover, button[type='submit']:hover {
+  background: #FFFFFF !important;
   color: #0F1513 !important;
 }
-.btn-primary:hover, .btn-success:hover { background-color: #FFFFFF !important; }
-
-input, select, textarea, .form-control {
-  background-color: #132621 !important;
+#Zurueck-zu-Leistungen, a.navBtn.float-left {
+  background: transparent !important;
   color: #EEF2F0 !important;
-  border: 1px solid rgba(183, 198, 194, 0.35) !important;
+  border: 1px solid rgba(238, 242, 240, 0.45) !important;
+}
+#Zurueck-zu-Leistungen:hover, a.navBtn.float-left:hover { border-color: #FFFFFF !important; color: #FFFFFF !important; }
+
+/* ---------- Formular (persönliche Daten) ---------- */
+label, .col-form-label { color: #CAD5D1 !important; font-weight: 600; }
+.form-control, input[type='text'], input[type='email'], input[type='tel'], select, textarea {
+  background: #131C19 !important;
+  color: #EEF2F0 !important;
+  border: 1px solid rgba(183, 198, 194, 0.32) !important;
   border-radius: 4px !important;
+  min-height: 48px;
+  font-family: inherit !important;
+}
+.form-control::placeholder { color: #7F918C !important; }
+.form-control:focus {
+  background: #16231F !important;
+  border-color: #8BAAA2 !important;
+  outline: 2px solid #8BAAA2 !important;
+  outline-offset: 1px;
+}
+.custom-control-input:checked ~ .custom-control-label::before,
+input[type='checkbox']:checked, input[type='radio']:checked {
+  background-color: #8BAAA2 !important;
+  border-color: #8BAAA2 !important;
+  accent-color: #8BAAA2;
+}
+.text-danger, .field-validation-error { color: #F0A58F !important; }
+
+/* ---------- Fokus (Barrierefreiheit) ---------- */
+.btn:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid #B7C6C2 !important;
+  outline-offset: 2px;
 }
 
-.card, .panel, .list-group-item, table, .table td, .table th {
-  background-color: #132621 !important;
-  color: #EEF2F0 !important;
-  border-color: rgba(183, 198, 194, 0.2) !important;
-}
+/* ---------- Ladeanzeige ---------- */
+.loadingModal-background { background: rgba(15, 21, 19, 0.7) !important; }
+
+/* ---------- Fußzeile (Impressum/Datenschutz des Dienstes) ---------- */
+footer, footer p { color: #7F918C !important; font-size: 0.8rem !important; }
+footer a.info { color: #A9B8B3 !important; }

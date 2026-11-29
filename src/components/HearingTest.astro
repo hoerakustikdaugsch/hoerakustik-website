@@ -1,0 +1,274 @@
+---
+/**
+ * ONLINE-HÖRTEST
+ * Läuft komplett im Browser (Web Audio), es werden keine Daten gespeichert oder versendet.
+ * Ablauf: Einleitung → Lautstärke → Links/Rechts-Check → Tontest je Ohr → Ergebnis.
+ * Ergebnis ist eine grobe Orientierung (Geräte nicht kalibriert) – ersetzt keine Höranalyse.
+ */
+---
+<div class="ht" id="hoertest" data-step="intro">
+  <!-- Fortschritt -->
+  <div class="ht-progress" aria-hidden="true"><div class="ht-bar" id="ht-bar"></div></div>
+
+  <!-- 1. Einleitung -->
+  <section class="ht-step" data-show="intro">
+    <span class="label">Schritt 1 · Vorbereitung</span>
+    <h2 class="h3">Bevor es losgeht</h2>
+    <ul class="ht-list">
+      <li><strong>Kopfhörer aufsetzen</strong> – am besten Over-Ear- oder In-Ear-Kopfhörer, keine Lautsprecher.</li>
+      <li><strong>Ruhigen Ort wählen</strong> – Fernseher, Radio und Gespräche aus.</li>
+      <li><strong>Etwa 5 Minuten Zeit</strong> – Sie hören nacheinander Töne auf dem linken und rechten Ohr.</li>
+    </ul>
+    <label class="ht-check"><input type="checkbox" id="ht-ready" /> Ich habe Kopfhörer auf und bin an einem ruhigen Ort.</label>
+    <button type="button" class="btn btn-light" id="ht-start" disabled>Weiter</button>
+  </section>
+
+  <!-- 2. Lautstärke -->
+  <section class="ht-step" data-show="volume" hidden>
+    <span class="label">Schritt 2 · Lautstärke</span>
+    <h2 class="h3">Lautstärke einstellen</h2>
+    <p>Spielen Sie den Ton ab und stellen Sie die Lautstärke Ihres Geräts so ein, dass Sie ihn <strong>deutlich, aber angenehm</strong> hören. Ändern Sie die Lautstärke danach bitte nicht mehr.</p>
+    <div class="ht-row">
+      <button type="button" class="btn btn-ghost" id="ht-ref">▶ Ton abspielen</button>
+      <button type="button" class="btn btn-light" id="ht-vol-ok">Lautstärke passt</button>
+    </div>
+  </section>
+
+  <!-- 3. Links/Rechts -->
+  <section class="ht-step" data-show="side" hidden>
+    <span class="label">Schritt 3 · Kopfhörer prüfen</span>
+    <h2 class="h3">Auf welchem Ohr hören Sie den Ton?</h2>
+    <p>So stellen wir sicher, dass Ihre Kopfhörer richtig herum sitzen.</p>
+    <div class="ht-row">
+      <button type="button" class="btn btn-ghost" id="ht-side-play">▶ Ton abspielen</button>
+    </div>
+    <div class="ht-row">
+      <button type="button" class="btn btn-light" data-side="left">Links</button>
+      <button type="button" class="btn btn-light" data-side="right">Rechts</button>
+    </div>
+    <p class="ht-hint" id="ht-side-hint" hidden>Der Ton kam von der anderen Seite – bitte prüfen Sie, ob die Kopfhörer richtig herum sitzen, und versuchen Sie es noch einmal.</p>
+  </section>
+
+  <!-- 4. Test -->
+  <section class="ht-step" data-show="test" hidden>
+    <span class="label" id="ht-test-label">Tontest</span>
+    <h2 class="h3">Hören Sie den Ton?</h2>
+    <p>Sie hören gleich drei kurze Pieptöne. Manche sind sehr leise – das ist Absicht.</p>
+    <div class="ht-ear" aria-hidden="true">
+      <span class="ht-ear-l">L</span><span class="ht-wave" id="ht-wave"></span><span class="ht-ear-r">R</span>
+    </div>
+    <div class="ht-row ht-answer">
+      <button type="button" class="btn btn-sage" id="ht-yes" disabled>Ja, gehört</button>
+      <button type="button" class="btn btn-ghost" id="ht-no" disabled>Nein, nichts gehört</button>
+    </div>
+    <button type="button" class="ht-replay" id="ht-replay" disabled>Ton wiederholen</button>
+  </section>
+
+  <!-- 5. Ergebnis -->
+  <section class="ht-step" data-show="result" hidden>
+    <span class="label">Ihr Ergebnis</span>
+    <h2 class="h3" id="ht-result-title"></h2>
+    <p id="ht-result-text"></p>
+    <div class="ht-chart" id="ht-chart" aria-hidden="true"></div>
+    <p class="ht-legend"><span class="dot l"></span> Linkes Ohr <span class="dot r"></span> Rechtes Ohr · Je höher der Balken, desto leiser konnten Sie den Ton noch hören.</p>
+    <div class="ht-row">
+      <a class="btn btn-light" href="/termin/?leistung=hoeranalyse">Kostenlose Höranalyse buchen</a>
+      <button type="button" class="btn btn-ghost" data-open-chat>Frage im Chat stellen</button>
+    </div>
+    <button type="button" class="ht-replay" id="ht-restart">Test neu starten</button>
+    <p class="ht-note">Wichtig: Der Online-Hörtest gibt eine erste Orientierung. Kopfhörer und Geräte sind nicht kalibriert – er ersetzt keine Höranalyse beim Hörakustiker und keine ärztliche Untersuchung. Es werden keine Daten gespeichert.</p>
+  </section>
+</div>
+
+<style>
+  .ht { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 5vw, 56px); max-width: 860px; position: relative; overflow: hidden; }
+  .ht-progress { position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--surface-2); }
+  .ht-bar { height: 100%; width: 0; background: var(--sage-2); transition: width 0.4s; }
+  .ht-step .h3 { margin-bottom: 14px; }
+  .ht-step p { color: var(--text-2); margin: 0 0 20px; max-width: 640px; }
+  .ht-list { padding-left: 20px; color: var(--text-2); margin: 0 0 24px; }
+  .ht-list li { margin-bottom: 10px; }
+  .ht-check { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 28px; cursor: pointer; }
+  .ht-check input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--sage-2); flex: none; }
+  .ht-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ht-row .btn { min-width: 160px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ht-hint { color: #F0C987 !important; }
+  .ht-ear { display: flex; align-items: center; gap: 16px; margin: 8px 0 28px; font-weight: 700; color: var(--muted); }
+  .ht-ear span.on { color: var(--sage-1); }
+  .ht-wave { flex: 1; max-width: 320px; height: 4px; border-radius: 4px; background: var(--surface-2); position: relative; overflow: hidden; }
+  .ht-wave.play::after { content: ''; position: absolute; inset: 0; background: var(--sage-2); animation: pulse 1.6s ease-in-out; }
+  @keyframes pulse { 0%,100% { opacity: 0; } 15%,30%,50%,65%,85% { opacity: 1; } 22%,58% { opacity: 0.2; } }
+  .ht-answer .btn { flex: 1; min-height: 64px; font-size: 19px; }
+  .ht-replay { background: none; border: 0; color: var(--sage-1); text-decoration: underline; font: inherit; font-size: 15px; cursor: pointer; padding: 8px 0; }
+  .ht-replay:disabled { opacity: 0.4; }
+  .ht-chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; align-items: end; height: 220px; margin: 12px 0 12px; padding: 16px; background: var(--surface-2); border-radius: var(--radius); }
+  .ht-chart :global(.ht-col) { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+  .ht-chart :global(.ht-pair) { display: flex; gap: 6px; align-items: flex-end; height: 100%; width: 100%; justify-content: center; }
+  .ht-chart :global(.ht-pair i) { width: 40%; max-width: 26px; border-radius: 3px 3px 0 0; }
+  .ht-chart :global(.ht-pair i.l) { background: var(--sage-2); }
+  .ht-chart :global(.ht-pair i.r) { background: var(--green); }
+  .ht-chart :global(.ht-col span) { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .ht-legend { font-size: 14px; color: var(--muted) !important; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 8px; }
+  .dot.l { background: var(--sage-2); } .dot.r { background: var(--green); }
+  .ht-note { font-size: 14px; color: var(--muted) !important; margin-top: 24px !important; }
+</style>
+
+<script>
+  const root = document.getElementById('hoertest')!;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  const FREQS = [1000, 2000, 4000, 6000, 500];
+  const REF_GAIN = 0.2;          // Bezugslautstärke (0 dB)
+  const START_DB = -30, MIN_DB = -85, MAX_DB = 0;
+  let ctx: AudioContext | null = null;
+
+  const steps = ['intro', 'volume', 'side', 'test', 'result'];
+  function show(step: string) {
+    root.dataset.step = step;
+    root.querySelectorAll<HTMLElement>('.ht-step').forEach((s) => (s.hidden = s.dataset.show !== step));
+    if (step !== 'test') setBar(steps.indexOf(step) / (steps.length - 1));
+  }
+  const setBar = (p: number) => ($('ht-bar').style.width = `${Math.round(p * 100)}%`);
+
+  function audio() {
+    if (!ctx) ctx = new AudioContext();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  /** Spielt drei kurze Pieptöne auf einem Ohr (oder beiden). */
+  function beep(freq: number, db: number, side: 'left' | 'right' | 'both', count = 3): Promise<void> {
+    const ac = audio();
+    const merger = ac.createChannelMerger(2);
+    merger.connect(ac.destination);
+    const gainValue = REF_GAIN * Math.pow(10, db / 20);
+    const t0 = ac.currentTime + 0.05;
+    for (let i = 0; i < count; i++) {
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const s = t0 + i * 0.55;
+      g.gain.setValueAtTime(0, s);
+      g.gain.linearRampToValueAtTime(gainValue, s + 0.04);
+      g.gain.setValueAtTime(gainValue, s + 0.32);
+      g.gain.linearRampToValueAtTime(0, s + 0.36);
+      osc.connect(g);
+      if (side !== 'right') g.connect(merger, 0, 0);
+      if (side !== 'left') g.connect(merger, 0, 1);
+      osc.start(s);
+      osc.stop(s + 0.4);
+    }
+    return new Promise((r) => setTimeout(r, count * 550 + 150));
+  }
+
+  /* ---- Schritt 1 ---- */
+  const ready = $<HTMLInputElement>('ht-ready');
+  ready.addEventListener('change', () => ($<HTMLButtonElement>('ht-start').disabled = !ready.checked));
+  $('ht-start').addEventListener('click', () => { audio(); show('volume'); });
+
+  /* ---- Schritt 2 ---- */
+  $('ht-ref').addEventListener('click', () => beep(1000, 0, 'both', 4));
+  $('ht-vol-ok').addEventListener('click', () => show('side'));
+
+  /* ---- Schritt 3 ---- */
+  let sideAsked: 'left' | 'right' = 'left';
+  $('ht-side-play').addEventListener('click', () => {
+    sideAsked = Math.random() < 0.5 ? 'left' : 'right';
+    $('ht-side-hint').hidden = true;
+    beep(1000, -10, sideAsked, 2);
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-side]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (b.dataset.side === sideAsked) startTest();
+      else $('ht-side-hint').hidden = false;
+    })
+  );
+
+  /* ---- Schritt 4: Tontest (Abwärts 10 dB, Aufwärts 5 dB) ---- */
+  type Ear = 'left' | 'right';
+  const order: { ear: Ear; freq: number }[] = [];
+  (['right', 'left'] as Ear[]).forEach((ear) => FREQS.forEach((freq) => order.push({ ear, freq })));
+  let idx = 0, level = START_DB, phase: 'down' | 'up' = 'down', lastHeard: number | null = null, tries = 0;
+  const results: Record<Ear, Record<number, number>> = { left: {}, right: {} };
+  const yes = $<HTMLButtonElement>('ht-yes'), no = $<HTMLButtonElement>('ht-no'), replay = $<HTMLButtonElement>('ht-replay');
+
+  function startTest() {
+    idx = 0; results.left = {}; results.right = {};
+    show('test');
+    nextTone();
+  }
+  function nextTone() {
+    level = START_DB; phase = 'down'; lastHeard = null; tries = 0;
+    present();
+  }
+  async function present() {
+    const { ear, freq } = order[idx];
+    $('ht-test-label').textContent = `Tontest · ${ear === 'left' ? 'Linkes' : 'Rechtes'} Ohr · Ton ${(idx % FREQS.length) + 1} von ${FREQS.length}`;
+    root.querySelector('.ht-ear-l')!.classList.toggle('on', ear === 'left');
+    root.querySelector('.ht-ear-r')!.classList.toggle('on', ear === 'right');
+    setBar(0.5 + (idx / order.length) * 0.4);
+    yes.disabled = no.disabled = replay.disabled = true;
+    const wave = $('ht-wave');
+    wave.classList.remove('play'); void wave.offsetWidth; wave.classList.add('play');
+    await beep(freq, level, ear);
+    yes.disabled = no.disabled = replay.disabled = false;
+  }
+  function answer(heard: boolean) {
+    tries++;
+    if (heard) {
+      lastHeard = level;
+      if (phase === 'up' || level <= MIN_DB) return finish(level);
+      level = Math.max(MIN_DB, level - 10);
+    } else {
+      if (phase === 'down') phase = 'up';
+      if (lastHeard !== null && level + 5 >= lastHeard) return finish(lastHeard);
+      if (level >= MAX_DB) return finish(MAX_DB + 5);
+      level = Math.min(MAX_DB, level + 5);
+    }
+    if (tries > 12) return finish(lastHeard ?? MAX_DB);
+    present();
+  }
+  function finish(threshold: number) {
+    const { ear, freq } = order[idx];
+    results[ear][freq] = threshold;
+    idx++;
+    if (idx >= order.length) return showResult();
+    nextTone();
+  }
+  yes.addEventListener('click', () => answer(true));
+  no.addEventListener('click', () => answer(false));
+  replay.addEventListener('click', present);
+
+  /* ---- Schritt 5: Ergebnis ---- */
+  function category(t: number) {
+    if (t <= -55) return 0; // unauffällig
+    if (t <= -40) return 1; // leicht vermindert
+    return 2;               // deutlich vermindert
+  }
+  function showResult() {
+    const all = [...Object.values(results.left), ...Object.values(results.right)];
+    const worst = Math.max(...all.map(category));
+    const highWorse = [4000, 6000].some((f) => category(results.left[f]) > 0 || category(results.right[f]) > 0);
+    const title = ['Ihr Gehör wirkt unauffällig.', 'Ihr Hörvermögen ist möglicherweise leicht eingeschränkt.', 'Ihr Hörvermögen ist möglicherweise eingeschränkt.'][worst];
+    let text = [
+      'Sie haben auch sehr leise Töne gut gehört. Für eine genaue Aussage empfehle ich trotzdem eine kostenlose Höranalyse – vor allem, wenn Ihnen im Alltag etwas auffällt.',
+      'Einige leise Töne haben Sie nicht mehr gehört. Das ist häufig und kein Grund zur Sorge – eine genaue Höranalyse schafft Klarheit.',
+      'Mehrere Töne haben Sie erst bei höherer Lautstärke gehört. Ich empfehle Ihnen, Ihr Gehör bei einer kostenlosen Höranalyse genau messen zu lassen.',
+    ][worst];
+    if (highWorse && worst > 0) text += ' Auffällig sind vor allem die hohen Töne – sie sind wichtig für das Sprachverstehen.';
+    $('ht-result-title').textContent = title;
+    $('ht-result-text').textContent = text;
+
+    const pct = (t: number) => Math.max(6, Math.min(100, Math.round(((MAX_DB + 5 - t) / (MAX_DB + 5 - MIN_DB)) * 100)));
+    const sorted = [...FREQS].sort((a, b) => a - b);
+    $('ht-chart').innerHTML = sorted.map((f) =>
+      `<div class="ht-col"><div class="ht-pair"><i class="l" style="height:${pct(results.left[f])}%"></i><i class="r" style="height:${pct(results.right[f])}%"></i></div><span>${f >= 1000 ? f / 1000 + ' kHz' : f + ' Hz'}</span></div>`
+    ).join('');
+    show('result');
+    setBar(1);
+  }
+  $('ht-restart').addEventListener('click', () => { ready.checked = false; $<HTMLButtonElement>('ht-start').disabled = true; show('intro'); });
+</script>

@@ -1,28 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import HearingTest from '../components/HearingTest.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { img } from '../lib/images';
 ---
 <Base
   title="Online-Hörtest – kostenlos in 5 Minuten"
-  description="Kostenloser Online-Hörtest von Hörakustik Daugsch: Mit Kopfhörern in wenigen Minuten eine erste Einschätzung Ihres Hörvermögens erhalten."
+  description="Kostenloser Online-Hörtest von Hörakustik Daugsch: Mit Kopfhörern in wenigen Minuten eine erste Einschätzung Ihres Hörvermögens – links und rechts, verschiedene Tonhöhen."
+  image={img('hoeranalyse-kopfhoerer')}
+  overlayHeader
 >
-  <PageHero label="Online-Hörtest" title="Wie gut hören Sie?" lead="Kopfhörer auf, fünf Minuten Zeit – und Sie erhalten eine erste Einschätzung Ihres Hörvermögens." />
-  <section class="section" style="padding-top: 0">
-    <div class="wrap">
-      <div class="placeholder">
-        <span class="label">In Arbeit</span>
-        <p class="lead">Der Hörtest wird gerade gebaut. Bis dahin messe ich Ihr Gehör gern persönlich – genauer als jeder Online-Test.</p>
-        <a class="btn btn-light" href="/termin/?leistung=hoeranalyse">Höranalyse buchen</a>
-      </div>
-      <p class="muted small">Hinweis: Ein Online-Hörtest ersetzt keine Höranalyse beim Hörakustiker oder eine ärztliche Untersuchung.</p>
+  <PageHero
+    label="Online-Hörtest"
+    title="Wie gut hören Sie?"
+    lead="Kopfhörer auf, fünf Minuten Zeit – und Sie erhalten eine erste Einschätzung Ihres Hörvermögens. Kostenlos und ohne Anmeldung."
+    image={img('hoeranalyse-kopfhoerer')}
+    focus="center 60%"
+  />
+  <section class="section" style="padding-top: 48px">
+    <div class="wrap test-wrap">
+      <HearingTest />
+      <aside class="side">
+        <span class="label">Gut zu wissen</span>
+        <p>Der Test prüft fünf Tonhöhen auf beiden Ohren – von tiefen Tönen bis zu den hohen Tönen, die für das Sprachverstehen wichtig sind.</p>
+        <p>Für ein genaues Ergebnis messe ich Ihr Gehör gern persönlich: Die <a href="/hoeren/hoeranalyse/">Höranalyse</a> bei mir ist kostenlos und dauert etwa 60 Minuten.</p>
+      </aside>
     </div>
   </section>
   <CtaBand />
 </Base>
 
 <style>
-  .placeholder { border: 1px dashed var(--sage-3); border-radius: var(--radius); padding: clamp(32px, 5vw, 64px); }
-  .placeholder .lead { margin: 0 0 28px; max-width: 640px; }
-  .small { font-size: 14px; margin-top: 16px; }
+  .test-wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .test-wrap > :global(.ht) { flex: 2 1 560px; }
+  .side { flex: 1 1 260px; }
+  .side p { color: var(--text-2); font-size: 16px; }
 </style>

@@ -108,7 +108,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.08; font-weight: 700; }
 .btn-light:hover { background: #fff; color: var(--ink); }
 .btn-sage { background: var(--sage-2); color: var(--ink); }
 .btn-sage:hover { background: var(--sage-1); color: var(--ink); }
-.btn-ghost { border-color: rgba(238, 242, 240, 0.5); color: var(--text); font-weight: 600; }
+.btn-ghost { background: transparent; border-color: rgba(238, 242, 240, 0.5); color: var(--text); font-weight: 600; }
 .btn-ghost:hover { border-color: #fff; color: #fff; }
 
 .link-arrow { font-weight: 700; color: var(--text); text-decoration: none; }

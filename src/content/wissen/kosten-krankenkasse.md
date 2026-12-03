@@ -39,6 +39,6 @@ Bei privater Krankenversicherung und Beihilfe hängt die Erstattung von Ihrem Ta
 
 ## Absicherung & Finanzierung
 
-Mit dem [Rundum-Sorglos-Schutz](/hoeren/finanzierung-versicherung/) sind alle Reparaturen sechs Jahre lang abgedeckt. Auf Wunsch können Sie Ihr Hörsystem auch bequem in Raten finanzieren.
+Mit dem [6 Jahre Rundum-Schutz](/hoeren/rundum-schutz/) sind alle Reparaturen sechs Jahre lang abgedeckt. Auf Wunsch können Sie Ihr Hörsystem auch bequem in Raten finanzieren.
 
 *Alle Angaben ohne Gewähr. Ihre persönliche Situation klären wir gern im kostenlosen Kennenlern-Termin.*

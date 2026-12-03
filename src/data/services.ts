@@ -18,7 +18,8 @@ export type Service = {
   lead: string;
   points: string[];
   image: string;
-  booking: BookingKey;
+  /** Online buchbare Leistung – weglassen, wenn kein Termin-Knopf passt */
+  booking?: BookingKey;
   handmade?: boolean;
   /** Bildfokus fürs Kopfbild, z. B. 'center 30%' */
   focus?: string;
@@ -26,6 +27,8 @@ export type Service = {
   du?: boolean;
   /** Ausführlicher Text unter der Liste (wichtig für Google): Zwischenüberschrift + Absatz */
   body?: { h: string; p: string }[];
+  /** Paketkarte statt Bild rechts (z. B. 6 Jahre Rundum-Schutz) */
+  pkg?: { title: string; price: string; checks: string[]; hint: string; extra?: string };
 };
 
 export const services: Service[] = [
@@ -98,19 +101,38 @@ export const services: Service[] = [
     image: 'hausbesuch', focus: 'center 40%', booking: 'kennenlernen',
   },
   {
-    slug: 'finanzierung-versicherung', world: 'hoeren', title: 'Finanzierung & Versicherung', kicker: 'Flexibel & sicher',
-    seoTitle: 'Hörgeräte absichern & finanzieren – Rundum-Sorglos-Schutz',
-    description: 'Rundum-Sorglos-Schutz für Hörgeräte: alle Reparaturen für 6 Jahre, Verlustbonus und optionaler Passstück-Schutz. Dazu Finanzierung und direkte Abrechnung mit der Krankenkasse – Hörakustik Daugsch, Osthofen.',
-    lead: 'Ein hochwertiges Hörsystem ist eine Investition in Lebensqualität. Damit sie bezahlbar bleibt und gut geschützt ist, biete ich Ihnen Finanzierung und Schutz aus einer Hand.',
-    points: ['Rundum-Sorglos-Schutz: alle Reparaturen für 6 Jahre', 'Bequeme Ratenzahlung', 'Transparente Kostenübersicht', 'Abrechnung direkt mit Ihrer Krankenkasse'],
+    slug: 'finanzierung-versicherung', world: 'hoeren', title: 'Finanzierung & Versicherung', kicker: 'Flexibel & transparent',
+    seoTitle: 'Hörgeräte finanzieren & mit der Krankenkasse abrechnen',
+    description: 'Hörgeräte bequem in Raten finanzieren und direkt mit der Krankenkasse abrechnen – transparent und ohne Papierkram bei Hörakustik Daugsch in Osthofen.',
+    lead: 'Ein hochwertiges Hörsystem ist eine Investition in Lebensqualität. Damit sie bezahlbar bleibt, finden wir gemeinsam den passenden Weg – transparent und ohne Papierkram.',
+    points: ['Bequeme Ratenzahlung', 'Transparente Kostenübersicht', 'Abrechnung direkt mit Ihrer Krankenkasse'],
     body: [
-      { h: 'Rundum-Sorglos-Schutz', p: 'Für 250 € pro Hörsystem (inkl. MwSt.) sind Sie sechs Jahre lang abgesichert. Abgedeckt sind alle Reparaturen, die anfallen können – zum Beispiel ein Gehäusedefekt, der Austausch des externen Hörers, ein Akkutausch und vieles mehr.' },
-      { h: 'Verlustbonus', p: 'Geht ein Hörsystem verloren, erhalten Sie einen Bonus von 40 % auf den Eigenanteil Ihres neuen Hörsystems. Voraussetzung sind eine ohrenärztliche Verordnung und der Festbetrag Ihrer Krankenkasse. Mit dem Verlust endet der Schutz für das verlorene Hörsystem.' },
-      { h: 'Passstück-Schutz (optional)', p: 'Ihre individuellen Ohrpassstücke können Sie zusätzlich absichern – für 49 € pro Seite (inkl. MwSt.), ebenfalls für sechs Jahre.' },
       { h: 'Finanzierung', p: 'Sie möchten die Kosten lieber verteilen? Auf Wunsch finanzieren Sie Ihr Hörsystem bequem in Raten. Sprechen Sie mich einfach an – ich erkläre Ihnen die Möglichkeiten in Ruhe.' },
       { h: 'Abrechnung mit der Krankenkasse', p: 'Ich rechne direkt mit Ihrer Krankenkasse ab. Um den Papierkram müssen Sie sich nicht kümmern.' },
+      { h: 'Ihr Hörsystem absichern', p: 'Mit dem 6 Jahre Rundum-Schutz sind alle Reparaturen sechs Jahre lang abgedeckt – mehr dazu auf der Seite zum Rundum-Schutz.' },
     ],
     image: 'pflege', booking: 'kennenlernen',
+  },
+  {
+    slug: 'rundum-schutz', world: 'hoeren', title: '6 Jahre Rundum-Schutz', kicker: 'Sicher hören, ohne Überraschungen',
+    seoTitle: 'Hörgeräte absichern: 6 Jahre Rundum-Schutz für 250 €',
+    description: '6 Jahre Rundum-Schutz für Ihr Hörsystem: alle Reparaturen inklusive, 40 % Verlustbonus und optionaler Passstück-Schutz – 250 € pro Hörsystem bei Hörakustik Daugsch in Osthofen.',
+    lead: 'Reparaturen kommen immer dann, wenn man sie nicht braucht. Mit dem 6 Jahre Rundum-Schutz sind Sie sechs Jahre lang abgesichert – zu einem festen Preis, ohne Kleingedrucktes.',
+    points: ['Alle Reparaturen für 6 Jahre inklusive', '40 % Verlustbonus', 'Optional: Passstück-Schutz', 'Abschluss beim Kauf oder bis 4 Wochen danach'],
+    body: [
+      { h: 'Was abgedeckt ist', p: 'Alle Reparaturen, die in sechs Jahren anfallen können – zum Beispiel ein Gehäusedefekt, der Austausch des externen Hörers oder ein Akkutausch. Sie zahlen dafür nichts extra.' },
+      { h: 'Verlustbonus', p: 'Geht ein Hörsystem verloren, erhalten Sie 40 % Bonus auf den Eigenanteil Ihres neuen Hörsystems. Voraussetzung: ohrenärztliche Verordnung und Festbetrag der Krankenkasse. Mit dem Verlust endet der Schutz für das verlorene Gerät.' },
+      { h: 'Passstück-Schutz (optional)', p: 'Ihre individuellen Ohrpassstücke sichern Sie auf Wunsch zusätzlich ab – für 49 € pro Seite (inkl. MwSt.), ebenfalls sechs Jahre.' },
+      { h: 'Wann abschließen?', p: 'Den 6 Jahre Rundum-Schutz schließen Sie zusammen mit einer Neu- oder Folgeversorgung ab – direkt beim Kauf oder innerhalb von vier Wochen danach. So haben Sie in Ruhe Zeit, sich zu entscheiden.' },
+    ],
+    pkg: {
+      title: 'Ihr Schutz für 6 Jahre',
+      price: '250 € einmalig pro Hörsystem – für 6 Jahre',
+      checks: ['Keine Reparaturkosten', 'Kein Papierkram', 'Bonus bei Verlust'],
+      hint: 'Abschluss beim Kauf Ihres Hörsystems oder bis 4 Wochen danach',
+      extra: 'Optional: Passstück-Schutz 49 € / Seite',
+    },
+    image: 'pflege',
   },
   /* -------- Manufaktur & Gehörschutz -------- */
   {

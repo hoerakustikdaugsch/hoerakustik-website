@@ -10,7 +10,7 @@ import { services, firstSentence, type Service } from '../data/services';
 
 interface Props { service: Service }
 const { service: s } = Astro.props;
-const b = bookingServices[s.booking];
+const b = s.booking ? bookingServices[s.booking] : undefined;
 const worldLabel = s.world === 'hoeren' ? 'Hören & Hörsysteme' : 'Manufaktur & Gehörschutz';
 const worldHref = s.world === 'hoeren' ? '/hoeren/' : '/manufaktur/';
 const related = services.filter((x) => x.world === s.world && x.slug !== s.slug).slice(0, 3);
@@ -33,7 +33,9 @@ const schema = [
 ---
 <Base title={s.seoTitle} description={s.description} image={img(s.image)} overlayHeader schema={schema}>
   <PageHero label={`${worldLabel} · ${s.kicker}`} title={s.title} lead={s.lead} image={img(s.image)} focus={s.focus} handmade={s.handmade}>
-    <a class="btn btn-primary" href={`/termin/?leistung=${s.booking}`}>{b.title} buchen</a>
+    {b
+      ? <a class="btn btn-primary" href={`/termin/?leistung=${s.booking}`}>{b.title} buchen</a>
+      : <a class="btn btn-primary" href="/hoeren/hoersysteme/">Zu den Hörsystemen</a>}
     <a class="btn btn-ghost" href={site.phoneHref}>{site.phone}</a>
   </PageHero>
 
@@ -52,13 +54,24 @@ const schema = [
           </div>
         )}
       </div>
-      <div class="framed">
-        <Image src={img(s.image)} alt={s.title} widths={widthsFor(img(s.image))} sizes={coverSizes(img(s.image), 4 / 5, "(max-width: 1100px) 100vw, 640px")} />
-      </div>
+      {s.pkg ? (
+        <aside class="pkg">
+          <span class="label">{s.title}</span>
+          <h2 class="pkg-title">{s.pkg.title}</h2>
+          <p class="pkg-price">{s.pkg.price}</p>
+          <ul class="pkg-checks">{s.pkg.checks.map((c) => <li>{c}</li>)}</ul>
+          <p class="pkg-hint">{s.pkg.hint}</p>
+          {s.pkg.extra && <p class="pkg-extra">{s.pkg.extra}</p>}
+        </aside>
+      ) : (
+        <div class="framed">
+          <Image src={img(s.image)} alt={s.title} widths={widthsFor(img(s.image))} sizes={coverSizes(img(s.image), 4 / 5, "(max-width: 1100px) 100vw, 640px")} />
+        </div>
+      )}
     </div>
   </section>
 
-  <section class="section surface" style="padding-block: 72px">
+  {b && <section class="section surface" style="padding-block: 72px">
     <div class="wrap book">
       <div>
         <span class="label">{b.minutes} Minuten · Online buchbar</span>
@@ -67,7 +80,7 @@ const schema = [
       </div>
       <a class="btn btn-light" href={`/termin/?leistung=${s.booking}`}>Freie Termine ansehen</a>
     </div>
-  </section>
+  </section>}
 
   <section class="section">
     <div class="wrap">
@@ -97,6 +110,16 @@ const schema = [
   .points li::before { content: ''; position: absolute; left: 0; top: 28px; width: 18px; height: 1px; background: var(--sage-2); }
   .framed > :global(img) { aspect-ratio: 4 / 5; object-fit: cover; max-height: 720px; }
   .body { margin-top: 40px; }
+  .pkg { position: sticky; top: 110px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 16px; }
+  .pkg .label { margin: 0; }
+  .pkg-title { margin: 0; font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
+  .pkg-price { margin: 0; font-size: 20px; font-weight: 700; color: var(--sage-1); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .pkg-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .pkg-checks li { display: flex; gap: 12px; align-items: center; font-size: 18px; }
+  .pkg-checks li::before { content: '✓'; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .pkg-hint { margin: 6px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--green-dark); font-size: 16px; color: var(--text); }
+  .pkg-extra { margin: 0; font-size: 15px; color: var(--muted); }
+  @media (max-width: 1100px) { .pkg { position: static; } }
   .body h2 { font-size: 22px; margin: 32px 0 10px; }
   .body p { margin: 0; color: var(--text-2); }
   .book { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; }

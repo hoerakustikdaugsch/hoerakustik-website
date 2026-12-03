@@ -101,6 +101,7 @@ export const nav: NavItem[] = [
       { label: 'Kostenlose Ausprobe', href: '/hoeren/kostenlose-ausprobe/' },
       { label: 'Service & Reparatur', href: '/hoeren/service-reparatur/' },
       { label: 'Hausbesuche', href: '/hoeren/hausbesuche/' },
+      { label: '6 Jahre Rundum-Schutz', href: '/hoeren/rundum-schutz/' },
       { label: 'Finanzierung & Versicherung', href: '/hoeren/finanzierung-versicherung/' },
     ],
   },

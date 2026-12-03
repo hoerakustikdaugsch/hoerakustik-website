@@ -1,10 +1,9 @@
 ---
 title: Tinnitus – was hilft bei Ohrgeräuschen?
 description: Pfeifen, Rauschen oder Brummen im Ohr – was hinter einem Tinnitus stecken kann, wann Sie zum Arzt sollten und wie Hörakustik unterstützen kann.
-topic: Tinnitus
+topic: Hörwissen
 image: lounge
-order: 3
-updated: November 2026
+published: 2026-11-25
 ---
 
 Ein Pfeifen, Rauschen, Summen oder Brummen, das nur Sie hören: Viele Menschen kennen Tinnitus. Für manche ist er kaum spürbar, andere belastet er stark.

@@ -1,21 +1,25 @@
 ---
+/** Ratgeber & Blog – Übersicht: neuester Artikel als Aufmacher, darunter alle weiteren mit Themen-Filter. */
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { img, coverSizes, widthsFor } from '../../lib/images';
+import { getPosts, TOPICS, isNew, dateText } from '../../lib/blog';
 
-const articles = (await getCollection('wissen')).sort((a, b) => a.data.order - b.data.order);
+const posts = await getPosts();
+const [lead, ...rest] = posts;
+const topics = TOPICS.filter((t) => posts.some((p) => p.data.topic === t));
 ---
 <Base
-  title="Ratgeber Hören – Wissen rund um Hörgeräte & Gehörschutz"
-  description="Verständliches Wissen vom Hörakustikmeister: Hörverlust erkennen, Hörgeräte-Bauformen, Kosten und Krankenkasse, Tinnitus, Gehörschutz und Pflege."
+  title="Ratgeber Hören – Hörwissen, Hörgeräte & Gehörschutz"
+  description="Ratgeber und Blog vom Hörakustikmeister: Hörverlust erkennen, Hörgeräte, Kosten und Krankenkasse, Tinnitus, Gehörschutz, In-Ear-Monitoring und Pflegetipps – verständlich erklärt."
   image={img('hoeranalyse-kopfhoerer')}
   overlayHeader
 >
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Ratgeber Hörakustik Daugsch" href="/wissen/rss.xml" />
   <PageHero
-    label="Wissen"
+    label="Ratgeber"
     title="Ihre Fragen verdienen klare Antworten."
     lead="Wissen, das Orientierung gibt – verständlich erklärt, in Ihrem Tempo."
     image={img('hoeranalyse-kopfhoerer')}
@@ -24,35 +28,88 @@ const articles = (await getCollection('wissen')).sort((a, b) => a.data.order - b
 
   <section class="section" style="padding-top: 48px">
     <div class="wrap">
-      <div class="grid grid-3">
-        {articles.map((a) => (
-          <a class="article-card" href={`/wissen/${a.id}/`}>
-            <Image src={img(a.data.image)} alt="" widths={widthsFor(img(a.data.image))} sizes={coverSizes(img(a.data.image), 16 / 10, "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px")} />
+      {lead && (
+        <a class="lead-post" href={`/wissen/${lead.id}/`}>
+          <Image src={img(lead.data.image)} alt="" widths={widthsFor(img(lead.data.image))} sizes={coverSizes(img(lead.data.image), 16 / 10, '(max-width: 900px) 100vw, 700px')} />
+          <div class="lead-body">
+            <span class="label">{isNew(lead) ? 'Neu · ' : ''}{lead.data.topic}</span>
+            <h2 class="display h3">{lead.data.title}</h2>
+            <p class="muted">{lead.data.description}</p>
+            <span class="meta">{dateText(lead.data.published)}</span>
+            <span class="link-arrow">Artikel lesen →</span>
+          </div>
+        </a>
+      )}
+
+      <div class="filter" role="group" aria-label="Nach Thema filtern">
+        <button type="button" class="chip on" data-topic="">Alle</button>
+        {topics.map((t) => <button type="button" class="chip" data-topic={t}>{t}</button>)}
+      </div>
+
+      <div class="grid grid-3 posts">
+        {rest.map((a) => (
+          <a class="article-card" href={`/wissen/${a.id}/`} data-topic={a.data.topic}>
+            <Image src={img(a.data.image)} alt="" widths={widthsFor(img(a.data.image))} sizes={coverSizes(img(a.data.image), 16 / 10, '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px')} />
             <div class="body">
-              <span class="label">{a.data.topic}</span>
+              <span class="label">{isNew(a) ? 'Neu · ' : ''}{a.data.topic}</span>
               <h2 class="t">{a.data.title}</h2>
               <p class="muted">{a.data.description}</p>
+              <span class="meta">{dateText(a.data.published)}</span>
               <span class="link-arrow">Lesen →</span>
             </div>
           </a>
         ))}
       </div>
+      <p class="empty muted" hidden>Zu diesem Thema gibt es bald neue Artikel.</p>
     </div>
   </section>
   <CtaBand />
 </Base>
 
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const lead = document.querySelector<HTMLElement>('.lead-post');
+  const leadTopic = lead?.querySelector('.label')?.textContent?.replace('Neu · ', '') ?? '';
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      const t = c.dataset.topic ?? '';
+      chips.forEach((x) => x.classList.toggle('on', x === c));
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('.posts .article-card').forEach((card) => {
+        const ok = !t || card.dataset.topic === t;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (lead) lead.hidden = !!t && leadTopic !== t;
+      const leadShown = lead && !lead.hidden ? 1 : 0;
+      document.querySelector<HTMLElement>('.empty')!.hidden = shown + leadShown > 0;
+    })
+  );
+</script>
+
 <style>
+  .lead-post { display: grid; grid-template-columns: 1.3fr 1fr; background: var(--surface-2); border: 1px solid rgba(183,198,194,0.14); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--text); transition: border-color 0.2s; margin-bottom: 48px; }
+  .lead-post:hover { border-color: var(--sage-3); color: var(--text); }
+  .lead-post[hidden] { display: none; }
+  .lead-post img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+  .lead-body { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; }
+  .lead-body .h3 { margin: 6px 0 14px; }
+  .lead-body p { margin: 0 0 16px; }
+  @media (max-width: 900px) { .lead-post { grid-template-columns: 1fr; } .lead-post img { min-height: 0; aspect-ratio: 16/10; } }
+
+  .filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .chip { font: inherit; font-size: 15px; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; transition: all 0.2s; }
+  .chip:hover { border-color: var(--sage-2); color: var(--text); }
+  .chip.on { background: var(--sage-2); border-color: var(--sage-2); color: var(--ink); }
+
   .article-card { display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid rgba(183,198,194,0.14); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--text); transition: border-color 0.2s; }
+  .article-card[hidden] { display: none; }
   .article-card:hover { border-color: var(--sage-3); color: var(--text); }
   .article-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
   .body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
   .body .label { margin-bottom: 10px; }
   .t { font-size: 22px; line-height: 1.25; margin-bottom: 10px; }
-  .body p { margin: 0 0 20px; font-size: 16px; }
+  .body p { margin: 0 0 14px; font-size: 16px; }
+  .meta { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
   .body .link-arrow { margin-top: auto; }
-  .faq-card { background: var(--sage-2); color: var(--ink); border-color: var(--sage-2); }
-  .faq-card:hover { color: var(--ink); background: var(--sage-1); }
-  .faq-card .label { color: var(--green-dark); }
-  .faq-card .link-arrow { color: var(--ink); }
 </style>

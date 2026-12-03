@@ -13,10 +13,15 @@ const wissen = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    topic: z.string(),
+    /** Thema – eines aus TOPICS in src/lib/blog.ts */
+    topic: z.enum(['Hörwissen', 'Hörsysteme', 'Kosten', 'Pflege & Alltag', 'Gehörschutz', 'In-Ear-Monitoring', 'Aus der Manufaktur']),
     image: z.string(),
-    order: z.number().default(99),
-    /** veraltet – der Stand wird automatisch aus Git ermittelt */
+    /** Veröffentlichungsdatum, z. B. 2026-12-03 – bestimmt die Reihenfolge (neueste zuerst) */
+    published: z.coerce.date(),
+    /** true = Entwurf, wird nicht veröffentlicht */
+    draft: z.boolean().default(false),
+    /** veraltet */
+    order: z.number().optional(),
     updated: z.string().optional(),
   }),
 });

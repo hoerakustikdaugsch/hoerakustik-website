@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getPosts, related, dateText } from '../../lib/blog';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -8,7 +9,7 @@ import { site } from '../../data/site';
 import { lastChanged, standText } from '../../lib/stand';
 
 export async function getStaticPaths() {
-  const all = await getCollection('wissen');
+  const all = await getPosts();
   return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
 }
 const { entry, all } = Astro.props;
@@ -16,7 +17,8 @@ const { Content } = await render(entry);
 const d = entry.data;
 // Stand = letzte Änderung der Artikel-Datei (automatisch, siehe src/lib/stand.ts)
 const changed = lastChanged(entry.filePath ?? `src/content/wissen/${entry.id}.md`);
-const more = all.filter((e) => e.id !== entry.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const more = related(entry, all);
+const updatedLater = standText(changed) !== standText(d.published);
 
 const schema = [
   {
@@ -24,6 +26,7 @@ const schema = [
     headline: d.title, description: d.description,
     author: { '@type': 'Person', name: site.owner, jobTitle: site.title },
     publisher: { '@id': `${site.url}/#business` },
+    datePublished: d.published.toISOString(),
     dateModified: changed.toISOString(),
   },
   {
@@ -37,21 +40,21 @@ const schema = [
 ];
 ---
 <Base title={d.title} description={d.description} image={img(d.image)} overlayHeader schema={schema}>
-  <PageHero label={`Wissen · ${d.topic}`} title={d.title} lead={d.description} image={img(d.image)} />
-  <nav class="wrap crumbs" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">Wissen</a> / <span>{d.topic}</span></nav>
+  <PageHero label={`Ratgeber · ${d.topic}`} title={d.title} lead={d.description} image={img(d.image)} />
+  <nav class="wrap crumbs" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">Ratgeber</a> / <span>{d.topic}</span></nav>
 
   <section class="section" style="padding-top: 40px">
     <div class="wrap">
       <article class="prose article">
         <Content />
-        <p class="byline">Von {site.owner}, {site.title} · Stand: {standText(changed)}</p>
+        <p class="byline">Von {site.owner}, {site.title} · Veröffentlicht am {dateText(d.published)}{updatedLater && ` · Aktualisiert: ${standText(changed)}`}</p>
       </article>
     </div>
   </section>
 
   <section class="section surface" style="padding-block: 72px">
     <div class="wrap">
-      <span class="label">Weiterlesen</span>
+      <span class="label">Das könnte Sie auch interessieren</span>
       <div class="grid grid-3" style="margin-top: 8px">
         {more.map((m) => (
           <a class="card" href={`/wissen/${m.id}/`}>

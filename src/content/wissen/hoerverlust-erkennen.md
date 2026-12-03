@@ -1,10 +1,9 @@
 ---
 title: Woran erkenne ich einen Hörverlust?
 description: Häufiges Nachfragen, lauter Fernseher, anstrengende Gespräche – die typischen Anzeichen einer Schwerhörigkeit und warum es sich lohnt, früh zu handeln.
-topic: Hören & Verstehen
+topic: Hörwissen
 image: hoeranalyse-kopfhoerer
-order: 1
-updated: November 2026
+published: 2026-11-27
 ---
 
 Ein Hörverlust kommt meist schleichend. Das Gehirn gewöhnt sich an die veränderte Klangwelt – deshalb bemerken oft die Angehörigen zuerst, dass etwas nicht stimmt.

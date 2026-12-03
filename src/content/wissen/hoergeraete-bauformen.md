@@ -3,8 +3,7 @@ title: Welche Hörgeräte-Bauformen gibt es?
 description: Hinter dem Ohr, mit externem Hörer oder ganz im Ohr – die gängigen Bauformen von Hörsystemen, ihre Vorteile und für wen sie sich eignen.
 topic: Hörsysteme
 image: ausprobe
-order: 2
-updated: November 2026
+published: 2026-11-26
 ---
 
 Moderne Hörsysteme sind klein, leistungsstark und oft kaum zu sehen. Welche Bauform am besten passt, hängt von Ihrem Hörverlust, Ihrem Gehörgang und Ihren Wünschen ab.

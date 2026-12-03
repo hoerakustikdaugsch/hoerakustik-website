@@ -6,14 +6,14 @@
  * Der Chat lädt diese Datei – neue Inhalte auf der Website = neues Wissen im Chat.
  * Öffentlich abrufbar unter /wissensbasis.json (enthält nur öffentliche Informationen).
  */
-import { getCollection } from 'astro:content';
+import { getPosts } from '../lib/blog';
 import { site, openingHours, openingNote, bookingServices } from '../data/site';
 import { services } from '../data/services';
 import { faqs } from '../data/faq';
 
 export async function GET() {
   const base = site.url;
-  const articles = (await getCollection('wissen')).sort((a, b) => a.data.order - b.data.order);
+  const articles = await getPosts();
 
   const lines: string[] = [];
   lines.push(`# ${site.name} – Wissensbasis`);

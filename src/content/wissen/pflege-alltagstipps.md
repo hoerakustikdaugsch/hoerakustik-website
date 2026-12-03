@@ -1,10 +1,9 @@
 ---
 title: Hörgeräte richtig pflegen – Tipps für den Alltag
 description: Reinigen, trocknen, laden – mit ein paar einfachen Handgriffen bleiben Ihre Hörsysteme lange zuverlässig und klingen wie am ersten Tag.
-topic: Leben mit Hörgeräten
+topic: Pflege & Alltag
 image: pflege
-order: 5
-updated: November 2026
+published: 2026-11-23
 ---
 
 Ihre Hörsysteme sind jeden Tag im Einsatz – und jeden Tag Ohrenschmalz, Feuchtigkeit und Staub ausgesetzt. Mit ein wenig Pflege bleiben sie lange zuverlässig.

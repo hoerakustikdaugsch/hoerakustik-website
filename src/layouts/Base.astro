@@ -81,6 +81,7 @@ const business = {
 
   <script type="application/ld+json" set:html={JSON.stringify(business)} />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>

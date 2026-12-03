@@ -3,7 +3,7 @@ title: Was kosten Hörgeräte – und was zahlt die Krankenkasse?
 description: Ärztliche Verordnung, Festbetrag, Zuzahlung, Versorgung ohne Mehrkosten – so funktioniert die Kostenübernahme für Hörgeräte, verständlich erklärt.
 topic: Kosten
 image: tablett
-order: 0
+published: 2026-11-28
 ---
 
 Gutes Hören muss nicht teuer sein. Wer gesetzlich versichert ist und eine ärztliche Verordnung hat, bekommt von der Krankenkasse einen festen Betrag für seine Hörsysteme. Hier erfahren Sie, wie das funktioniert.

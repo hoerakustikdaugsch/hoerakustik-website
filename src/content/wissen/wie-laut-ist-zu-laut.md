@@ -3,8 +3,7 @@ title: Wie laut ist zu laut?
 description: Ab wann Lärm dem Gehör schadet, wie laut Konzert, Werkstatt und Motorrad sind – und wann Gehörschutz Pflicht ist.
 topic: Gehörschutz
 image: guido-drums
-order: 4
-updated: November 2026
+published: 2026-11-24
 ---
 
 Ein Lärmschaden tut nicht weh – und er ist nicht heilbar. Die feinen Haarzellen im Innenohr, die durch zu viel Lärm zerstört werden, wachsen nicht nach. Umso wichtiger ist es, das Gehör rechtzeitig zu schützen.

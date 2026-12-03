@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { img } from '../../lib/images';
 import { site } from '../../data/site';
+import { lastChanged, standText } from '../../lib/stand';
 
 export async function getStaticPaths() {
   const all = await getCollection('wissen');
@@ -13,6 +14,8 @@ export async function getStaticPaths() {
 const { entry, all } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+// Stand = letzte Änderung der Artikel-Datei (automatisch, siehe src/lib/stand.ts)
+const changed = lastChanged(entry.filePath ?? `src/content/wissen/${entry.id}.md`);
 const more = all.filter((e) => e.id !== entry.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 
 const schema = [
@@ -21,6 +24,7 @@ const schema = [
     headline: d.title, description: d.description,
     author: { '@type': 'Person', name: site.owner, jobTitle: site.title },
     publisher: { '@id': `${site.url}/#business` },
+    dateModified: changed.toISOString(),
   },
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -40,7 +44,7 @@ const schema = [
     <div class="wrap">
       <article class="prose article">
         <Content />
-        <p class="byline">Von {site.owner}, {site.title} · Stand: {d.updated}</p>
+        <p class="byline">Von {site.owner}, {site.title} · Stand: {standText(changed)}</p>
       </article>
     </div>
   </section>

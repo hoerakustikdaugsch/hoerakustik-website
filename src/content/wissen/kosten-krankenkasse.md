@@ -4,7 +4,6 @@ description: Ärztliche Verordnung, Festbetrag, Zuzahlung, Versorgung ohne Mehrk
 topic: Kosten
 image: tablett
 order: 0
-updated: November 2026
 ---
 
 Gutes Hören muss nicht teuer sein. Wer gesetzlich versichert ist und eine ärztliche Verordnung hat, bekommt von der Krankenkasse einen festen Betrag für seine Hörsysteme. Hier erfahren Sie, wie das funktioniert.
@@ -27,11 +26,11 @@ Ja. Es gibt gute Hörsysteme, für die außer der gesetzlichen Zuzahlung **keine
 
 ## Wann lohnt sich ein höherwertiges Hörsystem?
 
-Höherwertige Hörsysteme bieten zum Beispiel besseres Sprachverstehen in lauter Umgebung, Bluetooth-Streaming, App-Steuerung oder einen besonders unauffälligen Sitz. Was sich für Sie lohnt, hängt von Ihrem Alltag ab. Den **Eigenanteil** – also die Differenz zum Festbetrag – erkläre ich Ihnen transparent, bevor Sie sich entscheiden.
+Schon Hörsysteme ohne Mehrkosten bieten heute viel – zum Beispiel Bluetooth-Streaming. Mit einem höherwertigen Hörsystem bezahlen Sie für mehr Komfort im Alltag: eine feinere Sprachverarbeitung, etwa in Gesellschaft oder im Restaurant, moderne Akku-Technologie mit langer Laufzeit, eine automatische Anpassung an wechselnde Hörsituationen und mehr Möglichkeiten der Feineinstellung. Was sich für Sie lohnt, hängt von Ihrem Alltag ab. Den **Eigenanteil** – also die Differenz zum Festbetrag – erkläre ich Ihnen transparent, bevor Sie sich entscheiden.
 
 ## Wie oft gibt es neue Hörgeräte?
 
-Bei Erwachsenen ist eine Folgeversorgung in der Regel nach **sechs Jahren** möglich – früher, wenn sich Ihr Hörvermögen deutlich verändert hat.
+Der Versorgungszeitraum beträgt immer **sechs Jahre** – so lange sind Anpassung, Service und Kontrolle Ihrer Hörsysteme abgedeckt. Einen neuen Zuschuss gibt es je nach Krankenkasse **nach sechs oder erst nach neun Jahren**. Hat sich Ihr Hörvermögen deutlich verändert, ist eine neue Versorgung auch früher möglich.
 
 ## Privat versichert, Beihilfe, Berufsgenossenschaft
 

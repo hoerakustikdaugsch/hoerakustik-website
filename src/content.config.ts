@@ -16,7 +16,8 @@ const wissen = defineCollection({
     topic: z.string(),
     image: z.string(),
     order: z.number().default(99),
-    updated: z.string(),
+    /** veraltet – der Stand wird automatisch aus Git ermittelt */
+    updated: z.string().optional(),
   }),
 });
 

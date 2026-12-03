@@ -1,29 +1,63 @@
 ---
-/** Leistungskarten für die Terminbuchung – führen direkt in den passenden Kalender. */
+/**
+ * Leistungskarten für die Terminbuchung – führen direkt in den passenden Kalender.
+ * Entweder eine einfache Liste (keys) oder thematische Gruppen (groups) mit Überschrift.
+ * Jede Reihe füllt die volle Breite – es bleiben keine leeren Felder.
+ */
 import { bookingServices, type BookingKey } from '../data/site';
-interface Props { keys?: BookingKey[] }
-const { keys = ['kennenlernen', 'hoeranalyse', 'neuversorgung', 'service', 'gehoerschutz', 'in-ear'] } = Astro.props;
+interface Group { title: string; text?: string; keys: BookingKey[] }
+interface Props { keys?: BookingKey[]; groups?: Group[] }
+const { keys = ['kennenlernen', 'hoeranalyse', 'neuversorgung', 'service', 'gehoerschutz', 'in-ear'], groups } = Astro.props;
+const rows: Group[] = groups ?? [{ title: '', keys }];
+/** Spalten so wählen, dass keine Lücken entstehen (6 → 3 × 2, 4 → 4, 2 → 2 …). */
+const cols = (n: number) => (n <= 4 ? n : n % 3 === 0 ? 3 : 4);
 ---
-<div class="booking-grid">
-  {keys.map((k) => {
-    const s = bookingServices[k];
-    return (
-      <a href={`/termin/?leistung=${k}`} class="b-card">
-        <span class="label">{s.minutes} Min</span>
-        <span class="t">{s.title}</span>
-        <span class="d">{s.text}</span>
-        <span class="go" aria-hidden="true">Freie Termine →</span>
-      </a>
-    );
-  })}
+<div class="booking">
+  {rows.map((g) => (
+    <div class="b-group">
+      {g.title && (
+        <div class="b-head">
+          <h2 class="b-title">{g.title}</h2>
+          {g.text && <p>{g.text}</p>}
+        </div>
+      )}
+      <div class="booking-grid" style={`--cols: ${cols(g.keys.length)}`}>
+        {g.keys.map((k) => {
+          const s = bookingServices[k];
+          return (
+            <a href={`/termin/?leistung=${k}`} class="b-card">
+              <span class="label">{s.minutes} Min</span>
+              <span class="t">{s.title}</span>
+              <span class="d">{s.text}</span>
+              <span class="go" aria-hidden="true">Freie Termine →</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  ))}
 </div>
 
 <style>
-  .booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .booking { display: flex; flex-direction: column; gap: 48px; }
+  .b-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 18px; }
+  .b-title { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage-2); }
+  .b-head p { margin: 0; font-size: 16px; color: var(--muted); }
+  .booking-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .b-card { background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text); transition: background 0.2s; }
   .b-card:hover { background: var(--surface-2); color: var(--text); }
   .b-card .label { margin: 0; }
   .t { font-size: 22px; font-weight: 700; line-height: 1.2; }
   .d { font-size: 16px; line-height: 1.5; color: var(--muted); }
   .go { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--sage-1); font-size: 15px; }
+
+  /* Tablet: 2 Spalten – eine einzelne letzte Karte nimmt die ganze Breite */
+  @media (max-width: 1000px) {
+    .booking-grid { grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr)); }
+    .b-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .booking-grid { grid-template-columns: 1fr; }
+    .b-card { padding: 26px 24px; }
+  }
 </style>

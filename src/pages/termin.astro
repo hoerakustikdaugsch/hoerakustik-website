@@ -17,7 +17,11 @@ const urls = Object.fromEntries(keys.map((k) => [k, { url: bookingUrl(k), title:
       <p class="lead" style="margin: 16px 0 40px; max-width: 640px">Wählen Sie Ihr Anliegen – danach sehen Sie direkt freie Termine. Ihre Anfrage bestätige ich persönlich.</p>
 
       <div id="auswahl">
-        <BookingCards keys={keys} />
+        <BookingCards groups={[
+          { title: 'Neu bei mir', text: 'Gehör prüfen lassen oder erstmals über Hörsysteme nachdenken.', keys: ['kennenlernen', 'hoeranalyse', 'neuversorgung'] },
+          { title: 'Sie tragen bereits Hörsysteme', text: 'Neue Geräte, Feinanpassung, Service oder eine zweite Meinung.', keys: ['folgeversorgung', 'anpassung', 'service', 'fremdversorgung'] },
+          { title: 'Gehörschutz & In-Ear-Monitoring', text: 'Maßgefertigt in meiner Otoplastik-Manufaktur.', keys: ['gehoerschutz', 'in-ear'] },
+        ]} />
         <p class="muted" style="margin-top: 28px">Sie sind unsicher? Wählen Sie den <a href="?leistung=kennenlernen">Kennenlern-Termin</a> oder rufen Sie an: <a href={site.phoneHref}>{site.phone}</a></p>
       </div>
 

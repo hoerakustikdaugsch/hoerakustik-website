@@ -43,6 +43,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg>
           </button>
         </form>
+        <p class="chat-note">Bitte keine sensiblen Gesundheitsdaten senden. <span class="ki-only">Es antwortet ein KI-Assistent.</span></p>
         <div class="chat-foot">
           <button type="button" class="chat-link" id="chat-cb-open">Rückruf anfordern</button>
           <span>·</span>
@@ -122,13 +123,14 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
   .chat .chat-compose textarea { flex: 1; resize: none; border: 0; font: 16px/1.4 var(--font); color: var(--ink); background: transparent; padding: 10px 6px; max-height: 120px; outline: none; }
   .chat .chat-send { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--green); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; align-self: flex-end; }
   .chat .chat-send:disabled { opacity: 0.5; }
+  .chat .chat-note { margin: 0; padding: 6px 14px 0; background: #fff; font-size: 12px; line-height: 1.4; color: #5F7570; text-align: center; flex: none; }
   .chat .chat-foot { display: flex; gap: 8px; justify-content: center; padding: 6px 12px 12px; background: #fff; font-size: 13px; color: #4C6560; flex: none; }
   .chat .chat-link { color: #2F5F52; font: inherit; font-size: 13px; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 
   /* Rückruf – ersetzt im Fenster den Chat-Verlauf */
   .chat .chat-callback { padding: 18px 16px; background: #fff; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; flex: 1; }
   .chat .chat-callback[hidden] { display: none; }
-  .chat.cb-mode .chat-log, .chat.cb-mode .chat-chips, .chat.cb-mode .chat-compose, .chat.cb-mode .chat-foot { display: none; }
+  .chat.cb-mode .chat-log, .chat.cb-mode .chat-chips, .chat.cb-mode .chat-compose, .chat.cb-mode .chat-foot, .chat.cb-mode .chat-note { display: none; }
   .chat .cb-title { margin: 0; font-weight: 700; font-size: 17px; }
   .chat .chat-callback label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
   .chat .chat-callback input, .chat .chat-callback textarea { font: 16px var(--font); padding: 10px 12px; border: 1px solid #A9B8B3; border-radius: 4px; color: var(--ink); background: #fff; }

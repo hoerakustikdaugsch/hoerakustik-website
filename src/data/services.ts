@@ -38,9 +38,9 @@ export const services: Service[] = [
     seoTitle: 'Kostenlose Höranalyse & Hörtest in Osthofen',
     description: 'Kostenlose Höranalyse beim Hörakustikmeister in Osthofen: Tonaudiometrie, Sprachtest und Hörleistung in Prozent – verständlich erklärt, ohne Verkaufsdruck.',
     lead: 'Bevor wir über Hörsysteme sprechen, schauen wir genau hin: Die Höranalyse zeigt, was Ihr Gehör leistet – verständlich erklärt, ohne Fachchinesisch.',
-    points: ['Kostenlos und unverbindlich', 'Ausführliches Gespräch über Ihren Hör-Alltag', 'Ton- und Sprachtest – Ihre Hörleistung in Prozent', 'Klare Empfehlung, ohne Verkaufsdruck'],
+    points: ['Kostenlos und unverbindlich', 'Ausführliches Gespräch über Ihren Hör-Alltag', 'Ton- und Sprachtest im schallisolierten Raum', 'Ihre Hörleistung in Prozent – mit klarer Empfehlung, ohne Verkaufsdruck'],
     body: [
-      { h: 'Wie läuft die Höranalyse ab?', p: 'Zuerst sprechen wir über Ihren Alltag: In welchen Situationen fällt Ihnen das Hören schwer? Danach spiele ich Ihnen über Kopfhörer verschiedene Töne vor. Sie geben mir ein Zeichen, sobald Sie einen Ton ganz leise hören. So entsteht Ihr persönliches Hörprofil.' },
+      { h: 'Wie läuft die Höranalyse ab?', p: 'Zuerst sprechen wir über Ihren Alltag: In welchen Situationen fällt Ihnen das Hören schwer? Danach spiele ich Ihnen in meinem schallisolierten Messraum über Kopfhörer verschiedene Töne vor – so stören keine Umgebungsgeräusche das Ergebnis. Sie geben mir ein Zeichen, sobald Sie einen Ton ganz leise hören. So entsteht Ihr persönliches Hörprofil.' },
       { h: 'Der Sprachtest', p: 'Im Sprachtest schauen wir, ab welcher Lautstärke Sie Sprache verstehen – und ab wann es unangenehm laut wird. Am Ende erhalten Sie Ihre Hörleistung in Prozent und wissen genau, wo Sie stehen.' },
       { h: 'Was kostet die Höranalyse?', p: 'Nichts. Die Höranalyse ist bei mir kostenlos und unverbindlich. Planen Sie etwa 60 Minuten ein – Zeit für Ihre Fragen inklusive.' },
     ],
@@ -55,7 +55,7 @@ export const services: Service[] = [
     body: [
       { h: 'Herstellerunabhängig – mit gutem Gewissen', p: 'Ich arbeite nur mit Herstellern, deren Hörsysteme ich mit gutem Gewissen anpassen kann. Dazu gehören namhafte Marken wie Oticon, Sonic, Starkey, Signia und Audio Service. So finden wir gemeinsam die Lösung, die wirklich zu Ihnen passt – nicht zu einer Marke.' },
       { h: 'So läuft die Anpassung ab', p: 'Im ersten Termin passe ich Ihre Hörsysteme an. Danach testen Sie sie in Ihrem gewohnten Umfeld. In wöchentlichen Terminen nehmen wir die Feinanpassung vor – und vergleichen bei Bedarf auch verschiedene Hörsysteme miteinander.' },
-      { h: 'Messbar gut eingestellt', p: 'Mit Audiosus stimme ich die Hörsysteme auf Ihr persönliches Hörempfinden ab. Anschließend messe ich mit Revoloud Ihre Lautheitswahrnehmung: Sie hören verschiedene Alltagsgeräusche und bewerten, wie laut sie sich für Sie anfühlen. So sehe ich genau, wann es zu laut oder zu leise ist – das Ergebnis ist eine nahezu perfekte Einstellung. Zum Schluss überprüfe ich alles mit dem Matrix-Test: Er misst Ihr Satzverstehen im Störgeräusch und zeigt Ihre Hörleistung in Prozent.' },
+      { h: 'Messbar gut eingestellt', p: 'Mit Audiosus stimme ich die Hörsysteme auf Ihr persönliches Hörempfinden ab. Anschließend messe ich mit revoloud Ihre Lautheitswahrnehmung: Sie hören verschiedene Alltagsgeräusche und bewerten, wie laut sie sich für Sie anfühlen. So sehe ich genau, wann es zu laut oder zu leise ist – das Ergebnis ist eine nahezu perfekte Einstellung. Zum Schluss überprüfe ich alles mit dem Matrix-Test: Er misst Ihr Satzverstehen im Störgeräusch und zeigt Ihre Hörleistung in Prozent.' },
       { h: 'Auch ohne Zuzahlung', p: 'Versorgungen ohne private Zuzahlung spreche ich in jeder Beratung an – und teste sie auf Wunsch gern mit Ihnen.' },
     ],
     image: 'tablett', booking: 'neuversorgung',
@@ -166,13 +166,13 @@ export const services: Service[] = [
   {
     slug: 'schlafschutz', world: 'manufaktur', title: 'Schlafschutz', kicker: 'Maßgefertigt für deine Nacht',
     seoTitle: 'Schlafschutz nach Maß aus Silikon – Osthofen',
-    description: 'Maßgefertigter Schlafschutz aus weichem Silikon – bequem auch für Seitenschläfer, wiederverwendbar, gefertigt in Osthofen. 120 € pro Paar inkl. MwSt.',
+    description: 'Maßgefertigter Schlafschutz aus weichem Silikon – bequem auch für Seitenschläfer, wiederverwendbar, gefertigt in Osthofen. 120 € pro Paar inkl. Abdruck und MwSt.',
     lead: 'Schaumstöpsel, die drücken oder rausfallen? Muss nicht sein. Dein Schlafschutz aus meiner Manufaktur ist weich, passgenau und so bequem, dass du ihn kaum spürst.',
     points: ['Angenehm weich und passgenau für dein Ohr', 'Bequem auch für Seitenschläfer', 'Wiederverwendbar statt Wegwerf-Stöpsel', 'Gefertigt in Osthofen'],
     body: [
       { h: 'Weiches Silikon, perfekt geformt', p: 'Dein Schlafschutz entsteht aus weichem Silikon – geformt nach einem Abdruck deines Ohrs. So sitzt er sicher, drückt nicht und bleibt die ganze Nacht, wo er hingehört.' },
       { h: 'Fertigung & Haltbarkeit', p: 'Nach dem Abdruck ist dein Schlafschutz in etwa sieben Tagen fertig. Bei guter Pflege begleitet er dich mehrere Jahre.' },
-      { h: 'Was kostet der Schlafschutz?', p: 'Dein maßgefertigter Schlafschutz kostet 120 € pro Paar (inkl. MwSt.).' },
+      { h: 'Was kostet der Schlafschutz?', p: 'Dein maßgefertigter Schlafschutz kostet 120 € pro Paar – inklusive Abdruck (inkl. MwSt.).' },
     ],
     image: 'schlafschutz', focus: 'center 50%', booking: 'gehoerschutz', handmade: true, du: true,
   },

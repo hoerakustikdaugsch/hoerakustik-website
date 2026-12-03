@@ -16,9 +16,9 @@ Gutes Hören muss nicht teuer sein. Wer gesetzlich versichert ist und eine ärzt
 
 ## Was zahlt die gesetzliche Krankenkasse?
 
-Die Krankenkasse übernimmt einen **Festbetrag** für Ihre Hörsysteme. Darin enthalten sind auch die Anpassung und der Service über die Nutzungsdauer – etwa Reinigung und Kontrolle bei mir.
+Die Krankenkasse übernimmt einen **Festbetrag** für Ihre Hörsysteme. Für eine beidohrige Versorgung mit Ohrpassstücken sind das **rund 1.600 €** (inkl. MwSt.), bei an Taubheit grenzender Schwerhörigkeit etwas mehr. Je nach Krankenkasse und Vertrag kann der Betrag abweichen. Darin enthalten sind auch die Anpassung und der Service über die Nutzungsdauer – etwa Reinigung und Kontrolle bei mir.
 
-Hinzu kommt die **gesetzliche Zuzahlung** von in der Regel 10 € pro Hörsystem.
+Hinzu kommt die **gesetzliche Zuzahlung** von in der Regel 10 € pro Hörsystem. Batterien bzw. Akku und Ladestation tragen Erwachsene selbst.
 
 ## Gibt es Hörgeräte ohne Mehrkosten?
 

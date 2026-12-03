@@ -185,7 +185,7 @@ export const services: Service[] = [
     body: [
       { h: 'Für Musik: lineare Filter', p: 'Mit sogenannten linearen Dämmfiltern wird alles gleichmäßig leiser – Musik klingt natürlich, nur eben gehörschonend. Ideal für Konzerte, Festivals, Proberaum und Bühne.' },
       { h: 'Für die Arbeit: zertifizierter Gehörschutz', p: 'Für Handwerk, Industrie und Betriebe biete ich zertifizierten Gehörschutz der Firma Hörluchs an – angepasst an dein Ohr und deinen Arbeitsplatz.' },
-      { h: 'Fertigung & Preis', p: 'Dein Gehörschutz wird bei meinem Partnerlabor gefertigt und ist in 5–7 Tagen zzgl. Versand fertig. Der Preis hängt von Ausführung und Filter ab – ich berate dich gern persönlich und nenne dir vorab die genauen Kosten.' },
+      { h: 'Fertigung & Preis', p: 'Dein Gehörschutz wird bei meinem Partnerlabor gefertigt und ist in 5–7 Tagen zzgl. Versand fertig. Der Preis hängt von der Ausführung ab – ich berate dich gern persönlich und nenne dir vorab die genauen Kosten.' },
     ],
     image: 'werkzeug', booking: 'gehoerschutz', du: true,
   },

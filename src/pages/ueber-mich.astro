@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { img } from '../lib/images';
+import { img, coverSizes, widthsFor } from '../lib/images';
 import { site } from '../data/site';
 import award from '../assets/brand/award-weiss.png';
 
@@ -23,7 +23,7 @@ const schema = [{
 
   <section class="section" style="padding-top: 56px">
     <div class="wrap split">
-      <div class="framed"><Image src={img('guido-tisch')} alt="Guido Daugsch am Beratungstisch" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" /></div>
+      <div class="framed"><Image src={img('guido-tisch')} alt="Guido Daugsch am Beratungstisch" widths={[640, 960, 1280, 1600, 1920, 2400]} sizes="(max-width: 1100px) 100vw, 640px" /></div>
       <div class="prose">
         <span class="label">Wer ich bin</span>
         <h2 class="display h2" style="margin: 0 0 24px">Warum ich tue, was ich tue.</h2>
@@ -43,7 +43,7 @@ const schema = [{
         <h2 class="display h2" style="margin-bottom: 20px">Deutscher Hörakustik Award 2026</h2>
         <p class="lead">Gewinner in der Kategorie Newcomer. Darauf bin ich stolz – vor allem aber auf das Vertrauen meiner Kundinnen und Kunden, das dahintersteht.</p>
       </div>
-      <div class="framed"><Image src={img('guido-award')} alt="Guido Daugsch mit dem Deutschen Hörakustik Award" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" /></div>
+      <div class="framed"><Image src={img('guido-award')} alt="Guido Daugsch mit dem Deutschen Hörakustik Award" widths={[640, 960, 1280, 1600, 1920, 2400]} sizes="(max-width: 1100px) 100vw, 640px" /></div>
     </div>
   </section>
 

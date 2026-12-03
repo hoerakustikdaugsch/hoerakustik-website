@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Wave from '../components/Wave.astro';
 import BookingCards from '../components/BookingCards.astro';
 import { site, openingShort } from '../data/site';
-import { img } from '../lib/images';
+import { img, coverSizes, widthsFor } from '../lib/images';
 import award from '../assets/brand/award-weiss.png';
 
 const steps = [
@@ -74,7 +74,7 @@ const steps = [
   <section class="section" style="padding-top: 0">
     <div class="wrap split">
       <div class="framed about-img">
-        <Image src={img('guido-labor')} alt="Guido Daugsch in seinem Otoplastik-Labor" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
+        <Image src={img('guido-labor')} alt="Guido Daugsch in seinem Otoplastik-Labor" widths={[640, 960, 1280, 1600, 1920, 2400]} sizes="(max-width: 1100px) 100vw, 640px" />
         <Image src={award} alt="Deutscher Hörakustik Award 2026 – Gewinner Kategorie Newcomer" width={320} class="award-on-photo" />
       </div>
       <div>
@@ -95,7 +95,7 @@ const steps = [
       <h2 class="display h2" style="margin-bottom: 48px">Alles für Ihr Gehör.</h2>
       <div class="grid grid-2">
         <a href="/hoeren/" class="world-card">
-          <Image src={img('lounge')} alt="Beratungsbereich im Fachgeschäft" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
+          <Image src={img('lounge')} alt="Beratungsbereich im Fachgeschäft" widths={widthsFor(img('lounge'))} sizes={coverSizes(img('lounge'), 1, '(max-width: 1100px) 100vw, 640px')} />
           <div class="world-card-body">
             <span class="label">Hören &amp; Hörsysteme</span>
             <h3 class="h3">Hörsysteme, die zu Ihnen passen.</h3>
@@ -104,7 +104,7 @@ const steps = [
           </div>
         </a>
         <a href="/manufaktur/" class="world-card">
-          <Image src={img('haende-otoplastik')} alt="Otoplastik wird in der Manufaktur bearbeitet" widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
+          <Image src={img('haende-otoplastik')} alt="Otoplastik wird in der Manufaktur bearbeitet" widths={widthsFor(img('haende-otoplastik'))} sizes={coverSizes(img('haende-otoplastik'), 1, '(max-width: 1100px) 100vw, 640px')} />
           <div class="world-card-body">
             <span class="label">Manufaktur &amp; Gehörschutz</span>
             <h3 class="h3">Maßgefertigt in Osthofen.</h3>
@@ -136,7 +136,7 @@ const steps = [
       <ol class="grid grid-4 steps">
         {steps.map((s) => (
           <li>
-            <Image src={img(s.i)} alt={s.a} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 320px" />
+            <Image src={img(s.i)} alt={s.a} widths={widthsFor(img(s.i))} sizes={coverSizes(img(s.i), 1, "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 320px")} />
             <span class="label step-n">{s.n}</span>
             <h3>{s.t}</h3>
             <p class="muted">{s.d}</p>

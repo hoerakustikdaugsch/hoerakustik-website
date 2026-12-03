@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import CtaBand from './CtaBand.astro';
-import { img } from '../lib/images';
+import { img, coverSizes, widthsFor } from '../lib/images';
 import { bookingServices, site } from '../data/site';
 import { services, firstSentence, type Service } from '../data/services';
 
@@ -53,7 +53,7 @@ const schema = [
         )}
       </div>
       <div class="framed">
-        <Image src={img(s.image)} alt={s.title} widths={[640, 960, 1280, 1920]} sizes="(max-width: 1100px) 100vw, 640px" />
+        <Image src={img(s.image)} alt={s.title} widths={widthsFor(img(s.image))} sizes={coverSizes(img(s.image), 4 / 5, "(max-width: 1100px) 100vw, 640px")} />
       </div>
     </div>
   </section>

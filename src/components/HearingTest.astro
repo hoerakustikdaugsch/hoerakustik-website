@@ -2,10 +2,11 @@
 /**
  * ONLINE-HÖRTEST (Konzept „A + C“)
  * Läuft komplett im Browser (Web Audio), es werden keine Daten gespeichert oder versendet.
- * Ablauf: 1 Vorbereitung → 2 Lautstärke & Kopfhörer-Check → 3 Tontest je Ohr → 4 Ergebnis.
+ * Ablauf: 1 Vorbereitung → 2 Lautstärke & Kopfhörer-Check → 3 Tontest je Ohr → 4 Ergebnis mit Audiogramm.
  * Tontest: Töne kommen zu zufälligen Zeitpunkten – der Besucher tippt nur auf den großen Knopf,
  * wenn er etwas hört (oder Leertaste). Wer nichts hört, tippt einfach nicht.
  * Ergebnis ist eine grobe Orientierung (Geräte nicht kalibriert) – ersetzt keine Höranalyse.
+ * Bewertungsgrenzen stehen im Script unter „BEWERTUNG“ und lassen sich dort anpassen.
  */
 import { Image } from 'astro:assets';
 import portrait from '../assets/img/guido-portrait.jpg';
@@ -94,13 +95,24 @@ import { site } from '../data/site';
       <div class="ht-card" id="ht-card-left"></div>
       <div class="ht-card" id="ht-card-right"></div>
     </div>
+
+    <figure class="ht-audio">
+      <figcaption>Ihr Audiogramm</figcaption>
+      <div id="ht-audiogram"></div>
+      <p class="ht-legend">
+        <span class="mk r">○</span> Rechtes Ohr <span class="mk l">✕</span> Linkes Ohr<br />
+        Jeder Punkt zeigt, wie leise Sie eine Tonhöhe gerade noch gehört haben. <strong>Je weiter oben, desto besser.</strong>
+      </p>
+    </figure>
+
     <div class="ht-quote">
       <Image src={portrait} alt="Guido Daugsch" width={112} height={112} class="ht-face" />
       <p><span id="ht-quote-text"></span><br /><small>– Guido Daugsch, Hörakustikmeister</small></p>
     </div>
     <a class="ht-main" href="/termin/?leistung=hoeranalyse">Termin für Höranalyse wählen</a>
-    <p class="ht-alt"><a href={site.phoneHref}>Lieber anrufen: {site.phone}</a> · <button type="button" class="ht-link" data-open-chat>Frage im Chat</button> · <button type="button" class="ht-link" id="ht-restart">Test neu starten</button></p>
-    <p class="ht-note">Wichtig: Der Online-Hörtest gibt eine erste Orientierung. Kopfhörer und Geräte sind nicht kalibriert – er ersetzt keine Höranalyse beim Hörakustiker und keine ärztliche Untersuchung. Es werden keine Daten gespeichert.</p>
+    <button type="button" class="ht-sec" id="ht-restart">↻ Test erneut starten</button>
+    <p class="ht-alt"><a href={site.phoneHref}>Lieber anrufen: {site.phone}</a> · <button type="button" class="ht-link" data-open-chat>Frage im Chat</button></p>
+    <p class="ht-note">Wichtig: Der Online-Hörtest gibt eine erste Orientierung. Kopfhörer und Geräte sind nicht kalibriert, die Werte im Audiogramm sind daher geschätzt – er ersetzt keine Höranalyse beim Hörakustiker und keine ärztliche Untersuchung. Es werden keine Daten gespeichert.</p>
   </section>
 </div>
 
@@ -172,6 +184,14 @@ import { site } from '../data/site';
   .ht-card :global(.c0) { color: var(--sage-2); } .ht-card :global(.meter.c0 i.on) { background: var(--sage-2); }
   .ht-card :global(.c1) { color: #E2B86B; } .ht-card :global(.meter.c1 i.on) { background: #E2B86B; }
   .ht-card :global(.c2) { color: #E39A7A; } .ht-card :global(.meter.c2 i.on) { background: #E39A7A; }
+
+  .ht-audio { margin: 0; background: var(--surface-2); border-radius: 14px; padding: 18px 14px 16px; text-align: left; }
+  .ht-audio figcaption { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-2); margin: 0 0 8px 4px; }
+  .ht-audio :global(svg) { display: block; width: 100%; height: auto; }
+  .ht-legend { font-size: 14px; color: var(--muted) !important; margin: 8px 4px 0 !important; }
+  .mk { font-weight: 700; margin: 0 2px 0 0; }
+  .mk.r { color: #E8806F; } .mk.l { color: #7DB3E3; margin-left: 12px; }
+
   .ht-quote { background: var(--green-dark); border-radius: 14px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; text-align: left; }
   .ht-quote :global(.ht-face) { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
   .ht-quote p { color: var(--text) !important; font-size: 17px; }
@@ -195,8 +215,8 @@ import { site } from '../data/site';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
   type Ear = 'left' | 'right';
-  const FREQS = [1000, 2000, 4000, 6000, 500];
-  const REF_GAIN = 0.2;                // Bezugslautstärke (0 dB)
+  const FREQS = [1000, 2000, 4000, 6000, 500];  // Reihenfolge wie in der Audiometrie: 1 kHz zuerst
+  const REF_GAIN = 0.2;                          // Bezugslautstärke (0 dB = vom Besucher eingestellt)
   const START_DB = -30, MIN_DB = -85, MAX_DB = 0;
   const STEP_NAMES: Record<string, string> = {
     intro: 'Schritt 1 von 4 · Vorbereitung',
@@ -206,7 +226,6 @@ import { site } from '../data/site';
     paused: 'Schritt 3 von 4 · Tontest',
     result: 'Schritt 4 von 4 · Ihr Ergebnis',
   };
-  let ctx: AudioContext | null = null;
 
   function show(step: string) {
     root.dataset.step = step;
@@ -215,42 +234,69 @@ import { site } from '../data/site';
   }
   const setEar = (ear: Ear | 'both' | '') => (root.dataset.ear = ear);
 
+  /* ---- Tonerzeugung ----
+     Feste Signalkette (links/rechts → Stereo → Ausgang), die dauerhaft läuft. So schaltet sich die
+     Audio-Ausgabe zwischen den Tönen nicht ab und wieder an (das erzeugt sonst ein Knacken).
+     Jeder Piepton wird weich (Kosinus-Rampe, 60 ms) ein- und ausgeblendet. */
+  let ctx: AudioContext | null = null;
+  let bus: Record<Ear, GainNode>;
+  const RAMP = 0.06;
+  const fadeIn = new Float32Array(64).map((_, i) => 0.5 - 0.5 * Math.cos((Math.PI * i) / 63));
+  const fadeOut = fadeIn.slice().reverse();
+
   function audio() {
-    if (!ctx) ctx = new AudioContext();
+    if (!ctx) {
+      ctx = new AudioContext();
+      const merger = ctx.createChannelMerger(2);
+      merger.connect(ctx.destination);
+      bus = { left: ctx.createGain(), right: ctx.createGain() };
+      bus.left.connect(merger, 0, 0);
+      bus.right.connect(merger, 0, 1);
+      const keepAlive = ctx.createConstantSource();   // gibt dauerhaft Stille aus
+      keepAlive.offset.value = 0;
+      keepAlive.connect(bus.left);
+      keepAlive.connect(bus.right);
+      keepAlive.start();
+    }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
 
+  let active: { osc: OscillatorNode; fade: GainNode }[] = [];
   /** Spielt kurze Pieptöne auf einem Ohr (oder beiden). Liefert die Dauer in ms. */
-  function beep(freq: number, db: number, side: Ear | 'both', count = 3, delay = 0.05): number {
+  function beep(freq: number, db: number, side: Ear | 'both', count = 3, delay = 0.08): number {
     const ac = audio();
-    const merger = ac.createChannelMerger(2);
-    merger.connect(ac.destination);
-    const gainValue = REF_GAIN * Math.pow(10, db / 20);
+    const amp = REF_GAIN * Math.pow(10, db / 20);
     const t0 = ac.currentTime + delay;
+    const ears: Ear[] = side === 'both' ? ['left', 'right'] : [side];
     for (let i = 0; i < count; i++) {
+      const s = t0 + i * 0.55;
       const osc = ac.createOscillator();
-      const g = ac.createGain();
       osc.type = 'sine';
       osc.frequency.value = freq;
-      const s = t0 + i * 0.55;
-      g.gain.setValueAtTime(0, s);
-      g.gain.linearRampToValueAtTime(gainValue, s + 0.04);
-      g.gain.setValueAtTime(gainValue, s + 0.32);
-      g.gain.linearRampToValueAtTime(0, s + 0.36);
-      osc.connect(g);
-      if (side !== 'right') g.connect(merger, 0, 0);
-      if (side !== 'left') g.connect(merger, 0, 1);
-      osc.start(s);
-      osc.stop(s + 0.4);
-      active.push(osc);
+      const env = ac.createGain();
+      env.gain.value = 0;
+      env.gain.setValueCurveAtTime(fadeIn.map((v) => v * amp), s, RAMP);
+      env.gain.setValueCurveAtTime(fadeOut.map((v) => v * amp), s + 0.36 - RAMP, RAMP);
+      const fade = ac.createGain();   // für sanftes Abbrechen
+      osc.connect(env).connect(fade);
+      ears.forEach((e) => fade.connect(bus[e]));
+      osc.start(s - 0.01);
+      osc.stop(s + 0.42);
+      active.push({ osc, fade });
+      osc.onended = () => { fade.disconnect(); active = active.filter((a) => a.osc !== osc); };
     }
     return (delay + count * 0.55) * 1000;
   }
-  let active: OscillatorNode[] = [];
+  /** Laufende Töne weich ausblenden (statt hart abschneiden → kein Knacken). */
   function silence() {
-    active.forEach((o) => { try { o.stop(); } catch {} });
-    active = [];
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    active.forEach(({ osc, fade }) => {
+      fade.gain.setValueAtTime(fade.gain.value, now);
+      fade.gain.linearRampToValueAtTime(0, now + 0.04);
+      try { osc.stop(now + 0.06); } catch {}
+    });
   }
 
   /* ---- 1. Vorbereitung ---- */
@@ -285,8 +331,10 @@ import { site } from '../data/site';
   );
 
   /* ---- 3. Tontest ----
-     Pro Darbietung: zufällige Wartezeit, dann 3 Pieptöne, danach kurzes Antwortfenster.
-     Tippt der Besucher in diesem Fenster → gehört (10 dB leiser), sonst → nicht gehört (5 dB lauter). */
+     Verfahren angelehnt an die Tonaudiometrie (Hughson-Westlake, vereinfacht):
+     Start bei −30 dB. Gehört → 10 dB leiser. Nicht gehört → 5 dB lauter.
+     Hörschwelle = leisester Pegel, der beim Lauterwerden wieder gehört wird.
+     Pro Darbietung: zufällige Wartezeit (0,9–2,6 s), dann 3 Pieptöne, danach 1,6 s Antwortzeit. */
   const order: { ear: Ear; freq: number }[] = [];
   (['right', 'left'] as Ear[]).forEach((ear) => FREQS.forEach((freq) => order.push({ ear, freq })));
   let idx = 0, level = START_DB, phase: 'down' | 'up' = 'down', lastHeard: number | null = null, tries = 0;
@@ -355,7 +403,7 @@ import { site } from '../data/site';
     } else {
       if (phase === 'down') phase = 'up';
       if (lastHeard !== null && level + 5 >= lastHeard) return finish(lastHeard);
-      if (level >= MAX_DB) return finish(MAX_DB + 5);
+      if (level >= MAX_DB) return finish(MAX_DB + 5);   // auch bei voller Lautstärke nicht gehört
       level = Math.min(MAX_DB, level + 5);
     }
     if (tries > 12) return finish(lastHeard ?? MAX_DB);
@@ -369,7 +417,6 @@ import { site } from '../data/site';
     if (order[idx].ear !== ear) {
       running = false;
       show('switch');
-      $('ht-stepname').textContent = STEP_NAMES.switch;
       return;
     }
     nextTone();
@@ -388,22 +435,41 @@ import { site } from '../data/site';
   });
   $('ht-resume').addEventListener('click', () => { show('test'); present(); });
 
-  /* ---- 4. Ergebnis ---- */
-  function category(t: number) {
-    if (t <= -55) return 0; // unauffällig
-    if (t <= -40) return 1; // leicht vermindert
-    return 2;               // deutlich vermindert
-  }
+  /* ---- 4. BEWERTUNG ----
+     Umrechnung in einen geschätzten Hörverlust (dB HL):
+     Die eingestellte Lautstärke („deutlich, aber angenehm“) entspricht bei Normalhörenden etwa 50 dB HL.
+     Zusätzlich werden die natürlichen Empfindlichkeitsunterschiede des Ohrs je Tonhöhe ausgeglichen
+     (tiefe und sehr hohe Töne braucht auch ein gesundes Ohr etwas lauter).
+     Einstufung nach WHO-Grenzen: bis 25 dB gut · 26–40 dB leicht vermindert · über 40 dB deutlich vermindert.
+     Maßgeblich ist der Mittelwert aus 0,5 / 1 / 2 / 4 kHz. Mindestens „leicht“, wenn eine Tonhöhe über 40 dB
+     oder zwei Tonhöhen über 25 dB liegen (z. B. typischer Hochtonabfall bei sonst gutem Mittelwert). */
+  const COMFORT_HL = 50;
+  const FREQ_CORR: Record<number, number> = { 500: -6, 1000: 0, 2000: -1, 4000: -2, 6000: -8 };
+  const LIMIT_GOOD = 25, LIMIT_MILD = 40, ASYM = 15, CHART_MAX = 70;
+  const NOT_HEARD = MAX_DB + 5;
+
+  const hl = (ear: Ear, f: number) => {
+    const t = results[ear][f];
+    return t >= NOT_HEARD ? CHART_MAX : Math.max(-10, Math.min(CHART_MAX, Math.round(t + COMFORT_HL + FREQ_CORR[f])));
+  };
+  const category = (v: number) => (v <= LIMIT_GOOD ? 0 : v <= LIMIT_MILD ? 1 : 2);
+
   function earSummary(ear: Ear) {
-    const vals = FREQS.map((f) => results[ear][f]);
-    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-    const cat = Math.max(...vals.map(category));
-    const score = Math.max(1, Math.min(5, Math.round(((MAX_DB + 5 - avg) / (MAX_DB + 5 - MIN_DB)) * 5)));
-    const high = Math.max(category(results[ear][4000]), category(results[ear][6000]));
-    const low = Math.max(category(results[ear][500]), category(results[ear][1000]));
-    let note = 'Auch leise Töne gut gehört.';
-    if (cat > 0) note = high > low ? 'Vor allem hohe Töne leiser gehört.' : low > high ? 'Vor allem tiefe Töne leiser gehört.' : 'Mehrere Töne erst lauter gehört.';
-    return { cat, score, note };
+    const pta = [500, 1000, 2000, 4000].reduce((a, f) => a + hl(ear, f), 0) / 4;
+    let cat = category(pta);
+    const weak = FREQS.filter((f) => hl(ear, f) > LIMIT_GOOD);
+    if (cat === 0 && (weak.length >= 2 || weak.some((f) => hl(ear, f) > LIMIT_MILD))) cat = 1;
+    const score = pta <= 10 ? 5 : pta <= LIMIT_GOOD ? 4 : pta <= LIMIT_MILD ? 3 : pta <= 55 ? 2 : 1;
+    let note = 'Alle Tonhöhen gut gehört.';
+    if (weak.length) {
+      const highOnly = weak.every((f) => f >= 4000);
+      const lowOnly = weak.every((f) => f <= 1000);
+      note = highOnly ? 'Hohe Töne mussten lauter sein, bis Sie sie gehört haben.'
+        : lowOnly ? 'Tiefe Töne mussten lauter sein, bis Sie sie gehört haben.'
+        : 'Mehrere Tonhöhen mussten lauter sein, bis Sie sie gehört haben.';
+      if (cat === 0) note = note.replace('mussten', 'mussten etwas');
+    }
+    return { cat, score, note, pta };
   }
   function card(ear: Ear) {
     const s = earSummary(ear);
@@ -412,19 +478,79 @@ import { site } from '../data/site';
     $(`ht-card-${ear}`).innerHTML = `<span class="k c${s.cat}">${ear === 'left' ? 'Linkes' : 'Rechtes'} Ohr</span><div class="meter c${s.cat}">${meter}</div><strong>${label}</strong><small>${s.note}</small>`;
     return s;
   }
+
+  /** Audiogramm als SVG: oben = gut, unten = schlechter; Farbzonen erklären die Bereiche. */
+  function audiogram() {
+    const W = 560, H = 330, x0 = 58, x1 = 438, y0 = 16, y1 = 276, X2 = 456;
+    const sorted = [...FREQS].sort((a, b) => a - b);
+    const fx = (f: number) => x0 + (Math.log2(f / 500) / Math.log2(6000 / 500)) * (x1 - x0);
+    const fy = (v: number) => y0 + ((v + 10) / (CHART_MAX + 10)) * (y1 - y0);
+    const zones = [
+      { from: -10, to: LIMIT_GOOD, fill: 'rgba(139,170,162,0.13)', color: '#8BAAA2', text: 'gut' },
+      { from: LIMIT_GOOD, to: LIMIT_MILD, fill: 'rgba(226,184,107,0.13)', color: '#E2B86B', text: 'leicht vermindert' },
+      { from: LIMIT_MILD, to: CHART_MAX, fill: 'rgba(227,154,122,0.13)', color: '#E39A7A', text: 'deutlich vermindert' },
+    ];
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Audiogramm: Hörschwelle je Tonhöhe für beide Ohren" font-family="Asap, sans-serif">`;
+    zones.forEach((z) => {
+      svg += `<rect x="${x0 - 22}" y="${fy(z.from)}" width="${X2 - x0 + 22}" height="${fy(z.to) - fy(z.from)}" fill="${z.fill}"/>`;
+      const lines = z.text.split(' ');
+      const mid = (fy(z.from) + fy(z.to)) / 2 - ((lines.length - 1) * 16) / 2 + 5;
+      svg += `<rect x="${X2 + 6}" y="${fy(z.from) + 3}" width="4" height="${fy(z.to) - fy(z.from) - 6}" rx="2" fill="${z.color}"/>`;
+      svg += `<text x="${X2 + 18}" y="${mid}" font-size="14" font-weight="600" fill="${z.color}">${lines.map((t, i) => `<tspan x="${X2 + 18}" dy="${i ? 16 : 0}">${t}</tspan>`).join('')}</text>`;
+    });
+    [0, 20, 40, 60].forEach((v) => {
+      svg += `<line x1="${x0 - 22}" x2="${X2}" y1="${fy(v)}" y2="${fy(v)}" stroke="rgba(183,198,194,0.14)"/>`;
+      svg += `<text x="${x0 - 28}" y="${fy(v) + 4}" text-anchor="end" font-size="11" fill="#7F918C">${v}</text>`;
+    });
+    sorted.forEach((f) => {
+      svg += `<line x1="${fx(f)}" x2="${fx(f)}" y1="${y0}" y2="${y1}" stroke="rgba(183,198,194,0.14)"/>`;
+      svg += `<text x="${fx(f)}" y="${y1 + 20}" text-anchor="middle" font-size="12" fill="#A9B8B3">${f >= 1000 ? f / 1000 + ' kHz' : f + ' Hz'}</text>`;
+    });
+    svg += `<text x="${(x0 + x1) / 2}" y="${y1 + 44}" text-anchor="middle" font-size="12" fill="#7F918C">tiefe Töne  ←  Tonhöhe  →  hohe Töne</text>`;
+    svg += `<text transform="translate(12 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle" font-size="11" fill="#7F918C">Hörverlust in dB (geschätzt)</text>`;
+
+    const ears: { ear: Ear; color: string; dash: string }[] = [
+      { ear: 'right', color: '#E8806F', dash: '' },
+      { ear: 'left', color: '#7DB3E3', dash: 'stroke-dasharray="6 5"' },
+    ];
+    ears.forEach(({ ear, color, dash }) => {
+      const pts = sorted.map((f) => [fx(f), fy(hl(ear, f))]);
+      svg += `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="2.5" ${dash}/>`;
+      pts.forEach(([x, y]) => {
+        svg += ear === 'right'
+          ? `<circle cx="${x}" cy="${y}" r="7" fill="#16231F" stroke="${color}" stroke-width="2.5"/>`
+          : `<path d="M${x - 6} ${y - 6} L${x + 6} ${y + 6} M${x + 6} ${y - 6} L${x - 6} ${y + 6}" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>`;
+      });
+    });
+    $('ht-audiogram').innerHTML = svg + '</svg>';
+  }
+
   function showResult() {
     running = false;
     setEar('');
     const l = card('left'), r = card('right');
+    audiogram();
     const worst = Math.max(l.cat, r.cat);
+    const asym = Math.abs(l.pta - r.pta) >= ASYM;
     $('ht-result-title').textContent = ['Ihr Gehör wirkt unauffällig.', 'Ihr Gehör ist möglicherweise leicht eingeschränkt.', 'Ihr Gehör ist möglicherweise eingeschränkt.'][worst];
+    const worseEar = l.pta > r.pta ? 'linkes' : 'rechtes';
     let quote: string;
-    if (worst === 0) quote = 'Sie haben auch sehr leise Töne gut gehört – schön! Wenn Ihnen im Alltag trotzdem etwas auffällt, messe ich gern genau nach. Die Höranalyse bei mir ist kostenlos.';
-    else if (l.cat !== r.cat) quote = `Ihr ${l.cat > r.cat ? 'linkes' : 'rechtes'} Ohr würde ich mir gern genauer anschauen. Die Höranalyse bei mir ist kostenlos.`;
+    if (worst === 0 && !asym) quote = 'Sie haben auch sehr leise Töne gut gehört – schön! Wenn Ihnen im Alltag trotzdem etwas auffällt, messe ich gern genau nach. Die Höranalyse bei mir ist kostenlos.';
+    else if (asym || l.cat !== r.cat) quote = `Ihr ${worseEar} Ohr würde ich mir gern genauer anschauen. Die Höranalyse bei mir ist kostenlos.`;
     else quote = 'Beide Ohren würde ich mir gern genauer anschauen. Das ist häufig und gut lösbar – die Höranalyse bei mir ist kostenlos.';
     $('ht-quote-text').textContent = `„${quote}“`;
     show('result');
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  $('ht-restart').addEventListener('click', () => { setEar(''); show('intro'); });
+  // Vorschau der Auswertung mit Beispielwerten: /hoertest/?demo
+  if (new URLSearchParams(location.search).has('demo')) {
+    results.right = { 500: -48, 1000: -45, 2000: -35, 4000: -15, 6000: -5 };
+    results.left = { 500: -55, 1000: -50, 2000: -50, 4000: -45, 6000: -35 };
+    showResult();
+  }
+  $('ht-restart').addEventListener('click', () => {
+    setEar('both');
+    show('volume');
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 </script>

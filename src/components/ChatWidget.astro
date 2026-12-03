@@ -188,7 +188,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
       if (open) { input?.focus(); onOpen(); }
       else onClose();
     };
-    document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', () => setOpen(panel.hidden)));
+    document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', () => setOpen(Boolean(panel.hidden))));
     root.querySelector('[data-close-chat]')?.addEventListener('click', () => setOpen(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
 

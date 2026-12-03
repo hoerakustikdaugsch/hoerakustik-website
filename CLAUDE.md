@@ -11,7 +11,7 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 | Adresse, Telefon, Öffnungszeiten, Navigation, Award | `src/data/site.ts` |
 | Termin-Leistungen (MeinTermin.online IDs) | `src/data/site.ts` → `bookingServices` |
 | Leistungsseiten (Texte, Bild, Siegel) | `src/data/services.ts` (jede Leistung = eigene Seite) |
-| Häufige Fragen | `src/data/faq.ts` (auch Wissensbasis für KI-Chat) |
+| Häufige Fragen (Menüpunkt „FAQ“) | `src/data/faq.ts` – Themen in `faqTopics` (auch Wissensbasis für KI-Chat) |
 | Startseite | `src/pages/index.astro` |
 | Farben, Schrift, Abstände | `src/styles/global.css` |
 | Design der Terminbuchung (iFrame) | `public/meintermin.css` |
@@ -27,14 +27,14 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 - Neue Bilder vorher auf max. 2400 px verkleinern.
 
 ## Ablauf einer Änderung
-1. Änderung machen → `npm run build` muss fehlerfrei laufen.
+1. Änderung machen → `npm run check` (Typprüfung) und `npm run build` müssen fehlerfrei laufen.
 2. Commit mit verständlicher deutscher Nachricht → push auf `main`.
 3. GitHub Actions baut und veröffentlicht automatisch auf GitHub Pages.
 
-## Später (nach den Texten)
-- Animationen: bewegte Welle unter Kopfbildern, sanfte Einblend-Effekte beim Scrollen, weitere „coole Visions“ (Guido-Wunsch, Texte haben Vorrang)
-- Bild am Drumset als Kopfbild für In-Ear-Monitoring (Foto fehlt noch im Ordner)
-- `otoplastiken-tablett.jpg` (IMG_1314) liegt bereit, noch keiner Seite zugeordnet
+## Später
+- Blog starten: `BLOG_ENABLED = true` in `src/lib/blog.ts` + Sitemap-Filter in `astro.config.mjs` entfernen; Themen in `docs/BLOG-THEMENPLAN.md`
+- Preis-Konfigurator für Eigenanteile (bis dahin keine Eigenanteil-Preise nennen)
+- Foto für die Gehörschutz-Seite (liefert Guido)
 
 ## Chat, Hörtest, Terminbuchung
 - Chat: `src/components/ChatWidget.astro` + `supabase/functions/website-chat/` + `supabase/migrations/` – Einrichtung: `docs/CHAT-EINRICHTUNG.md`
@@ -44,8 +44,6 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 - MeinTermin-Design: `public/meintermin.css`, im MeinTermin-Dashboard als „Url für ein eigenes CSS“ verlinkt (aktuell Vorschau-URL → beim Domain-Umzug auf www.hoerakustik-daugsch.de/meintermin.css ändern!). Altes CSS: `docs/meintermin-backup-2026-11-29.css`
 
 ## Offen vor Livegang
-- Datenschutzerklärung (Platzhalter), Impressum rechtlich prüfen
-- Texte Kosten & Krankenkasse, FAQ fachlich prüfen
-- Hörtest, KI-/Live-Chat (Supabase), Wissensartikel
-- MeinTermin-Dashboard: `meintermin.css` als eigenes CSS verlinken
-- GitHub-Repo, GitHub Pages, DNS bei IONOS
+- Datenschutzerklärung (Platzhalter – inkl. Chat/Supabase, Anthropic, MeinTermin, Hosting), Impressum rechtlich prüfen
+- Domain-Umzug: DNS bei IONOS, `BASE_PATH` in `.github/workflows/deploy.yml` auf "/", MeinTermin-CSS-URL auf echte Domain, Webflow kündigen
+- Supabase-Function `WISSENSBASIS_URL` auf echte Domain umstellen

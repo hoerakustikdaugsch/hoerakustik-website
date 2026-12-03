@@ -82,7 +82,7 @@ export const services: Service[] = [
     body: [
       { h: 'Reinigung & Kontrolle', p: 'Haben Sie Ihre Hörsysteme bei mir gekauft, sind Reinigung und Kontrolle für Sie kostenfrei – im Rahmen der Servicepauschale Ihrer Krankenkasse. Für Hörsysteme, die woanders gekauft wurden, berechne ich 16 € pro Hörsystem (inkl. MwSt.). Darin enthalten: professionelle Reinigung, bei Bedarf Filter- und Schlauchwechsel, eine akustische Kontrolle und Beratung.' },
       { h: 'Mit oder ohne Termin?', p: 'Eine schnelle Reinigung ist auch ohne Termin möglich – mit etwas Wartezeit. Da ich oft im Kundentermin bin, buchen Sie am besten online einen Termin oder rufen morgens kurz an. So kann ich mir Zeit für Sie nehmen.' },
-      { h: 'Reparatur', p: 'Kleinere Reparaturen erledige ich direkt selbst. Ist ein Bauteil defekt oder eine Reparatur vor Ort nicht möglich, schicke ich Ihr Hörsystem zum Hersteller ein. Haben Sie Ihre Hörsysteme bei mir gekauft, erhalten Sie für die Zeit der Reparatur ein Leihgerät.' },
+      { h: 'Reparatur', p: 'Kleinere Reparaturen erledige ich direkt selbst. Ist ein Bauteil defekt oder eine Reparatur vor Ort nicht möglich, schicke ich Ihr Hörsystem zum Hersteller ein. Was zu tun ist und welche Kosten entstehen, bespreche ich vorher mit Ihnen.' },
     ],
     image: 'labor-geraet', booking: 'service',
   },

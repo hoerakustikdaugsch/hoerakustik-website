@@ -39,7 +39,7 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 ## Chat, Hörtest, Terminbuchung
 - Chat: `src/components/ChatWidget.astro` + `supabase/functions/website-chat/` + `supabase/migrations/` – Einrichtung: `docs/CHAT-EINRICHTUNG.md`
 - KI-Wissen: `/wissensbasis.json` wird automatisch aus site.ts, services.ts, faq.ts und den Ratgeber-Artikeln erzeugt
-- Ratgeber-Artikel: `src/content/wissen/*.md` (neue Datei = neuer Artikel). Das „Stand“-Datum ergibt sich automatisch aus der letzten Git-Änderung der Datei (`src/lib/stand.ts`) – nicht von Hand pflegen.
+- Ratgeber/Blog: `src/content/wissen/*.md` (Anleitung `docs/BLOG.md`, Themen + Quellen `docs/BLOG-THEMENPLAN.md`). Das „Stand“-Datum ergibt sich automatisch aus der letzten Git-Änderung der Datei (`src/lib/stand.ts`) – nicht von Hand pflegen.
 - Hörtest: `src/components/HearingTest.astro` (läuft nur im Browser, speichert nichts)
 - MeinTermin-Design: `public/meintermin.css`, im MeinTermin-Dashboard als „Url für ein eigenes CSS“ verlinkt (aktuell Vorschau-URL → beim Domain-Umzug auf www.hoerakustik-daugsch.de/meintermin.css ändern!). Altes CSS: `docs/meintermin-backup-2026-11-29.css`
 

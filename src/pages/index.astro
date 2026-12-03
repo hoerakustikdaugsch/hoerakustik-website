@@ -120,7 +120,7 @@ const steps = [
         <a class="card" href="/hoeren/kostenlose-ausprobe/"><span class="label" style="margin:0">Ausprobe</span><strong class="card-t">Kostenlos testen</strong></a>
         <a class="card" href="/hoeren/service-reparatur/"><span class="label" style="margin:0">Service</span><strong class="card-t">Reparatur auch von Fremdgeräten</strong></a>
         <a class="card" href="/hoeren/hausbesuche/"><span class="label" style="margin:0">Hausbesuche</span><strong class="card-t">Ich komme zu Ihnen</strong></a>
-        <a class="card card-sage" href="/wissen/kosten-krankenkasse/"><span class="label" style="margin:0">Ratgeber</span><strong class="card-t">Was zahlt die Kasse?</strong></a>
+        <a class="card card-sage" href="/wissen/faq/#kosten"><span class="label" style="margin:0">FAQ</span><strong class="card-t">Was zahlt die Kasse?</strong></a>
       </div>
     </div>
   </section>
@@ -168,8 +168,8 @@ const steps = [
     </div>
   </section>
 
-  <!-- RATGEBER -->
-  <section class="section" style="padding-top: 0">
+  <!-- RATGEBER (nur wenn der Blog aktiv ist) -->
+  {latest.length > 0 && <section class="section" style="padding-top: 0">
     <div class="wrap">
       <div class="blog-head">
         <div>
@@ -191,12 +191,12 @@ const steps = [
         ))}
       </div>
     </div>
-  </section>
+  </section>}
 
   <!-- TERMIN -->
   <section class="section" style="padding-top: 0">
     <div class="wrap">
-      <span class="label">06 — Online buchen</span>
+      <span class="label">{latest.length > 0 ? '06' : '05'} — Online buchen</span>
       <h2 class="display h2">Ihr Termin bei mir.</h2>
       <p class="lead" style="margin: 16px 0 40px">Ein Klick auf Ihr Anliegen – und Sie sehen sofort alle freien Termine.</p>
       <BookingCards />

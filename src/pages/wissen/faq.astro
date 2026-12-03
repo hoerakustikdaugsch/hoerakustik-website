@@ -1,4 +1,5 @@
 ---
+/** Häufige Fragen – nach Themen gruppiert, mit Sprungmarken (z. B. /wissen/faq/#kosten). */
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -11,17 +12,20 @@ const schema = [{
 }];
 ---
 <Base
-  title="Häufige Fragen zu Hörgeräten, Kosten & Gehörschutz"
-  description="Antworten auf häufige Fragen rund um Hörverlust, Hörgeräte, Kosten und Krankenkasse, Service, Gehörschutz und Otoplastiken – von Ihrem Hörakustikmeister in Osthofen."
+  title="Häufige Fragen zu Hörgeräten, Kosten & Krankenkasse, Gehörschutz"
+  description="Antworten auf häufige Fragen rund um Hörverlust, Hörgeräte, Kosten und Krankenkasse, Zuzahlung, Service, Gehörschutz und Otoplastiken – von Ihrem Hörakustikmeister in Osthofen."
   schema={schema}
 >
-  <PageHero label="Wissen · Häufige Fragen" title="Gut zu wissen." lead="Die häufigsten Fragen aus meinem Alltag – kurz und verständlich beantwortet. Ihre Frage ist nicht dabei? Schreiben Sie mir im Chat." />
+  <PageHero label="Häufige Fragen" title="Gut zu wissen." lead="Die häufigsten Fragen aus meinem Alltag – kurz und verständlich beantwortet. Ihre Frage ist nicht dabei? Schreiben Sie mir im Chat oder rufen Sie an." />
   <section class="section" style="padding-top: 0">
     <div class="wrap faq">
+      <nav class="jump" aria-label="Themen">
+        {faqTopics.map((t) => <a href={`#${t.id}`}>{t.name}</a>)}
+      </nav>
       {faqTopics.map((t) => (
-        <div class="topic">
-          <h2 class="label">{t}</h2>
-          {faqs.filter((f) => f.topic === t).map((f) => (
+        <div class="topic" id={t.id}>
+          <h2 class="label">{t.name}</h2>
+          {faqs.filter((f) => f.topic === t.name).map((f) => (
             <details>
               <summary>{f.q}</summary>
               <p>{f.a}</p>
@@ -29,18 +33,23 @@ const schema = [{
           ))}
         </div>
       ))}
+      <p class="note muted">Alle Angaben ohne Gewähr. Ihre persönliche Situation klären wir gern im kostenlosen Kennenlern-Termin.</p>
     </div>
   </section>
   <CtaBand />
 </Base>
 
 <style>
-  .faq { max-width: 900px; }
-  .topic { margin-bottom: 48px; }
+  .faq > * { max-width: 900px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+  .jump a { font-size: 15px; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); text-decoration: none; transition: all 0.2s; }
+  .jump a:hover { border-color: var(--sage-2); color: var(--text); }
+  .topic { margin-bottom: 48px; scroll-margin-top: 110px; }
   details { border-bottom: 1px solid var(--line); }
   summary { cursor: pointer; padding: 20px 40px 20px 0; font-size: 20px; font-weight: 600; list-style: none; position: relative; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '+'; position: absolute; right: 4px; top: 16px; font-size: 26px; color: var(--sage-2); font-weight: 400; }
   details[open] summary::after { content: '–'; }
   details p { margin: 0 0 24px; color: var(--text-2); max-width: 720px; }
+  .note { font-size: 15px; }
 </style>

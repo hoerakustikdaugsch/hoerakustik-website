@@ -7,11 +7,15 @@ import { getCollection, type CollectionEntry } from 'astro:content';
  */
 export type Post = CollectionEntry<'wissen'>;
 
+/** Ratgeber/Blog sichtbar? false = vorerst ausgeblendet (Artikel bleiben erhalten, /wissen/ leitet zur FAQ). */
+export const BLOG_ENABLED = false;
+
 /** Feste Themen – Reihenfolge = Reihenfolge der Filter auf der Übersicht. */
 export const TOPICS = ['Hörwissen', 'Hörsysteme', 'Kosten', 'Pflege & Alltag', 'Gehörschutz', 'In-Ear-Monitoring', 'Aus der Manufaktur'] as const;
 
 /** Alle veröffentlichten Artikel, neueste zuerst. */
 export async function getPosts(): Promise<Post[]> {
+  if (!BLOG_ENABLED) return [];
   const all = await getCollection('wissen', (e) => !e.data.draft);
   return all.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
 }

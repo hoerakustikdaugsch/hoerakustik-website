@@ -117,14 +117,7 @@ export const nav: NavItem[] = [
   },
   { label: 'Über mich', href: '/ueber-mich/' },
   { label: 'Hörtest', href: '/hoertest/' },
-  {
-    label: 'Wissen', href: '/wissen/',
-    children: [
-      { label: 'Ratgeber', href: '/wissen/' },
-      { label: 'Kosten & Krankenkasse', href: '/wissen/kosten-krankenkasse/' },
-      { label: 'Häufige Fragen', href: '/wissen/faq/' },
-    ],
-  },
+  { label: 'FAQ', href: '/wissen/faq/' },
   { label: 'Kontakt', href: '/kontakt/' },
 ];
 

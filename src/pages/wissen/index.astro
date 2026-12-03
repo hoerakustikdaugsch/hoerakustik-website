@@ -5,7 +5,9 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { img, coverSizes, widthsFor } from '../../lib/images';
-import { getPosts, TOPICS, isNew, dateText } from '../../lib/blog';
+import { getPosts, TOPICS, isNew, dateText, BLOG_ENABLED } from '../../lib/blog';
+
+if (!BLOG_ENABLED) return Astro.redirect('/wissen/faq/');
 
 const posts = await getPosts();
 const [lead, ...rest] = posts;

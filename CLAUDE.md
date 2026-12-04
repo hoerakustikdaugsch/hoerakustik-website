@@ -44,6 +44,6 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 - MeinTermin-Design: `public/meintermin.css`, im MeinTermin-Dashboard als „Url für ein eigenes CSS“ verlinkt (aktuell Vorschau-URL → beim Domain-Umzug auf www.hoerakustik-daugsch.de/meintermin.css ändern!). Altes CSS: `docs/meintermin-backup-2026-11-29.css`
 
 ## Offen vor Livegang
-- Datenschutzerklärung (Platzhalter – inkl. Chat/Supabase, Anthropic, MeinTermin, Hosting), Impressum rechtlich prüfen
+- Datenschutzerklärung und Impressum (Entwürfe vom 03./04.12.2026) rechtlich prüfen lassen
 - Domain-Umzug: DNS bei IONOS, `BASE_PATH` in `.github/workflows/deploy.yml` auf "/", MeinTermin-CSS-URL auf echte Domain, Webflow kündigen
 - Supabase-Function `WISSENSBASIS_URL` auf echte Domain umstellen

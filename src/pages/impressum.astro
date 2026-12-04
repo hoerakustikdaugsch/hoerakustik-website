@@ -1,24 +1,48 @@
 ---
+/**
+ * IMPRESSUM
+ * Übernommen von der bisherigen Website (Stand 12/2026) und aktualisiert:
+ * TMG → DDG (Digitale-Dienste-Gesetz, seit 14.05.2024), Haftungstexte ohne veraltete TMG-Paragrafen,
+ * Hinweis zur Verbraucherstreitbeilegung (VSBG). Adresse/Kontakt kommen aus src/data/site.ts.
+ */
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-/* ⚠ Vor Livegang rechtlich prüfen lassen (u. a. Verweis auf § 5 DDG statt TMG, Rechtsform). */
 ---
 <Base title="Impressum" description="Impressum von Hörakustik Daugsch, Hörakustikmeister Guido Daugsch, Osthofen.">
   <section class="section" style="padding-top: 72px">
     <div class="wrap prose">
       <span class="label">Rechtliches</span>
       <h1 class="display h2">Impressum</h1>
+
       <h2>Angaben gemäß § 5 DDG</h2>
-      <p>{site.name}<br />Inhaber: {site.owner}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+      <p>{site.name}<br />Inhaber: {site.owner}<br />{site.address.street}<br />{site.address.zip} {site.address.city}<br />Deutschland</p>
+
       <h2>Kontakt</h2>
-      <p>Telefon: {site.phone}<br />E-Mail: {site.email}</p>
+      <p>Telefon: <a href={site.phoneHref}>{site.phone}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+
       <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
-      <p>Berufsbezeichnung: Hörakustikmeister (verliehen in Deutschland)<br />Zuständige Kammer: Handwerkskammer Rheinhessen, Dagobertstraße 2, 55116 Mainz<br />Berufsrechtliche Regelung: Handwerksordnung (HwO), einsehbar unter <a href="https://www.gesetze-im-internet.de/hwo/" target="_blank" rel="noopener">gesetze-im-internet.de</a></p>
+      <p>Berufsbezeichnung: Hörakustikmeister<br />Verliehen in: Deutschland</p>
+      <p>Zuständige Handwerkskammer:<br />Handwerkskammer Rheinhessen<br />Dagobertstraße 2<br />55116 Mainz</p>
+      <p>Berufsrechtliche Regelungen: Gesetz zur Ordnung des Handwerks (Handwerksordnung – HwO), abrufbar unter <a href="https://www.gesetze-im-internet.de/hwo/" target="_blank" rel="noopener">www.gesetze-im-internet.de/hwo</a></p>
+
       <h2>Umsatzsteuer-ID</h2>
-      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE458563317</p>
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>{site.owner}, Anschrift wie oben</p>
-      <!-- Haftungs-, Link- und Urheberrechtshinweise aus bestehender Website übernehmen (nach Prüfung) -->
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br />DE458563317</p>
+
+      <h2>Inhaltlich Verantwortlicher gemäß § 18 Abs. 2 MStV</h2>
+      <p>{site.owner}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+      <h2>Haftung für Inhalte</h2>
+      <p>Die Inhalte dieser Website erstelle ich mit größtmöglicher Sorgfalt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Ich bin jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Sobald mir eine Rechtsverletzung bekannt wird, entferne ich die betreffenden Inhalte umgehend.</p>
+      <p>Die Informationen auf dieser Website – auch der Online-Hörtest und die Antworten des digitalen Assistenten im Chat – dienen der allgemeinen Orientierung und ersetzen keine persönliche Beratung, Höranalyse oder ärztliche Untersuchung.</p>
+
+      <h2>Haftung für Links</h2>
+      <p>Meine Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte kann ich deshalb keine Gewähr übernehmen; verantwortlich ist stets der jeweilige Anbieter oder Betreiber der Seiten. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Werden mir Rechtsverletzungen bekannt, entferne ich die betreffenden Links umgehend.</p>
+
+      <h2>Urheberrecht</h2>
+      <p>Die von mir erstellten Inhalte und Werke auf diesen Seiten – insbesondere Texte, Fotos, Videos und Grafiken – unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung.</p>
     </div>
   </section>
 </Base>

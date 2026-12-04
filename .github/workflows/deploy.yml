@@ -16,9 +16,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Vorschau unter hoerakustikdaugsch.github.io/hoerakustik-website.
-  # Sobald die eigene Domain aktiv ist: Zeile auf BASE_PATH: "/" ändern.
-  BASE_PATH: /hoerakustik-website
+  # Live unter www.hoerakustik-daugsch.de (eigene Domain, siehe public/CNAME).
+  # Nur für eine Vorschau im Unterordner wieder auf /hoerakustik-website setzen.
+  BASE_PATH: /
 
 jobs:
   build:

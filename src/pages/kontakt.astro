@@ -44,9 +44,12 @@ const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
       </div>
       <div class="card">
         <span class="label" style="margin:0">Anrufen, schreiben, chatten</span>
-        <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp: {site.phone}</a></p>
         <p class="muted" style="font-size: 15px">Während der Öffnungszeiten antworte ich im Chat persönlich – danach hilft Ihnen mein digitaler Assistent weiter.</p>
-        <button type="button" class="btn btn-ghost" data-open-chat>Chat öffnen</button>
+        <div class="contact-btns">
+          <a class="btn btn-light" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp schreiben</a>
+          <button type="button" class="btn btn-ghost" data-open-chat>Chat öffnen</button>
+        </div>
       </div>
     </div>
   </section>
@@ -84,6 +87,7 @@ const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 </script>
 
 <style>
+  .contact-btns { display: flex; flex-wrap: wrap; gap: 10px; }
   .card p { margin: 0; color: var(--text-2); }
   .card .btn { align-self: flex-start; margin-top: 8px; }
   .hours { border-collapse: collapse; width: 100%; font-size: 16px; }

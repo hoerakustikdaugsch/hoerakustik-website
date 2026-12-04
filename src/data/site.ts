@@ -15,6 +15,8 @@ export const site = {
   founded: 2025,
   phone: '06242 5069744',
   phoneHref: 'tel:+4962425069744',
+  /** WhatsApp (Festnetznummer mit WhatsApp Business) – öffnet den Chat mit vorausgefülltem Gruß */
+  whatsappHref: 'https://wa.me/4962425069744?text=' + encodeURIComponent('Hallo Herr Daugsch, '),
   email: 'hallo@hoerakustik-daugsch.de',
   address: {
     street: 'Ludwig-Schwamb-Straße 19',

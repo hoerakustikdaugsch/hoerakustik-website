@@ -47,6 +47,8 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
         <div class="chat-foot">
           <button type="button" class="chat-link" id="chat-cb-open">Rückruf anfordern</button>
           <span>·</span>
+          <a class="chat-link" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+          <span>·</span>
           <a class="chat-link" href="/datenschutz/">Datenschutz</a>
         </div>
         <form class="chat-callback" id="chat-cb" hidden>

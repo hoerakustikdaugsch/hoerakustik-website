@@ -5,7 +5,7 @@
  * - Der Tag Manager (site.gtmId) wird ERST nach Einwilligung geladen (Statistik oder Marketing).
  * - Auswahl wird 12 Monate im Browser gespeichert (localStorage „hd-consent“).
  * - Footer-Link „Cookie-Einstellungen“ (data-consent-open) öffnet den Banner erneut.
- * - Ereignisse für den Tag Manager (dataLayer): klick_telefon, klick_email, klick_termin, klick_route,
+ * - Ereignisse für den Tag Manager (dataLayer): klick_telefon, klick_email, klick_whatsapp, klick_termin, klick_route,
  *   termin_leistung_gewaehlt, chat_geoeffnet, chat_nachricht, rueckruf_angefordert,
  *   hoertest_gestartet, hoertest_abgeschlossen. Sie werden gesammelt und nach Einwilligung übertragen.
  */
@@ -115,6 +115,7 @@ import { site } from '../data/site';
     const base = { link_ort: where(a), link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 80), seite: location.pathname };
     if (href.startsWith('tel:')) w.hdTrack('klick_telefon', base);
     else if (href.startsWith('mailto:')) w.hdTrack('klick_email', base);
+    else if (href.startsWith('https://wa.me/')) w.hdTrack('klick_whatsapp', base);
     else if (/google\.[a-z.]+\/maps/.test(href)) w.hdTrack('klick_route', base);
     else if (/\/termin\/?(\?|$)/.test(href)) w.hdTrack('klick_termin', { ...base, leistung: new URL(a.href).searchParams.get('leistung') || '' });
   }, { capture: true });

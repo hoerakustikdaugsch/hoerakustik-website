@@ -153,7 +153,7 @@ export const services: Service[] = [
     slug: 'in-ear-monitoring', world: 'manufaktur', title: 'In-Ear-Monitoring', kicker: 'Vom Drummer für Musiker',
     seoTitle: 'In-Ear-Monitore nach Maß – Manufaktur Osthofen',
     description: 'Custom In-Ear-Monitore mit Knowles-Treibern und Passstücke für deine In-Ears – maßgefertigt in der eigenen Manufaktur in Osthofen, Design nach Wunsch.',
-    lead: 'Ich sitze selbst hinterm Drumset – und weiß, wie wichtig ein In-Ear ist, das perfekt sitzt und klingt. Genau das fertige ich für dich: maßgeschneidert in meiner Manufaktur.',
+    lead: 'Ich sitze selbst hinterm Drumset – und weiß, wie wichtig ein gutes In-Ear-System ist. Genau das fertige ich für dich: maßgeschneidert in meiner Manufaktur.',
     points: ['Maßgefertigt nach deinem Ohrabdruck', 'Sicherer Sitz auch bei Bewegung', 'Leiserer Bühnenpegel = gesündere Ohren', 'Beratung von Musiker zu Musiker'],
     body: [
       { h: 'Komplette In-Ears oder Passstücke', p: 'Ich fertige beides: komplette In-Ear-Monitore aus meiner Manufaktur – und individuelle Passstücke für deine vorhandenen In-Ears.' },

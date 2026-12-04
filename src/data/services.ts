@@ -35,7 +35,7 @@ export const services: Service[] = [
   /* -------- Hören & Hörsysteme -------- */
   {
     slug: 'hoeranalyse', world: 'hoeren', title: 'Höranalyse', kicker: 'Der erste Schritt',
-    seoTitle: 'Kostenlose Höranalyse & Hörtest in Osthofen',
+    seoTitle: 'Kostenlose Höranalyse in Osthofen',
     description: 'Kostenlose Höranalyse beim Hörakustikmeister in Osthofen: Tonaudiometrie, Sprachtest und Hörleistung in Prozent – verständlich erklärt, ohne Verkaufsdruck.',
     lead: 'Bevor wir über Hörsysteme sprechen, schauen wir genau hin: Die Höranalyse zeigt, was Ihr Gehör leistet – verständlich erklärt, ohne Fachchinesisch.',
     points: ['Kostenlos und unverbindlich', 'Ausführliches Gespräch über Ihren Hör-Alltag', 'Ton- und Sprachtest im schallisolierten Raum', 'Ihre Hörleistung in Prozent – mit klarer Empfehlung, ohne Verkaufsdruck'],
@@ -48,8 +48,8 @@ export const services: Service[] = [
   },
   {
     slug: 'hoersysteme', world: 'hoeren', title: 'Hörsysteme', kicker: 'Neu- & Folgeversorgung',
-    seoTitle: 'Hörgeräte in Osthofen – Oticon, Signia, Starkey, Sonic & mehr',
-    description: 'Herstellerunabhängige Hörgeräte-Beratung in Osthofen mit Oticon, Sonic, Starkey, Signia und Audio Service. Präzise Anpassung mit Lautheitsmessung und Matrix-Test, auch Versorgungen ohne Zuzahlung.',
+    seoTitle: 'Hörgeräte in Osthofen – herstellerunabhängig beraten',
+    description: 'Herstellerunabhängige Hörgeräte-Beratung in Osthofen: Oticon, Signia, Starkey, Sonic u. a., messbar genau angepasst – auch Hörgeräte ohne Mehrkosten.',
     lead: 'Ob erstes Hörsystem oder Nachfolger: Ich nehme mir Zeit, höre zu und finde mit Ihnen die Lösung, die zu Ihrem Alltag passt.',
     points: ['Herstellerunabhängige Beratung', 'Moderne Technik: Bluetooth, Akku, App-Steuerung', 'Präzise Anpassung in mehreren Schritten', 'Individuelle Ohrstücke aus eigener Manufaktur'],
     body: [
@@ -62,8 +62,8 @@ export const services: Service[] = [
   },
   {
     slug: 'kostenlose-ausprobe', world: 'hoeren', title: 'Kostenlose Ausprobe', kicker: 'Kostenlos & unverbindlich',
-    seoTitle: 'Hörgeräte kostenlos ausprobieren in Osthofen',
-    description: 'Hörgeräte kostenlos und unverbindlich testen: 4–6 Wochen im eigenen Alltag, wöchentliche Feinanpassung, Vergleich verschiedener Hörsysteme – auch ohne Zuzahlung. Hörakustik Daugsch, Osthofen.',
+    seoTitle: 'Hörgeräte kostenlos ausprobieren – Osthofen',
+    description: 'Hörgeräte 4–6 Wochen kostenlos im eigenen Alltag testen – mit wöchentlicher Feinanpassung und Vergleich verschiedener Hörsysteme. Hörakustik Daugsch, Osthofen.',
     lead: 'Wie gut ein Hörsystem ist, zeigt sich nicht im Geschäft, sondern in Ihrem Alltag: beim Familienessen, im Gespräch, beim Fernsehen. Genau dort testen Sie es – kostenlos.',
     points: ['Ausprobe zu Hause und im Alltag', 'Wöchentliche Feinanpassung während der Testphase', 'Vergleich verschiedener Hörsysteme – auch ohne Zuzahlung', 'Entscheidung ohne Druck'],
     body: [
@@ -75,8 +75,8 @@ export const services: Service[] = [
   },
   {
     slug: 'service-reparatur', world: 'hoeren', title: 'Service & Reparatur', kicker: 'Auch wenn Sie nicht bei mir gekauft haben',
-    seoTitle: 'Hörgeräte-Service & Reparatur in Osthofen – auch Fremdgeräte',
-    description: 'Hörgeräte-Reinigung, Kontrolle und Reparatur in Osthofen – auch für Fremdgeräte: professionelle Reinigung inkl. Filter- und Schlauchwechsel für 16 € pro Hörsystem (inkl. MwSt.).',
+    seoTitle: 'Hörgeräte-Reparatur & Service in Osthofen',
+    description: 'Hörgeräte-Reinigung, Kontrolle und Reparatur in Osthofen – auch für woanders gekaufte Geräte. Profi-Reinigung inkl. Filterwechsel für 16 € pro Hörsystem.',
     lead: 'Ihr Hörgerät pfeift, klingt dumpf oder geht nicht mehr richtig? Kommen Sie vorbei – ich helfe auch bei Hörsystemen, die nicht bei mir gekauft wurden.',
     points: ['Regelmäßige Kontrolle und Reinigung', 'Prüfung und Reparatur – auch von Fremdgeräten', 'Zweitmeinung bei unzufriedener Versorgung', 'Pflegeprodukte, Batterien und Zubehör vor Ort'],
     body: [
@@ -88,8 +88,8 @@ export const services: Service[] = [
   },
   {
     slug: 'hausbesuche', world: 'hoeren', title: 'Hausbesuche', kicker: 'Mobiler Service',
-    seoTitle: 'Hörakustiker Hausbesuch – Osthofen, Worms, Westhofen & Umgebung',
-    description: 'Hörakustik-Hausbesuche in Osthofen, Worms, Mettenheim, Gimbsheim, Guntersblum, Bechtheim und Westhofen: Höranalyse, Anpassung und Service zu Hause oder in der Pflegeeinrichtung.',
+    seoTitle: 'Hörakustiker-Hausbesuch in Osthofen, Worms & Umgebung',
+    description: 'Hausbesuche vom Hörakustikmeister in Osthofen, Worms, Westhofen, Bechtheim & Umgebung: Höranalyse, Anpassung und Service zu Hause oder im Pflegeheim.',
     lead: 'Mein Koffer ist immer gepackt: Höranalyse, Anpassung und Service mache ich auch bei Ihnen zu Hause – in Ruhe und in vertrauter Umgebung.',
     points: ['Besuch zu Hause oder in der Pflegeeinrichtung', 'Höranalyse, Anpassung und Service vor Ort', 'Angehörige sind herzlich willkommen', 'Termin einfach telefonisch vereinbaren'],
     body: [
@@ -102,8 +102,8 @@ export const services: Service[] = [
   },
   {
     slug: 'finanzierung-versicherung', world: 'hoeren', title: 'Finanzierung & Versicherung', kicker: 'Flexibel & transparent',
-    seoTitle: 'Hörgeräte finanzieren & versichern – Osthofen',
-    description: 'Hörgeräte bequem in Raten finanzieren, klassisch versichern und direkt mit der Krankenkasse abrechnen – transparent und ohne Papierkram bei Hörakustik Daugsch in Osthofen.',
+    seoTitle: 'Hörgeräte finanzieren & versichern in Osthofen',
+    description: 'Hörgeräte in Raten finanzieren, klassisch versichern und direkt mit der Krankenkasse abrechnen – transparent und ohne Papierkram. Hörakustik Daugsch, Osthofen.',
     lead: 'Ein hochwertiges Hörsystem ist eine Investition in Lebensqualität. Damit sie bezahlbar bleibt und gut geschützt ist, biete ich Ihnen Finanzierung und Versicherung aus einer Hand – transparent und ohne Papierkram.',
     points: ['Bequeme Ratenzahlung', 'Klassische Hörgeräteversicherung', 'Transparente Kostenübersicht', 'Abrechnung direkt mit Ihrer Krankenkasse'],
     body: [
@@ -116,8 +116,8 @@ export const services: Service[] = [
   },
   {
     slug: 'rundum-schutz', world: 'hoeren', title: '6 Jahre Rundum-Schutz', kicker: 'Sicher hören, ohne Überraschungen',
-    seoTitle: 'Hörgeräte absichern: 6 Jahre Rundum-Schutz für 250 €',
-    description: '6 Jahre Rundum-Schutz für Ihr Hörsystem: alle Reparaturen inklusive, 40 % Verlustbonus und optionaler Passstück-Schutz – 250 € pro Hörsystem bei Hörakustik Daugsch in Osthofen.',
+    seoTitle: '6 Jahre Rundum-Schutz für Hörgeräte – 250 €',
+    description: '6 Jahre Rundum-Schutz für Ihr Hörsystem: alle Reparaturen inklusive, 40 % Verlustbonus, optional Passstück-Schutz – 250 € pro Hörsystem. Osthofen.',
     lead: 'Reparaturen kommen immer dann, wenn man sie nicht braucht. Mit dem 6 Jahre Rundum-Schutz sind Sie sechs Jahre lang abgesichert – zu einem festen Preis, ohne Kleingedrucktes.',
     points: ['Alle Reparaturen für 6 Jahre inklusive', '40 % Verlustbonus', 'Optional: Passstück-Schutz', 'Abschluss beim Kauf oder bis 4 Wochen danach'],
     body: [
@@ -138,7 +138,7 @@ export const services: Service[] = [
   /* -------- Manufaktur & Gehörschutz -------- */
   {
     slug: 'otoplastiken', world: 'manufaktur', title: 'Otoplastiken für Hörsysteme', kicker: 'Eigene Fertigung',
-    seoTitle: 'Otoplastiken aus eigener Manufaktur – Osthofen',
+    seoTitle: 'Otoplastiken aus eigener Manufaktur in Osthofen',
     description: 'Individuelle Otoplastiken für Hörsysteme, gefertigt in der eigenen Manufaktur von Hörakustik Daugsch in Osthofen – für perfekten Sitz und besten Klang.',
     lead: 'Ein Hörsystem ist nur so gut wie sein Sitz im Ohr. Deshalb fertige ich Otoplastiken in meiner eigenen Manufaktur – vom Abdruck bis zum fertigen Ohrstück.',
     points: ['Präziser Ohrabdruck', 'Digitale Modellation und 3D-Druck im eigenen Labor', 'Von Hand ausgearbeitet und angepasst', 'Schnelle Anpassung, kurze Wege'],
@@ -151,8 +151,8 @@ export const services: Service[] = [
   },
   {
     slug: 'in-ear-monitoring', world: 'manufaktur', title: 'In-Ear-Monitoring', kicker: 'Vom Drummer für Musiker',
-    seoTitle: 'Custom In-Ear-Monitore nach Maß – Manufaktur in Osthofen',
-    description: 'Maßgefertigte In-Ear-Monitore mit Knowles Balanced-Armature-Treibern und individuelle Passstücke für deine In-Ears – aus der eigenen Manufaktur in Osthofen. Farben und Designs nach Wunsch.',
+    seoTitle: 'In-Ear-Monitore nach Maß – Manufaktur Osthofen',
+    description: 'Custom In-Ear-Monitore mit Knowles-Treibern und Passstücke für deine In-Ears – maßgefertigt in der eigenen Manufaktur in Osthofen, Design nach Wunsch.',
     lead: 'Ich stehe selbst hinterm Drumset – und weiß, wie wichtig ein In-Ear ist, das perfekt sitzt und klingt. Genau das fertige ich für dich: maßgeschneidert in meiner Manufaktur.',
     points: ['Maßgefertigt nach deinem Ohrabdruck', 'Sicherer Sitz auch bei Bewegung', 'Leiserer Bühnenpegel = gesündere Ohren', 'Beratung von Musiker zu Musiker'],
     body: [
@@ -166,7 +166,7 @@ export const services: Service[] = [
   {
     slug: 'schlafschutz', world: 'manufaktur', title: 'Schlafschutz', kicker: 'Maßgefertigt für deine Nacht',
     seoTitle: 'Schlafschutz nach Maß aus Silikon – Osthofen',
-    description: 'Maßgefertigter Schlafschutz aus weichem Silikon – bequem auch für Seitenschläfer, wiederverwendbar, gefertigt in Osthofen. 120 € pro Paar inkl. Abdruck und MwSt.',
+    description: 'Schlafschutz nach Maß aus weichem Silikon – bequem auch für Seitenschläfer, gefertigt in Osthofen. 120 € pro Paar inkl. Abdruck und MwSt.',
     lead: 'Schaumstöpsel, die drücken oder rausfallen? Muss nicht sein. Dein Schlafschutz aus meiner Manufaktur ist weich, passgenau und so bequem, dass du ihn kaum spürst.',
     points: ['Angenehm weich und passgenau für dein Ohr', 'Bequem auch für Seitenschläfer', 'Wiederverwendbar statt Wegwerf-Stöpsel', 'Gefertigt in Osthofen'],
     body: [
@@ -178,8 +178,8 @@ export const services: Service[] = [
   },
   {
     slug: 'gehoerschutz', world: 'manufaktur', title: 'Gehörschutz', kicker: 'Für jeden Einsatz',
-    seoTitle: 'Individueller Gehörschutz in Osthofen – Musik, Arbeit, Motorrad',
-    description: 'Individueller Gehörschutz in Osthofen: Musiker-Gehörschutz mit linearen Filtern, zertifizierter Arbeitsschutz von Hörluchs, Motorrad- und Schwimmschutz – maßgefertigt für deinen Einsatz.',
+    seoTitle: 'Gehörschutz nach Maß in Osthofen – Musik & Arbeit',
+    description: 'Gehörschutz nach Maß in Osthofen: für Musik mit linearen Filtern, zertifizierter Arbeitsschutz von Hörluchs, dazu Motorrad- und Schwimmschutz.',
     lead: 'Dein Gehör hast du nur einmal. Ob Festival, Baustelle oder Motorrad – ich finde mit dir den Gehörschutz, der zu deinem Alltag passt. Abdruck, Beratung und Anpassung bekommst du bei mir.',
     points: ['Musiker- und Festival-Gehörschutz mit klarem Klang', 'Gehörschutz für Arbeit und Handwerk', 'Schwimm- und Motorrad-Gehörschutz', 'Ohrabdruck, Beratung und Anpassung im Haus'],
     body: [

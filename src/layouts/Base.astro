@@ -5,6 +5,9 @@ import '@fontsource/asap/600.css';
 import '@fontsource/asap/700.css';
 import '@fontsource/asap/400-italic.css';
 import '../styles/global.css';
+// Hauptschriften vorab laden → Text erscheint schneller in der richtigen Schrift
+import asap400 from '@fontsource/asap/files/asap-latin-400-normal.woff2?url';
+import asap700 from '@fontsource/asap/files/asap-latin-700-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -24,7 +27,9 @@ interface Props {
 }
 const { title, description, image = defaultOg, overlayHeader = false, noindex = false, schema = [] } = Astro.props;
 
-const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+// Markenname nur anhängen, wenn der Titel dann noch in die Google-Anzeige passt (ca. 60 Zeichen).
+const withBrand = `${title} | ${site.name}`;
+const fullTitle = title.includes(site.name) || withBrand.length > 60 ? title : withBrand;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = await getImage({ src: image, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 const ogUrl = new URL(og.src, site.url).href;
@@ -55,7 +60,13 @@ const business = {
     '@type': 'OpeningHoursSpecification', dayOfWeek: dayNames[h.day], opens: h.open, closes: h.close,
   })),
   sameAs: [site.social.instagram, site.social.facebook],
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lon },
+  hasMap: site.mapsUrl,
+  areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
+  knowsAbout: ['Hörgeräte', 'Hörsysteme', 'Höranalyse', 'Otoplastiken', 'Gehörschutz', 'In-Ear-Monitoring', 'Schlafschutz', 'Tinnitus'],
+  currenciesAccepted: 'EUR',
 };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, inLanguage: 'de-DE', publisher: { '@id': `${site.url}/#business` } };
 ---
 <!doctype html>
 <html lang="de">
@@ -80,7 +91,10 @@ const business = {
   <meta name="twitter:card" content="summary_large_image" />
 
   <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  <script type="application/ld+json" set:html={JSON.stringify(website)} />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <link rel="preload" href={asap400} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={asap700} as="font" type="font/woff2" crossorigin />
   <slot name="head" />
 </head>
 <body>

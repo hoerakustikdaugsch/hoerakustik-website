@@ -23,6 +23,9 @@ export const site = {
     region: 'Rheinland-Pfalz',
     country: 'DE',
   },
+  /** Koordinaten (OpenStreetMap) und Einzugsgebiet – für Google (strukturierte Daten) */
+  geo: { lat: 49.7055091, lon: 8.3214644 },
+  areaServed: ['Osthofen', 'Worms', 'Mettenheim', 'Gimbsheim', 'Guntersblum', 'Bechtheim', 'Westhofen'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=H%C3%B6rakustik+Daugsch+Ludwig-Schwamb-Stra%C3%9Fe+19+67574+Osthofen',
   social: {
     instagram: 'https://www.instagram.com/hoerakustik.daugsch/',

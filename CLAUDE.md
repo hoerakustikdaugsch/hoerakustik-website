@@ -43,7 +43,15 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 - Hörtest: `src/components/HearingTest.astro` (läuft nur im Browser, speichert nichts)
 - MeinTermin-Design: `public/meintermin.css`, im MeinTermin-Dashboard als „Url für ein eigenes CSS“ verlinkt (aktuell Vorschau-URL → beim Domain-Umzug auf www.hoerakustik-daugsch.de/meintermin.css ändern!). Altes CSS: `docs/meintermin-backup-2026-11-29.css`
 
-## Offen vor Livegang
-- Datenschutzerklärung und Impressum (Entwürfe vom 03./04.12.2026) rechtlich prüfen lassen
-- Domain-Umzug: DNS bei IONOS, `BASE_PATH` in `.github/workflows/deploy.yml` auf "/", MeinTermin-CSS-URL auf echte Domain, Webflow kündigen
-- Supabase-Function `WISSENSBASIS_URL` auf echte Domain umstellen
+## Live seit 04.12.2026
+- www.hoerakustik-daugsch.de über GitHub Pages (public/CNAME, BASE_PATH "/"), DNS bei IONOS: www → CNAME hoerakustikdaugsch.github.io, @ → A 185.199.108.153. E-Mail-Einträge (MX/SPF/DKIM) unverändert.
+- Tracking: Cookie-Banner + Consent Mode v2 in src/components/Consent.astro, Tag Manager GTM-M4GVQDMQ (site.gtmId) lädt erst nach Einwilligung.
+
+## Noch offen
+- Weitere A-Records @ → 185.199.109.153 / 185.199.110.153 / 185.199.111.153 (Ausfallsicherheit)
+- Tag Manager: Auslöser/Conversions für die dataLayer-Ereignisse anlegen (Liste in Consent.astro)
+- MeinTermin-Dashboard: CSS-URL auf https://www.hoerakustik-daugsch.de/meintermin.css (alte URL leitet weiter)
+- Supabase-Secret WISSENSBASIS_URL auf https://www.hoerakustik-daugsch.de/wissensbasis.json (alte URL leitet weiter)
+- Google Search Console: Sitemap einreichen; Google-Unternehmensprofil: Website-Link prüfen
+- Webflow kündigen, sobald alles läuft; TXT _webflow bei IONOS löschen
+- Datenschutzerklärung und Impressum rechtlich prüfen lassen

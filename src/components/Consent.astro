@@ -1,0 +1,147 @@
+---
+/**
+ * COOKIE-BANNER + GOOGLE TAG MANAGER + KLICK-TRACKING
+ * - Google Consent Mode v2: alles ist standardmäßig abgelehnt.
+ * - Der Tag Manager (site.gtmId) wird ERST nach Einwilligung geladen (Statistik oder Marketing).
+ * - Auswahl wird 12 Monate im Browser gespeichert (localStorage „hd-consent“).
+ * - Footer-Link „Cookie-Einstellungen“ (data-consent-open) öffnet den Banner erneut.
+ * - Ereignisse für den Tag Manager (dataLayer): klick_telefon, klick_email, klick_termin, klick_route,
+ *   termin_leistung_gewaehlt, chat_geoeffnet, chat_nachricht, rueckruf_angefordert,
+ *   hoertest_gestartet, hoertest_abgeschlossen. Sie werden gesammelt und nach Einwilligung übertragen.
+ */
+import { site } from '../data/site';
+---
+<script is:inline define:vars={{ gtmId: site.gtmId }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500,
+  });
+  gtag('set', 'ads_data_redaction', true);
+  window.hdTrack = function (event, params) { window.dataLayer.push(Object.assign({ event: event }, params || {})); };
+
+  var MAX_AGE = 365 * 24 * 3600 * 1000;
+  window.hdConsent = {
+    read: function () {
+      try {
+        var c = JSON.parse(localStorage.getItem('hd-consent') || 'null');
+        return c && Date.now() - c.ts < MAX_AGE ? c : null;
+      } catch (e) { return null; }
+    },
+    apply: function (c) {
+      gtag('consent', 'update', {
+        analytics_storage: c.statistik ? 'granted' : 'denied',
+        ad_storage: c.marketing ? 'granted' : 'denied',
+        ad_user_data: c.marketing ? 'granted' : 'denied',
+        ad_personalization: c.marketing ? 'granted' : 'denied',
+      });
+      if ((c.statistik || c.marketing) && gtmId && !window.__gtmLoaded) {
+        window.__gtmLoaded = true;
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+        document.head.appendChild(s);
+      }
+    },
+    save: function (statistik, marketing) {
+      var c = { statistik: !!statistik, marketing: !!marketing, ts: Date.now() };
+      try { localStorage.setItem('hd-consent', JSON.stringify(c)); } catch (e) {}
+      window.hdConsent.apply(c);
+      window.hdTrack('consent_gespeichert', { consent_statistik: c.statistik, consent_marketing: c.marketing });
+      return c;
+    },
+  };
+  var stored = window.hdConsent.read();
+  if (stored) window.hdConsent.apply(stored);
+</script>
+
+<div class="consent" id="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+  <p class="consent-title" id="consent-title">Ihre Privatsphäre</p>
+  <p id="consent-text">Ich nutze Cookies und den Google Tag Manager, um zu verstehen, wie meine Website genutzt wird, und um meine Google-Anzeigen zu messen. Das passiert nur mit Ihrer Einwilligung, die Sie jederzeit unter „Cookie-Einstellungen“ ändern können. Mehr in der <a href="/datenschutz/#tracking">Datenschutzerklärung</a>.</p>
+  <div class="consent-opts" id="consent-opts" hidden>
+    <label><input type="checkbox" checked disabled /> <span><strong>Notwendig</strong> – Grundfunktionen wie Chat und diese Auswahl</span></label>
+    <label><input type="checkbox" id="consent-statistik" /> <span><strong>Statistik</strong> – anonyme Nutzungsauswertung</span></label>
+    <label><input type="checkbox" id="consent-marketing" /> <span><strong>Marketing</strong> – Erfolgsmessung meiner Google-Anzeigen</span></label>
+  </div>
+  <div class="consent-btns">
+    <button type="button" class="c-btn c-primary" data-c="all">Alle akzeptieren</button>
+    <button type="button" class="c-btn c-primary" data-c="none">Nur notwendige</button>
+    <button type="button" class="c-btn c-link" data-c="settings" id="consent-settings">Einstellungen</button>
+    <button type="button" class="c-btn" data-c="save" id="consent-save" hidden>Auswahl speichern</button>
+  </div>
+</div>
+
+<script>
+  type ConsentApi = { read: () => { statistik: boolean; marketing: boolean } | null; save: (s: boolean, m: boolean) => void };
+  const w = window as unknown as { hdConsent: ConsentApi; hdTrack: (e: string, p?: Record<string, unknown>) => void };
+  const box = document.getElementById('consent')!;
+  const opts = document.getElementById('consent-opts')!;
+  const stat = document.getElementById('consent-statistik') as HTMLInputElement;
+  const mark = document.getElementById('consent-marketing') as HTMLInputElement;
+  const saveBtn = document.getElementById('consent-save')!;
+  const setBtn = document.getElementById('consent-settings')!;
+
+  const open = (withSettings = false) => {
+    const c = w.hdConsent.read();
+    stat.checked = !!c?.statistik;
+    mark.checked = !!c?.marketing;
+    opts.hidden = !withSettings;
+    saveBtn.hidden = !withSettings;
+    setBtn.hidden = withSettings;
+    box.hidden = false;
+  };
+  const close = () => { box.hidden = true; };
+  if (!w.hdConsent.read()) open();
+
+  box.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-c]');
+    if (!b) return;
+    const a = b.dataset.c;
+    if (a === 'all') { w.hdConsent.save(true, true); close(); }
+    else if (a === 'none') { w.hdConsent.save(false, false); close(); }
+    else if (a === 'settings') open(true);
+    else if (a === 'save') { w.hdConsent.save(stat.checked, mark.checked); close(); }
+  });
+  document.querySelectorAll('[data-consent-open]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); open(true); }));
+
+  /* ---- Klick-Tracking ---- */
+  const where = (el: Element) => (el.closest('header') ? 'kopfzeile' : el.closest('footer') ? 'fusszeile' : el.closest('.rail, aside, [role="complementary"], [aria-label="Schnellkontakt"]') ? 'seitenleiste' : el.closest('.chat') ? 'chat' : 'inhalt');
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const base = { link_ort: where(a), link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 80), seite: location.pathname };
+    if (href.startsWith('tel:')) w.hdTrack('klick_telefon', base);
+    else if (href.startsWith('mailto:')) w.hdTrack('klick_email', base);
+    else if (/google\.[a-z.]+\/maps/.test(href)) w.hdTrack('klick_route', base);
+    else if (/\/termin\/?(\?|$)/.test(href)) w.hdTrack('klick_termin', { ...base, leistung: new URL(a.href).searchParams.get('leistung') || '' });
+  }, { capture: true });
+
+  // Terminbuchung geöffnet (Kalender einer Leistung angezeigt)
+  if (/\/termin\/?$/.test(location.pathname)) {
+    const l = new URLSearchParams(location.search).get('leistung');
+    if (l) w.hdTrack('termin_leistung_gewaehlt', { leistung: l });
+  }
+</script>
+
+<style>
+  .consent { position: fixed; z-index: 1000; left: 16px; bottom: 16px; width: min(520px, calc(100vw - 32px)); background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .consent[hidden] { display: none; }
+  .consent-title { margin: 0; font-weight: 700; font-size: 18px; }
+  .consent p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+  .consent a { color: var(--sage-1); }
+  .consent-opts { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  .consent-opts[hidden] { display: none; }
+  .consent-opts label { display: flex; gap: 10px; align-items: flex-start; color: var(--text-2); cursor: pointer; }
+  .consent-opts input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sage-2); flex: none; }
+  .consent-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c-btn { font: inherit; font-size: 15px; font-weight: 700; padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(238, 242, 240, 0.4); background: transparent; color: var(--text); cursor: pointer; flex: 1 1 auto; }
+  .c-btn[hidden] { display: none; }
+  .c-btn:hover { border-color: var(--text); }
+  .c-primary { background: var(--text); color: var(--ink); border-color: var(--text); }
+  .c-primary:hover { background: #fff; }
+  .c-link { flex: 0 0 auto; border: 0; text-decoration: underline; font-weight: 600; color: var(--sage-1); padding: 11px 6px; }
+  .c-btn:focus-visible { outline: 3px solid var(--sage-2); outline-offset: 2px; }
+</style>

@@ -31,6 +31,8 @@ export const site = {
     instagram: 'https://www.instagram.com/hoerakustik.daugsch/',
     facebook: 'https://www.facebook.com/hoerakustikdaugsch/',
   },
+  /** Google Tag Manager – wird erst nach Einwilligung im Cookie-Banner geladen (src/components/Consent.astro) */
+  gtmId: 'GTM-M4GVQDMQ',
   award: 'Deutscher Hörakustik Award 2026 – Gewinner Kategorie Newcomer',
   awardShort: 'Hörakustik Award 2026 · Newcomer',
 };

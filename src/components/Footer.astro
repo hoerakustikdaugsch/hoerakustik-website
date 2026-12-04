@@ -33,11 +33,14 @@ const year = new Date().getFullYear();
     <nav aria-label="Rechtliches" class="foot-nav">
       <span>© {year} {site.name}</span>
       {legalNav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <button type="button" class="foot-consent" data-consent-open>Cookie-Einstellungen</button>
     </nav>
   </div>
 </footer>
 
 <style>
+  .foot-consent { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; }
+  .foot-consent:hover { color: var(--text); }
   .site-footer { position: relative; background: var(--surface); padding: 72px 0 40px; margin-top: 80px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 40px; }
   .col p { margin: 0 0 12px; color: var(--text-2); font-size: 16px; line-height: 1.8; }

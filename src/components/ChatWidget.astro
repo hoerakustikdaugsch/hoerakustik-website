@@ -184,10 +184,12 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
     // ---- Öffnen / Schließen ----
     let onOpen = () => {};
     let onClose = () => {};
+    // Ereignis für den Tag Manager (siehe Consent.astro) – ohne Nachrichteninhalte
+    const track = (event: string, params: Record<string, unknown> = {}) => (window as unknown as { hdTrack?: (e: string, p: Record<string, unknown>) => void }).hdTrack?.(event, params);
     const setOpen = (open: boolean) => {
       panel.hidden = !open;
       launcher.setAttribute('aria-expanded', String(open));
-      if (open) { input?.focus(); onOpen(); }
+      if (open) { input?.focus(); onOpen(); track('chat_geoeffnet', { seite: location.pathname }); }
       else onClose();
     };
     document.querySelectorAll('[data-open-chat]').forEach((b) => b.addEventListener('click', () => setOpen(Boolean(panel.hidden))));
@@ -325,6 +327,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
           kiAsked = false;
           // 2. Je nach Modus: Guido (live) oder Assistent „schreibt …“
           if (!live) setTimeout(() => typing(true), 350);
+          track('chat_nachricht', { chat_modus: live ? 'live' : 'ki' });
           const res = await api({ action: 'send', ...c, text });
           if (res.live) {
             typing(false);
@@ -360,6 +363,7 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
         btn.disabled = true;
         try {
           await api({ action: 'callback', name: fd.get('name'), phone: fd.get('phone'), note: fd.get('note'), ...(conv ?? {}) });
+          track('rueckruf_angefordert', { seite: location.pathname });
           cbForm.reset();
           cbMode(false);
           addNote('Danke! Ihr Rückrufwunsch ist angekommen. Guido ruft Sie so bald wie möglich zurück – spätestens am nächsten Öffnungstag.');

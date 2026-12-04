@@ -346,8 +346,11 @@ import { site } from '../data/site';
   const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
   const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
 
+  const demo = new URLSearchParams(location.search).has('demo');
+  const track = (event: string, params: Record<string, unknown> = {}) => (window as unknown as { hdTrack?: (e: string, p: Record<string, unknown>) => void }).hdTrack?.(event, params);
   function startTest() {
     idx = 0; results.left = {}; results.right = {};
+    track('hoertest_gestartet');
     beginEar();
   }
   function beginEar() {
@@ -539,11 +542,12 @@ import { site } from '../data/site';
     else if (asym || l.cat !== r.cat) quote = `Ihr ${worseEar} Ohr würde ich mir gern genauer anschauen. Die Höranalyse bei mir ist kostenlos.`;
     else quote = 'Beide Ohren würde ich mir gern genauer anschauen. Das ist häufig und gut lösbar – die Höranalyse bei mir ist kostenlos.';
     $('ht-quote-text').textContent = `„${quote}“`;
+    if (!demo) track('hoertest_abgeschlossen', { hoertest_ergebnis: ['unauffaellig', 'leicht', 'deutlich'][worst] });
     show('result');
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   // Vorschau der Auswertung mit Beispielwerten: /hoertest/?demo
-  if (new URLSearchParams(location.search).has('demo')) {
+  if (demo) {
     results.right = { 500: -48, 1000: -45, 2000: -35, 4000: -15, 6000: -5 };
     results.left = { 500: -55, 1000: -50, 2000: -50, 4000: -45, 6000: -35 };
     showResult();

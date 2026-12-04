@@ -13,6 +13,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactRail from '../components/ContactRail.astro';
 import ChatWidget from '../components/ChatWidget.astro';
+import Consent from '../components/Consent.astro';
 import { site, openingHours } from '../data/site';
 import defaultOg from '../assets/img/guido-logo.jpg';
 import type { ImageMetadata } from 'astro';
@@ -98,6 +99,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
   <slot name="head" />
 </head>
 <body>
+  <Consent />
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
   <Header overlay={overlayHeader} />
   <main id="inhalt">

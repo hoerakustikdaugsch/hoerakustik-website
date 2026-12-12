@@ -9,10 +9,10 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/img/guido-portrait.jpg';
 import emblem from '../assets/brand/emblem-weiss.png';
-import { openingHours, site, chat } from '../data/site';
+import { openingHours, closures, site, chat } from '../data/site';
 const enabled = Boolean(chat.endpoint && chat.anonKey);
 ---
-<div class="chat" data-hours={JSON.stringify(openingHours)} data-endpoint={chat.endpoint} data-key={chat.anonKey} data-enabled={String(enabled)}>
+<div class="chat" data-hours={JSON.stringify(openingHours)} data-closures={JSON.stringify(closures.map(({ from, to }) => ({ from, to })))} data-endpoint={chat.endpoint} data-key={chat.anonKey} data-enabled={String(enabled)}>
   <div class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-name" hidden>
     <div class="chat-head">
       <div class="chat-avatar live-only"><Image src={portrait} alt="" width={88} height={88} /></div>
@@ -171,7 +171,10 @@ const enabled = Boolean(chat.endpoint && chat.anonKey);
 
     // ---- Live oder KI nach Öffnungszeiten (Berlin) ----
     const hours: { day: number; open: string; close: string }[] = JSON.parse(root.dataset.hours || '[]');
+    // Schließzeiten (Betriebsferien): kein Live-Chat, nur der digitale Assistent
+    const closed: { from: string; to: string }[] = JSON.parse(root.dataset.closures || '[]');
     const localLive = () => {
+      if (closed.some((c) => Date.now() >= Date.parse(c.from) && Date.now() <= Date.parse(c.to))) return false;
       const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
       const day = now.getDay() === 0 ? 7 : now.getDay();
       const mins = now.getHours() * 60 + now.getMinutes();

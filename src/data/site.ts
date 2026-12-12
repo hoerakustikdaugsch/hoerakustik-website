@@ -50,6 +50,53 @@ export const openingHours = [
   { day: 4, label: 'Donnerstag', open: '10:00', close: '17:00' },
   { day: 5, label: 'Freitag', open: '10:00', close: '14:00' },
 ];
+/**
+ * HINWEIS-BOXEN (z. B. Betriebsferien, Neujahr)
+ * Jede Box erscheint automatisch im Zeitraum start–end (deutsche Zeit, +01:00 = Winterzeit).
+ * Überschneiden sich Zeiträume, wird die erste passende gezeigt.
+ * Besucher können sie mit X schließen (wird im Browser gemerkt – neue id = erscheint wieder).
+ * effect: 'snow' (Schneefall), 'fireworks' (Feuerwerk) oder 'none'.
+ * Vorschau: /?hinweis=<id>, z. B. /?hinweis=neujahr-2027
+ */
+export type Notice = {
+  id: string; start: string; end: string; label: string; title: string; text: string;
+  hint?: string; button?: { label: string; href: string }; effect: 'snow' | 'fireworks' | 'none';
+};
+export const notices: Notice[] = [
+  {
+    id: 'betriebsferien-2026',
+    start: '2026-12-23T17:00:00+01:00',
+    end: '2026-12-31T23:59:59+01:00',
+    label: 'Betriebsferien',
+    title: 'Frohe Weihnachten!',
+    text: 'Vom 24.12.2026 bis einschließlich 03.01.2027 mache ich Betriebsferien. Ab Montag, 04.01.2027, bin ich wieder persönlich für Sie da.',
+    hint: 'Termine für das neue Jahr können Sie jederzeit online buchen.',
+    button: { label: 'Termin für Januar buchen', href: '/termin/' },
+    effect: 'snow',
+  },
+  {
+    id: 'neujahr-2027',
+    start: '2027-01-01T00:00:00+01:00',
+    end: '2027-01-03T23:59:59+01:00',
+    label: 'Betriebsferien',
+    title: 'Frohes neues Jahr!',
+    text: 'Ich wünsche Ihnen ein gesundes, glückliches 2027! Bis einschließlich 03.01.2027 mache ich noch Betriebsferien – ab Montag, 04.01.2027, bin ich wieder persönlich für Sie da.',
+    hint: 'Ihren Termin können Sie schon jetzt online buchen.',
+    button: { label: 'Termin buchen', href: '/termin/' },
+    effect: 'fireworks',
+  },
+];
+
+/**
+ * SCHLIESSZEITEN (Betriebsferien, Feiertage)
+ * In diesen Zeiträumen ist der Live-Chat aus – es antwortet nur der digitale Assistent.
+ * Die KI kennt die Zeiträume (über /wissensbasis.json) und nennt sie auf Nachfrage.
+ */
+export const closures: { from: string; to: string; reason: string; reopen: string }[] = [
+  { from: '2026-12-23T17:00:00+01:00', to: '2027-01-03T23:59:59+01:00', reason: 'Betriebsferien vom 24.12.2026 bis einschließlich 03.01.2027', reopen: 'Montag, 04.01.2027' },
+];
+export const isClosedAt = (t: number) => closures.some((c) => t >= Date.parse(c.from) && t <= Date.parse(c.to));
+
 export const openingNote = 'Termine außerhalb der Öffnungszeiten nach Vereinbarung.';
 export const openingShort = ['Mo · Di · Do 10–17 Uhr', 'Mi · Fr 10–14 Uhr'];
 

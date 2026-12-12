@@ -56,14 +56,26 @@ function isOpen(now = new Date()): boolean {
   return mins >= toMin(h[0]) && mins < toMin(h[1]);
 }
 
+// Live nur während der Öffnungszeiten UND außerhalb von Schließzeiten (Betriebsferien aus der Wissensbasis)
+async function liveNow(): Promise<boolean> {
+  if (!isOpen()) return false;
+  try {
+    await knowledgeBase();
+    const now = Date.now();
+    return !(kbCache?.closures ?? []).some((c) => now >= Date.parse(c.from) && now <= Date.parse(c.to));
+  } catch {
+    return true;
+  }
+}
+
 // ---------- Wissensbasis (10 Minuten zwischengespeichert) ----------
-let kbCache: { text: string; at: number } | null = null;
+let kbCache: { text: string; closures: { from: string; to: string }[]; at: number } | null = null;
 async function knowledgeBase(): Promise<string> {
   if (kbCache && Date.now() - kbCache.at < 10 * 60 * 1000) return kbCache.text;
   const res = await fetch(WISSENSBASIS_URL);
   if (!res.ok) throw new Error(`Wissensbasis nicht erreichbar (${res.status})`);
   const json = await res.json();
-  kbCache = { text: json.text, at: Date.now() };
+  kbCache = { text: json.text, closures: Array.isArray(json.closures) ? json.closures : [], at: Date.now() };
   return json.text;
 }
 
@@ -174,14 +186,14 @@ Deno.serve(async (req) => {
     const action = String(body.action ?? '');
 
     // Status: live oder KI?
-    if (action === 'status') return json({ live: isOpen() }, allowOrigin);
+    if (action === 'status') return json({ live: await liveNow() }, allowOrigin);
 
     // Neue Unterhaltung
     if (action === 'start') {
       const { data, error } = await db.from('web_chat_conversations')
         .insert({ page: String(body.page ?? '').slice(0, 300) }).select('id,token').single();
       if (error) throw error;
-      return json({ conversationId: data.id, token: data.token, live: isOpen() }, allowOrigin);
+      return json({ conversationId: data.id, token: data.token, live: await liveNow() }, allowOrigin);
     }
 
     // Rückruf-Wunsch
@@ -206,7 +218,7 @@ Deno.serve(async (req) => {
       const { data, error } = await db.from('web_chat_messages').select('id,sender,body,created_at')
         .eq('conversation_id', conversationId).gt('id', after).order('id', { ascending: true });
       if (error) throw error;
-      return json({ messages: data, live: isOpen() }, allowOrigin);
+      return json({ messages: data, live: await liveNow() }, allowOrigin);
     }
 
     if (action === 'send') {
@@ -221,7 +233,7 @@ Deno.serve(async (req) => {
       if (error) throw error;
       await db.from('web_chat_conversations').update({ last_message_at: new Date().toISOString(), status: 'offen' }).eq('id', conversationId);
 
-      if (isOpen()) return json({ live: true, queued: true }, allowOrigin);   // Guido antwortet im Portal
+      if (await liveNow()) return json({ live: true, queued: true }, allowOrigin);   // Guido antwortet im Portal
       const reply = await answerWithClaude(conversationId, false);
       await db.from('web_chat_messages').insert({ conversation_id: conversationId, sender: 'ki', body: reply });
       return json({ live: false }, allowOrigin);

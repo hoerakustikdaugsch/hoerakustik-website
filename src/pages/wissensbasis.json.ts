@@ -7,7 +7,7 @@
  * Öffentlich abrufbar unter /wissensbasis.json (enthält nur öffentliche Informationen).
  */
 import { getPosts } from '../lib/blog';
-import { site, openingHours, openingNote, bookingServices } from '../data/site';
+import { site, openingHours, openingNote, bookingServices, closures } from '../data/site';
 import { services } from '../data/services';
 import { faqs } from '../data/faq';
 
@@ -31,6 +31,7 @@ export async function GET() {
   openingHours.forEach((h) => lines.push(`- ${h.label}: ${h.open}–${h.close} Uhr`));
   lines.push('- Samstag und Sonntag: geschlossen');
   lines.push(`- ${openingNote}`);
+  closures.filter((c) => Date.parse(c.to) > Date.now()).forEach((c) => lines.push(`- GESCHLOSSEN: ${c.reason}. Wieder geöffnet ab ${c.reopen}. In dieser Zeit ist kein persönlicher Kontakt möglich; Termine können online gebucht werden.`));
   lines.push('');
   lines.push('## Online-Terminbuchung');
   lines.push(`Termine sind online buchbar unter ${base}/termin/ – mit direktem Link pro Terminart:`);
@@ -67,6 +68,8 @@ export async function GET() {
   const body = {
     version: new Date().toISOString(),
     text: lines.join('\n'),
+    // Schließzeiten maschinenlesbar – die Chat-Function schaltet in diesen Zeiträumen den Live-Chat ab
+    closures: closures.map(({ from, to }) => ({ from, to })),
   };
   return new Response(JSON.stringify(body), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },

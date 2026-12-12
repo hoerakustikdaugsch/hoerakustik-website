@@ -12,6 +12,8 @@ Inhaber: Guido Daugsch – ändert Inhalte per Claude, ohne Webdesigner.
 | Termin-Leistungen (MeinTermin.online IDs) | `src/data/site.ts` → `bookingServices` |
 | Leistungsseiten (Texte, Bild, Siegel) | `src/data/services.ts` (jede Leistung = eigene Seite) |
 | Häufige Fragen (Menüpunkt „FAQ“) | `src/data/faq.ts` – Themen in `faqTopics` (auch Wissensbasis für KI-Chat) |
+| Hinweis-Boxen (z. B. Betriebsferien, Neujahr) mit Schnee/Feuerwerk | `src/data/site.ts` → `notices` (Vorschau: `/?hinweis=<id>`) |
+| Schließzeiten (Live-Chat aus, KI informiert) | `src/data/site.ts` → `closures` |
 | Startseite | `src/pages/index.astro` |
 | Farben, Schrift, Abstände | `src/styles/global.css` |
 | Design der Terminbuchung (iFrame) | `public/meintermin.css` |
